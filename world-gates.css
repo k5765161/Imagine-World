@@ -1,0 +1,129 @@
+:root{color-scheme:dark;--ink:#fff9ec;--ink-quiet:#d6dbe9;--line:#d6def244;--gold:#f0cf98;--night:#101822}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:1rem/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+@media(hover:none) and (pointer:coarse){body.pc-preview{min-width:1200px}}
+.top,.base{display:flex;align-items:center;justify-content:center}
+.top{height:62px;background:#101722;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;justify-content:center;width:max-content;min-height:48px;gap:.62rem;padding-inline:.25rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:44px;height:auto;display:block;flex:none}
+.brand-name{display:block;font:500 clamp(1.08rem,2.15vw,1.38rem)/1 Georgia,serif;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:.33em}a:focus-visible{outline:2px solid #ffe2aa;outline-offset:-3px}
+.gates{--split-top:59%;--split-bottom:43%;--split-motion:.53s cubic-bezier(.2,.85,.3,1);isolation:isolate;position:relative;min-height:max(450px,calc(100svh - 62px));overflow:hidden;background:#102033}
+.gate{position:absolute;inset:0;overflow:hidden;text-decoration:none;transition:clip-path var(--split-motion)}
+button.gate{appearance:none;display:block;width:100%;height:100%;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+.gate.live{clip-path:polygon(0 0,var(--split-top) 0,var(--split-bottom) 100%,0 100%)}
+.gate.fantasy{clip-path:polygon(var(--split-top) 0,100% 0,100% 100%,var(--split-bottom) 100%)}
+.gate.landscape:focus-visible .gate-copy,.gate:hover .gate-title,.gate:focus-visible .gate-title{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.065em}
+.scene{position:absolute;inset:0;display:block;pointer-events:none;z-index:-2;overflow:hidden;transition:transform .58s ease,filter var(--split-motion),left var(--split-motion),right var(--split-motion);filter:brightness(var(--tone,1)) saturate(var(--sat,.86))}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.live .scene{right:25%;transform-origin:20% 50%}
+.live .scene img{object-position:45% 54%}
+.fantasy .scene{left:25%;transform-origin:80% 50%}
+.fantasy .scene img{object-position:55% 48%}
+.gate::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#0b142a1a 0%,transparent 32%,#07152331 55%,#0b142be8 100%)}
+.fantasy::after{background:linear-gradient(180deg,#110d291a 0%,transparent 32%,#170e3033 56%,#140e29eb 100%)}
+.gate-copy{display:block;position:absolute;bottom:clamp(2.1rem,6vw,5rem);z-index:1;width:min(30%,24rem);pointer-events:none;opacity:var(--copy,1);transition:opacity var(--split-motion),text-shadow var(--split-motion);text-shadow:0 2px 16px #050a17,0 3px 10px rgba(2,6,15,var(--copy-shadow,0))}
+.live .gate-copy{left:clamp(1.5rem,5vw,5.5rem)}
+.fantasy .gate-copy{right:clamp(1.5rem,5vw,5.5rem);text-align:right}
+.gate-tag{font-size:clamp(.9rem,1.4vw,1.12rem);font-weight:650;color:#ffe0ab}
+.gate-title{display:block;font-family:"Iowan Old Style","Yu Mincho","Batang",serif;font-weight:600;font-size:clamp(3.1rem,6vw,6rem);line-height:1.04;letter-spacing:-.075em;margin:.24em 0 .2em}
+.gate-description{display:block;font-size:clamp(.94rem,1.45vw,1.2rem);color:#fff9ed}
+.base{min-height:57px;background:#101722;border-top:1px solid var(--line);gap:1.4rem;padding:.5rem 1rem;color:#dce3ee;font-size:.9rem}
+.base a{min-height:34px;display:inline-flex;align-items:center;text-decoration:none}.base a:hover{text-decoration:underline}
+@supports selector(:has(*)){
+ @media(hover:hover) and (pointer:fine){
+  .gates:has(.live:hover){--split-top:76%;--split-bottom:61%;--live-tone:1.095;--live-sat:.98;--live-copy-shadow:.9;--fantasy-tone:.72;--fantasy-sat:.76;--fantasy-copy:.76;}
+  .gates:has(.fantasy:hover){--split-top:40%;--split-bottom:26%;--fantasy-tone:1.095;--fantasy-sat:.98;--fantasy-copy-shadow:.9;--live-tone:.72;--live-sat:.76;--live-copy:.76;}
+  .gate:hover .scene{transform:scale(1.04)}
+  .gates:has(.live:hover) .live .scene{right:21%}
+  .gates:has(.fantasy:hover) .fantasy .scene{left:23%}
+ }
+ .gates:has(.live:focus-visible){--split-top:76%;--split-bottom:61%;--live-tone:1.095;--live-sat:.98;--live-copy-shadow:.9;--fantasy-tone:.72;--fantasy-sat:.76;--fantasy-copy:.76;}
+ .gates:has(.fantasy:focus-visible){--split-top:40%;--split-bottom:26%;--fantasy-tone:1.095;--fantasy-sat:.98;--fantasy-copy-shadow:.9;--live-tone:.72;--live-sat:.76;--live-copy:.76;}
+}
+@media(max-width:680px){
+ body:not(.pc-preview) .top{height:52px}
+ body:not(.pc-preview) .gates{--split-top:54%;--split-bottom:47%;min-height:max(460px,calc(100svh - 52px))}
+ body:not(.pc-preview) .gate-copy{bottom:1.9rem;width:40%}
+ body:not(.pc-preview) .live .gate-copy{left:.85rem}
+ body:not(.pc-preview) .fantasy .gate-copy{right:.85rem}
+ body:not(.pc-preview) .gate-title{font-size:clamp(1.8rem,8.3vw,3.3rem)}
+ body:not(.pc-preview) .gate-tag{font-size:.84rem}
+ body:not(.pc-preview) .gate-description{font-size:.79rem;line-height:1.45}
+ body:not(.pc-preview) .base{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.gates{animation:none}.gate,.scene{transition:none}}
+
+.touch-cue{display:none}
+.touch-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.phone-layout .gates[data-active="live"]{--split-top:72%;--split-bottom:65%;--live-tone:1.095;--live-sat:.98;--live-copy-shadow:.9;--fantasy-tone:.72;--fantasy-sat:.76;--fantasy-copy:.76;}
+.phone-layout .gates[data-active="fantasy"]{--split-top:36%;--split-bottom:29%;--fantasy-tone:1.095;--fantasy-sat:.98;--fantasy-copy-shadow:.9;--live-tone:.72;--live-sat:.76;--live-copy:.76;}
+.phone-layout .gates[data-active="live"] .live .scene,
+.phone-layout .gates[data-active="fantasy"] .fantasy .scene{transform:scale(1.035)}
+.phone-layout .gates[data-active="live"] .live .touch-cue,
+.phone-layout .gates[data-active="fantasy"] .fantasy .touch-cue{display:inline-block;margin-top:.65rem;color:#ffe2af;text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:680px){
+ .phone-layout .gates[data-active="live"] .live .gate-copy,
+ .phone-layout .gates[data-active="fantasy"] .fantasy .gate-copy{width:55%}
+ .phone-layout .gates[data-active="live"] .fantasy .gate-copy,
+ .phone-layout .gates[data-active="fantasy"] .live .gate-copy{width:22%}
+ .phone-layout .gates[data-active="live"] .fantasy .gate-title,
+ .phone-layout .gates[data-active="fantasy"] .live .gate-title{font-size:clamp(1.2rem,5vw,1.8rem);white-space:nowrap}
+ .phone-layout .gates[data-active="live"] .fantasy .gate-copy>span,
+ .phone-layout .gates[data-active="fantasy"] .live .gate-copy>span{display:none}
+ .phone-layout .touch-cue{font-size:.83rem}
+}
+
+.world-lettering{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(18rem,70%,67rem);margin:0;pointer-events:none}
+.world-lettering::before{content:"";position:absolute;z-index:-1;inset:8% -3%;background:radial-gradient(ellipse closest-side,#080d21a3,#080d215a 54%,transparent 100%)}
+.world-lettering img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #030611) drop-shadow(0 0 8px #fff1ce57) drop-shadow(0 4px 16px #130e2dc4)}
+.gate-description{display:block}
+@media(max-width:680px){
+ .phone-layout .world-lettering{width:94%}
+ .phone-layout .gate-title{font-size:clamp(1.45rem,6vw,2.8rem);word-break:keep-all}
+ .phone-layout .gates[data-active="live"] .fantasy .gate-title,
+ .phone-layout .gates[data-active="fantasy"] .live .gate-title{font-size:clamp(1.025rem,4.5vw,1.8rem);white-space:normal;overflow-wrap:normal;line-height:1.17}
+}
+
+.live{--tone:var(--live-tone,1);--sat:var(--live-sat,.86);--copy:var(--live-copy,1);--copy-shadow:var(--live-copy-shadow,0)}
+.fantasy{--tone:var(--fantasy-tone,1);--sat:var(--fantasy-sat,.86);--copy:var(--fantasy-copy,1);--copy-shadow:var(--fantasy-copy-shadow,0)}
+.gates::before,.gates::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ clip-path:polygon(calc(var(--split-top) - var(--rim)) 0,calc(var(--split-top) + var(--rim)) 0,calc(var(--split-bottom) + var(--rim)) 100%,calc(var(--split-bottom) - var(--rim)) 100%);
+ transition:clip-path var(--split-motion);
+}
+.gates::before{--rim:2.5px;background:linear-gradient(180deg,#f6dfb012,#ffe9bc31 32%,#b0c8ff2a 69%,#acbaf009)}
+.gates::after{--rim:.65px;background:linear-gradient(180deg,#fff0d22b,#ffe5bba1 32%,#d7e5fca1 63%,#bfcaff29)}
+@media(prefers-reduced-motion:reduce){.gates::before,.gates::after,.gate-copy{transition:none}}
+
+/* Match the reference composition at normal browser zoom, without overriding zoom.
+   Physical desktop and the explicit PC preview share the proportions. */
+.pc-preview, .phone-layout{
+ --desktop-top:clamp(3rem,2.62vw,3.625rem);
+ --desktop-inset:clamp(1rem,3.82vw,6rem);
+ --desktop-copy-bottom:clamp(1rem,min(3.55vw,7.15svh),5.5rem);
+ --desktop-title:clamp(1.75rem,3.35vw,5.25rem);
+ --desktop-lettering:clamp(14rem,37vw,64rem);
+}
+.pc-preview .top{height:var(--desktop-top)}
+.pc-preview .brand svg{width:clamp(1.75rem,1.89vw,2.5rem)}
+.pc-preview .brand-name{font-size:clamp(1rem,.95vw,1.3rem)}
+.pc-preview .gates{min-height:max(280px,calc(100svh - var(--desktop-top)))}
+.pc-preview .world-lettering{width:var(--desktop-lettering)}
+.pc-preview .gate-copy{bottom:var(--desktop-copy-bottom)}
+.pc-preview .live .gate-copy{left:var(--desktop-inset)}
+.pc-preview .fantasy .gate-copy{right:var(--desktop-inset)}
+.pc-preview .gate-title{font-size:var(--desktop-title)}
+.pc-preview .gate-description{font-size:clamp(.875rem,.84vw,1.125rem)}
+@media (min-width:681px) and (hover:hover) and (pointer:fine){
+ .phone-layout .top{height:var(--desktop-top)}
+ .phone-layout .brand svg{width:clamp(1.75rem,1.89vw,2.5rem)}
+ .phone-layout .brand-name{font-size:clamp(1rem,.95vw,1.3rem)}
+ .phone-layout .gates{min-height:max(280px,calc(100svh - var(--desktop-top)))}
+ .phone-layout .world-lettering{width:var(--desktop-lettering)}
+ .phone-layout .gate-copy{bottom:var(--desktop-copy-bottom)}
+ .phone-layout .live .gate-copy{left:var(--desktop-inset)}
+ .phone-layout .fantasy .gate-copy{right:var(--desktop-inset)}
+ .phone-layout .gate-title{font-size:var(--desktop-title)}
+ .phone-layout .gate-description{font-size:clamp(.875rem,.84vw,1.125rem)}
+}
