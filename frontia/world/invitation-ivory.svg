@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="520" viewBox="0 0 600 520" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fefaf2"/><stop offset="1" stop-color="#f6eddb"/></linearGradient>
+  <filter id="stock" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" seed="21" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ </defs>
+ <rect width="600" height="520" fill="url(#ivory)"/>
+ <rect width="600" height="520" filter="url(#stock)" opacity=".10"/>
+</svg>

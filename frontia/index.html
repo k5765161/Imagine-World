@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>프론티아 | 상상이 이루어지는 세계</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=gallery-links-5">
+  <link rel="stylesheet" href="../music-player.css?v=5">
+  <script src="../music-tracks.js?v=public-1" defer></script>
+  <script src="../music-player.js?v=6" defer></script>
+  <script src="../gallery-quicklinks.js?v=1" defer></script>
+  <link rel="stylesheet" href="world-door.css?v=3">
+  <script src="world-door.js?v=2" defer></script>
 </head>
 <body class="area frontia">
   <main class="shell">
-    <a class="back" href="../index.html">첫 화면</a>
+    <nav class="gallery-top" aria-label="사이트 이동">
+      <a class="gallery-brand" href="../?intro=1" aria-label="예린 엔터 대문으로 돌아가기"><svg viewBox="0 0 150 52" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M3 19q73 66 144-15"/><path fill="#e0ba78" d="M75 4q3 15 17 17-14 3-17 17-3-14-17-17 14-2 17-17z"/></svg><span>Yerun Ent.</span></a>
+      <a class="gallery-return" href="../main.html"><span aria-hidden="true">←</span> 두 세계로 돌아가기</a>
+    </nav>
     <header>
       <p class="kind">실사 세계관</p>
       <h1>프론티아</h1>
@@ -16,8 +25,42 @@
     <section class="worlds" aria-labelledby="worlds-title">
       <h2 id="worlds-title">세계관</h2>
       <!-- 공개 세계관을 추가할 때 아래 안내를 세계관 목록으로 바꾼다. -->
-      <p>공개된 세계관이 아직 없습니다.</p>
+      <p>〈너와 나의 계절〉의 서울을 둘러보세요.</p>
     </section>
   </main>
+  <footer class="gallery-links">
+    <div class="shell">
+      <h2 id="gallery-links-title">공식 채널</h2>
+      <nav aria-labelledby="gallery-links-title">
+        <a class="gallery-link gallery-art-music" href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l12-7z"/></svg><span class="gallery-copy"><strong>음악과 영상</strong><small>YouTube</small></span><span class="gallery-sr"> (새 탭)</span></a>
+        <a class="gallery-link gallery-art-seoul" href="https://frontia.ai/users/profile/6ae6a9d7ff4621b9584b7be5" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16m-8-8c4 4 4 12 0 16-4-4-4-12 0-16z"/></svg><span class="gallery-copy"><strong>현실 속 이야기</strong><small>Frontia</small></span><span class="gallery-sr"> (새 탭)</span></a>
+        <a class="gallery-link gallery-art-fantasy" href="https://crack.wrtn.ai/profile/8yocf5qY5NK-KKKOT0M1WjhU" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/></svg><span class="gallery-copy"><strong>상상 속 이야기</strong><small>Crack</small></span><span class="gallery-sr"> (새 탭)</span></a>
+      </nav>
+      <button id="world-door" class="world-door" type="button" aria-haspopup="dialog" aria-controls="world-door-dialog" hidden>
+        <span class="world-door-copy"><span class="world-door-label">작품 세계관</span><span class="world-door-note">문을 열어보기</span></span>
+        <svg class="world-door-sill" aria-hidden="true" focusable="false" viewBox="0 0 200 50" preserveAspectRatio="xMaxYMid slice">
+          <defs><radialGradient id="door-glow"><stop stop-color="#dea773" stop-opacity=".52"/><stop offset="1" stop-color="#d8a976" stop-opacity="0"/></radialGradient><linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#f5d6a4" stop-opacity=".88"/><stop offset="1" stop-color="#986340" stop-opacity=".12"/></linearGradient></defs>
+          <ellipse cx="149" cy="38" rx="49" ry="34" fill="url(#door-glow)"/>
+          <path d="M95 45h98M115 42h62M128 47h58" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+          <path d="M128 44V26a21 21 0 0 1 42 0v18m-38 0V26a17 17 0 0 1 34 0v18" fill="none" stroke="currentColor" stroke-opacity=".66"/>
+          <path d="M135 44V26a14 14 0 0 1 28 0v18Z" fill="url(#door-light)" opacity=".88"/>
+          <path class="world-door-leaf" d="M140 44V26a11 11 0 0 1 17-9v27Z" fill="#262337" stroke="currentColor" stroke-opacity=".83"/>
+          <circle cx="153" cy="33" r="1" fill="#fff0bf"/>
+          <path d="M172 10l1.4 3.5 3.6 1.5-3.6 1.5-1.4 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z" fill="#ead09a"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+  <dialog id="world-door-dialog" class="world-door-dialog" aria-labelledby="world-door-title">
+    <div class="world-door-content">
+      <h2 id="world-door-title">세계관 선택</h2>
+      <form method="dialog"><button class="world-choice-close" type="submit" aria-label="세계관 선택 닫기">×</button></form>
+      <button class="world-choice" type="button" data-world-path="world/">
+        <img src="../world-seoul.webp" alt="" width="600" height="250" loading="lazy">
+        <strong>너와 나의 계절</strong>
+      </button>
+    </div>
+  </dialog>
+  <aside id="site-music" data-gallery="frontia" aria-label="갤러리 음악"></aside>
 </body>
 </html>

@@ -46,3 +46,51 @@ h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1.2; letter-spacing: -.
   .portals { grid-template-columns: 1fr; }
   .portal { min-height: 9.5rem; }
 }
+
+
+/* Gallery navigation and official channels. */
+.area:has(.gallery-top){display:flex;flex-direction:column}
+.area:has(.gallery-top) > main.shell{flex:1}
+.gallery-top{display:flex;align-items:center;flex-wrap:wrap;column-gap:1.35rem;row-gap:.2rem;padding-inline-end:3.6rem}
+.gallery-brand,.gallery-return{display:inline-flex;align-items:center;min-height:44px;gap:.55rem;color:inherit;text-decoration:none}
+.gallery-brand{white-space:nowrap;font:600 1.15rem/1.2 Georgia,serif}
+.gallery-brand svg{width:2.2rem;height:auto}
+.gallery-return{font-size:.875rem}
+.gallery-return:hover,.gallery-brand:hover span{text-decoration:underline;text-underline-offset:.24em}
+.gallery-links{background:#101b30;color:#fff4e0;border-top:1px solid #d7bc7e45}
+.area .gallery-links .shell{display:flex;align-items:center;width:100%;padding:.12rem clamp(.5rem,2vw,1.5rem);gap:clamp(.45rem,2.5vw,1.75rem)}
+.gallery-links h2{flex:none;font-size:clamp(.68rem,2.9vw,.82rem);font-weight:600;line-height:1.2;white-space:nowrap;margin:0}
+.gallery-links nav{display:flex;align-items:center;min-width:0;column-gap:clamp(.35rem,2.5vw,1.75rem)}
+.gallery-link{display:inline-flex;min-height:44px;min-width:0;align-items:center;gap:clamp(.2rem,1vw,.45rem);color:inherit;text-decoration:none;line-height:1.18}
+button.gallery-link{appearance:none;background:none;border:0;font:inherit;line-height:1.18;text-align:start;padding:0;cursor:pointer}
+.gallery-link svg{width:clamp(.62rem,2.6vw,.8rem);height:auto;flex:none;color:#ddc394}
+.gallery-copy{display:grid;gap:.05rem}
+.gallery-copy strong{font-weight:600;font-size:clamp(.65rem,2.7vw,.8rem);word-break:keep-all}
+.gallery-copy small{font-size:clamp(.6rem,2.4vw,.68rem);color:#ddd3c3;letter-spacing:.02em}
+.gallery-link:hover strong{text-decoration:underline;text-underline-offset:.23em}
+.gallery-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Readable labels layered over compact, reusable channel artwork. */
+.area .gallery-links .shell{gap:clamp(.95rem,2.4vw,2rem);padding-block:.36rem}
+.gallery-links nav{gap:clamp(.55rem,1.5vw,1rem)}
+.gallery-links .gallery-link{
+  --channel-wash:linear-gradient(90deg,#0b1023f5 0%,#0b1023e8 38%,#0b102365 72%,#0b10231c 100%);
+  box-sizing:border-box;width:clamp(8.5rem,14vw,12rem);min-height:46px;
+  padding:.23rem .55rem;gap:.35rem;border:1px solid #e6c99543;border-radius:.35rem;
+  background:#20253a var(--channel-art) center / cover no-repeat;
+  background-image:var(--channel-wash),var(--channel-art);background-position:center;
+  background-size:cover;color:#fff4e0;text-align:start;
+}
+.gallery-art-music{--channel-art:url("channel-art/music.svg")}
+.gallery-art-seoul{--channel-art:url("channel-art/seoul.webp")}
+.gallery-art-fantasy{--channel-art:url("channel-art/fantasy.webp")}
+.gallery-links .gallery-link:hover{border-color:#e6c995c0}
+.gallery-copy strong,.gallery-copy small{text-shadow:0 1px 2px #080e1a}
+@media(max-width:36rem){
+  .area .gallery-links .shell{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;padding-inline:clamp(.55rem,2.5vw,.9rem)}
+  .gallery-links nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,2vw,.75rem)}
+  .gallery-links .gallery-link{
+    width:100%;padding-inline:clamp(.24rem,1.1vw,.45rem);
+    --channel-wash:linear-gradient(90deg,#0b1023f3,#0b1023c6 63%,#0b10235c);
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 144" width="420" height="144">
+<defs>
+<radialGradient id="night" cx=".78" cy=".42" r=".75"><stop stop-color="#806057"/><stop offset=".57" stop-color="#322432"/><stop offset="1" stop-color="#191c30"/></radialGradient>
+<linearGradient id="key" x2="0" y2="1"><stop stop-color="#b28a63"/><stop offset=".4" stop-color="#eedab6"/><stop offset="1" stop-color="#786355"/></linearGradient>
+<pattern id="keys" width="44" height="110" patternUnits="userSpaceOnUse"><path fill="url(#key)" stroke="#342838" stroke-width="1.5" d="M1 19h20v86H1zM23 19h20v86H23z"/><path fill="#282137" stroke="#8b6e60" d="M15 19h12v56H15z"/></pattern>
+</defs>
+<rect width="420" height="144" fill="url(#night)"/>
+<g fill="#f7d592" opacity=".8"><circle cx="327" cy="23" r="1.8"/><circle cx="373" cy="49" r="1.1"/><circle cx="297" cy="35" r="1.1"/><circle cx="404" cy="13" r="1.4"/><path d="M354 4l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g>
+<g transform="translate(218 57) rotate(-16)"><rect x="-35" y="-5" width="277" height="126" rx="14" fill="#191827" stroke="#b29477" stroke-width="2"/><rect x="-27" width="260" height="109" rx="8" fill="url(#keys)"/><path d="M-27 13h260" stroke="#b69273" stroke-width="2"/></g>
+</svg>

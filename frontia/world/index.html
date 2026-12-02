@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18172a">
+<title>너와 나의 계절 | 예린 엔터</title>
+<link rel="preload" as="image" href="./walnut.webp"><link rel="preload" as="image" href="./tarot-back.svg"><link rel="stylesheet" href="world.css?v=61"><script defer src="content.js?v=56"></script><script defer src="world.js?v=59"></script>
+</head>
+<body>
+<header class="mast">
+  <button class="brand" type="button" aria-label="예린 엔터 대문"><img src="../../yerun-wordmark.svg" alt="Yerun Ent." width="138" height="30"></button>
+  <div class="music" aria-label="세계관 음악" data-pending>
+    <button id="play" type="button" class="disc" aria-label="음악 재생" disabled hidden></button><span id="track-label">이 공간의 음악은 준비 중이에요</span>
+    <label id="volume-label" class="sr" for="volume" hidden>음량</label><input id="volume" type="range" min="0" max="1" value=".55" step=".01" disabled>
+    <audio id="track" preload="none"></audio>
+  </div>
+</header>
+<main id="room">
+  <section class="city" id="city" aria-labelledby="world-title">
+    <picture class="skyline"><source media="(max-width:760px)" srcset="./night-neighborhoods-mobile.webp"><img class="city-photo" src="./night-neighborhoods.webp" alt="" fetchpriority="high" width="1672" height="941"></picture>
+    <div class="city-controls" id="city-controls">
+      <section class="hero" id="people-intro">
+        <span class="chapter-star" aria-hidden="true">✧</span>
+        <h1 id="world-title" tabindex="-1">너와 나의 계절</h1>
+        <p class="english" lang="en">The Seasons of You and Me</p>
+        <p class="lede">서울에서 만난 여덟 사람.<br>만남이 끝난 뒤에도<br class="wide-break"> 각자의 계절은 계속됩니다.</p>
+      </section>
+      <div class="city-filter" role="group" aria-label="도시에서 보기">
+        <button type="button" id="show-scenes" aria-controls="district" aria-pressed="false">장면</button>
+        <button type="button" id="show-people" aria-controls="landmarks" aria-pressed="true">인물</button>
+      </div>
+      <div class="landmarks" id="landmarks" role="group" aria-label="서울의 인물"><p class="mobile-cast-title" aria-hidden="true">등장인물</p></div>
+      <section class="district" id="district" aria-labelledby="district-title" hidden>
+        <header class="district-heading">
+          <p class="district-kicker">〈너와 나의 계절〉 서울편</p>
+          <h2 id="district-title">프로그램 구역</h2>
+          <p>표시를 누르면 배경 사진을 볼 수 있어요.</p>
+        </header>
+        <div class="district-plan">
+          <p class="district-note">미리보기용 약도 · 지형과 장소 배치는 미정</p>
+          <svg class="district-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 39 H50 V67 H77 M50 39 V22 H70"/><circle cx="50" cy="39" r="1.1"/></svg>
+          <div id="district-markers" class="district-markers" role="group" aria-label="배경 사진을 볼 수 있는 임시 표시"></div>
+        </div>
+      </section>
+      <div class="desk-objects" role="group" aria-label="책상 위 소품">
+        <button type="button" class="desk-object left-book" id="open-book" aria-label="계절 노트 펼치기"><span class="prop-book object-art" aria-hidden="true"><i>계절 노트</i></span><span class="object-name" aria-hidden="true">계절 노트 펼치기</span></button>
+        <button type="button" class="desk-object loose-print" id="open-film" aria-label="한강의 사진"><span class="prop-print object-art" aria-hidden="true"><img src="./story-scenes/river-path.webp" alt="" loading="lazy" width="86" height="55"></span><span class="object-name" aria-hidden="true">한강의 사진</span></button>
+        <button type="button" class="desk-object desk-invitation" id="reopen-invitation" aria-label="초대장 다시 보기" hidden><span class="desk-envelope object-art" aria-hidden="true"><span class="envelope-liner"></span><span class="envelope-flap"></span><span class="envelope-seal">✦</span></span><span class="object-name" aria-hidden="true">초대장 다시 보기</span></button>
+      </div>
+      <button type="button" class="look-down scene-arrow" id="open-cards" aria-label="책상 위 오늘의 타로로 내려가기"><span class="scene-chevron" aria-hidden="true"></span></button>
+    </div>
+    <section id="book" class="book-room notebook-room" aria-labelledby="book-title" hidden>
+      <div class="book-shell">
+        <div id="spread" class="spread">
+          <section class="paper manuscript">
+            <span class="book-ornament notebook-label" aria-hidden="true">계절 노트</span>
+            <p class="folio-heading" id="chapter">프롤로그</p>
+            <h2 id="book-title" tabindex="-1">너와 나의 계절</h2>
+            <p class="book-english" id="book-english" lang="en">The Seasons of You and Me</p>
+            <p id="book-text">밤이 되면 서울의 창문에 하나씩 불이 켜집니다. 퇴근길에 강을 건너는 사람, 늦게까지 작업실에 남아 있는 사람. 같은 도시에 살았지만 서로의 이름은 몰랐던 여덟 사람이 한곳에 모입니다.</p>
+          </section>
+          <figure class="paper illustration">
+            <div class="notebook-photo"><img id="book-art" draggable="false" src="./story-scenes/namsan.webp" alt="언덕 너머 서울의 초저녁 풍경" width="720" height="480"></div>
+            <figcaption id="book-caption">불이 하나씩 켜지는 서울</figcaption>
+            <span class="book-ribbon" aria-hidden="true"></span>
+          </figure>
+          <button id="prev-page" disabled class="page-edge prev" type="button" aria-label="이전 장"><span class="chevron" aria-hidden="true"></span></button>
+          <button id="next-page" disabled class="page-edge next" type="button" aria-label="다음 장"><span class="chevron" aria-hidden="true"></span></button>
+          <span id="folio" aria-live="polite">01 / 03</span>
+        </div>
+        <button type="button" class="close-book" id="close-book" disabled>노트를 덮고 서울 보기</button>
+      </div>
+    </section>
+    <section class="album-room" id="photos" aria-labelledby="photo-title" hidden>
+      <div class="album">
+        <div class="album-leaf album-intro">
+          <p class="folio-heading" id="photo-kicker"></p><h2 id="photo-title" tabindex="-1"></h2>
+          <p id="photo-desc" class="album-desc"></p>
+          <p class="work-link" id="photo-work"></p>
+          <div class="album-contact" id="photo-contact" aria-hidden="true"></div>
+        </div>
+        <div class="album-leaf album-picture">
+          <figure class="photo-plate"><img id="photo-img" draggable="false" alt="" width="720" height="480"><figcaption id="photo-caption" aria-live="polite"></figcaption></figure>
+          <div class="photo-nav" id="photo-nav" aria-label="사진 넘기기"><button type="button" id="previous-photo" aria-label="이전 사진"><span class="chevron" aria-hidden="true"></span></button><span id="photo-count" aria-live="polite"></span><button type="button" id="next-photo" aria-label="다음 사진"><span class="chevron" aria-hidden="true"></span></button></div>
+          <button class="put-back return-button album-return" type="button" id="close-photos">앨범 내려놓기</button>
+        </div>
+      </div>
+    </section>
+    <section class="album-room location-room" id="locations" aria-labelledby="location-title" hidden>
+      <div class="album location-folio">
+        <div class="album-leaf album-intro">
+          <p class="folio-heading" id="location-kicker"></p><h2 id="location-title" tabindex="-1"></h2>
+          <p id="location-desc" class="album-desc"></p>
+          <p class="work-link" id="location-work"></p>
+          <div class="album-contact" id="location-contact" aria-hidden="true"></div>
+        </div>
+        <div class="album-leaf album-picture">
+          <figure class="photo-plate"><img id="location-img" draggable="false" alt="" width="720" height="480"><figcaption id="location-caption" aria-live="polite"></figcaption></figure>
+          <div class="photo-nav" id="location-nav" aria-label="장소 사진 넘기기"><button type="button" id="previous-location" aria-label="이전 사진"><span class="chevron" aria-hidden="true"></span></button><span id="location-count" aria-live="polite"></span><button type="button" id="next-location" aria-label="다음 사진"><span class="chevron" aria-hidden="true"></span></button></div>
+          <button class="put-back return-button album-return" type="button" id="close-location">서울 야경으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section class="tarot-table" id="tarot" hidden aria-labelledby="tarot-title">
+    <button type="button" class="look-up scene-arrow" id="look-up" aria-label="서울 야경으로 돌아가기"><span class="scene-chevron" aria-hidden="true"></span><small aria-hidden="true">서울 야경</small></button>
+    <div class="table-text reading-heading">
+      <h2 id="tarot-title" tabindex="-1">오늘의 한 장</h2>
+    </div>
+    <div class="daily-draw" id="daily-draw">
+      <p class="draw-instruction">마음에 떠오르는 생각을 하나 품고, 카드를 뽑아보세요.</p>
+      <button class="daily-deck" id="draw-card" type="button" aria-label="오늘의 카드 한 장 뽑기">
+        <span class="deck-leaf deck-bottom" aria-hidden="true"></span>
+        <span class="deck-leaf deck-middle" aria-hidden="true"></span>
+        <span class="deck-leaf deck-top" aria-hidden="true"></span>
+      </button>
+      <p class="draw-hint" aria-hidden="true">한 장 뽑기</p>
+    </div>
+    <article class="daily-reading" id="daily-reading" aria-labelledby="draw-name" hidden>
+      <div class="draw-face" aria-hidden="true">
+        <span id="draw-number" class="draw-number"></span>
+        <span id="draw-symbol" class="draw-symbol"></span>
+        <span id="draw-english" class="draw-english"></span>
+      </div>
+      <div class="draw-copy">
+        <h3 id="draw-name" tabindex="-1"></h3>
+        <p id="draw-message" class="draw-message"></p>
+        <p class="draw-note">같은 브라우저에서는 한국 시간 자정까지 같은 카드가 나와요.</p>
+        <button id="put-card-back" class="draw-dismiss" type="button">카드 내려놓기</button>
+      </div>
+    </article>
+  </section>
+</main>
+<dialog id="invitation" class="invitation" aria-label="너와 나의 계절 초대장">
+  <div id="invitation-closed" class="invitation-closed">
+    <button id="open-invitation" class="invitation-open" type="button" aria-label="초대장을 열어보세요">
+      <span class="envelope" aria-hidden="true"><span class="envelope-liner"></span><span class="envelope-flap"></span><span class="envelope-seal">✦</span><span class="envelope-mark">THE SEASONS OF YOU AND ME</span></span>
+      <span class="invitation-prompt">초대장을 열어보세요</span>
+    </button>
+  </div>
+  <article id="invitation-paper" class="invitation-paper" aria-labelledby="invitation-heading" hidden>
+    <img class="invitation-ivory" src="./invitation-ivory.svg" alt="" aria-hidden="true" width="600" height="520"><p class="invitation-overline" lang="en">INVITATION</p>
+    <h2 id="invitation-heading" tabindex="-1">설렘이 시작되는 곳으로<br>당신을 초대합니다.</h2>
+    <p class="invitation-copy">같은 도시, 서로 다른 일상 속에 살던 여덟 사람.<br class="invite-break"> 낯선 만남은 어떤 이야기로 이어질까요?</p>
+    <p class="invitation-title">〈너와 나의 계절〉</p>
+    <p class="invitation-watch">그들의 첫 만남을 함께 지켜봐 주세요.</p>
+    <button id="accept-invitation" type="button" class="invitation-accept">초대에 응하기 <span aria-hidden="true">↗</span></button>
+    <button id="close-invitation" type="button" class="invitation-accept" hidden>닫기</button>
+  </article>
+  <button id="skip-invitation" type="button" class="invitation-skip">바로 들어가기</button>
+</dialog>
+<noscript><p class="js-note">계절 노트와 인물 카드를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

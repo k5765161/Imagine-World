@@ -1,0 +1,50 @@
+/* Frontia review concept. The entry stays inside the gallery document. */
+.world-door[hidden] { display:none; }
+.world-door {
+  appearance:none; position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex:0 0 auto;
+  inline-size:clamp(15rem,23vw,21rem); min-block-size:50px;
+  margin-inline-start:auto; padding:.35rem 1rem;
+  border:1px solid #bc9a645e; border-radius:5px;
+  background:linear-gradient(90deg,#111a2b 1%,#182136 52%,#211c2b 100%);
+  color:#fff3dd; text-align:start; font:inherit; cursor:pointer;
+  transition:border-color .24s,box-shadow .24s;
+}
+.world-door:hover,.world-door:focus-visible { border-color:#dfc28a; box-shadow:inset 0 0 16px #d6a86625; }
+.world-door:focus-visible,.world-door-close:focus-visible { outline:2px solid #f5dba0; outline-offset:3px; }
+.world-door-copy { display:grid; gap:.14rem; z-index:1; }
+.world-door-label { font-family:Georgia,"Noto Serif KR",serif; font-size:1rem; font-weight:700; letter-spacing:.035em; }
+.world-door-note { color:#d9bf92; font-size:.8125rem; }
+.world-door-sill { position:absolute; inset:0 0 0 auto; width:60%; height:100%; color:#dcbc80; pointer-events:none; }
+.world-door-leaf { transform-box:fill-box; transform-origin:right center; transition:transform .3s, opacity .3s; }
+.world-door:hover .world-door-leaf,.world-door:focus-visible .world-door-leaf { transform:skewY(-8deg) scaleX(.58); opacity:.78; }
+.world-door-dialog {
+  width:min(34rem,calc(100% - 2rem)); max-height:calc(100% - 2rem); padding:0; margin:auto;
+  background:#151e31; color:#fbf0db; border:1px solid #b59b68; border-radius:.6rem;
+  overflow:auto; box-shadow:0 24px 70px #050812b3;
+}
+.world-door-dialog::backdrop { background:#0b101dd9; }
+.world-door-dialog[open] { animation:world-door-reveal .28s ease-out; }
+.world-door-content { padding:clamp(1.15rem,5vw,2rem); }
+.world-door-poster { aspect-ratio:2.75; background:#1b263e url("../world-seoul.webp") center 57%/cover no-repeat; border-bottom:1px solid #b59b6875; }
+.world-door-content .door-tag { margin:0 0 .45rem; color:#e0c395; font-size:.85rem; letter-spacing:.075em; }
+.world-door-content h2 { font-family:Georgia,"Noto Serif KR",serif; font-size:clamp(1.6rem,4vw,2.15rem); margin:0; }
+.world-door-content > p:not(.door-tag) { color:#e3dece; margin:.6rem 0 1.3rem; font-size:1rem; line-height:1.65; }
+.world-door-close { appearance:none; font:inherit; cursor:pointer; color:#f8e7c8; border:1px solid #b59b688c; background:#251f2d; border-radius:4px; padding:.55rem 1rem; min-height:44px; }
+.world-door-close:hover { border-color:#e1c38b; }
+@keyframes world-door-reveal { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+@media(max-width:1000px) {
+  .area .gallery-links .shell:has(.world-door:not([hidden])) { flex-wrap:wrap; row-gap:.55rem; }
+}
+@media(max-width:700px) {
+  .world-door { width:100%; margin-block-start:.23rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .world-door,.world-door-leaf,.world-door-dialog[open] { transition:none; animation:none; }
+}
+.world-choice { display:grid; gap:.6rem; width:100%; overflow:hidden; margin-top:1rem; padding:0 0 .7rem; appearance:none; cursor:pointer; text-align:start; color:inherit; font:inherit; background:#1b263e; border:1px solid #b59b6875; border-radius:.4rem; }
+.world-choice img { width:100%; height:auto; aspect-ratio:2.4; object-fit:cover; }
+.world-choice strong { padding-inline:.8rem; }
+.world-choice:is(:hover,:focus-visible) { border-color:#f5dba0; outline-offset:3px; }
+.world-choice-close { position:absolute; top:.8rem; right:.8rem; border:0; appearance:none; background:none; color:#f4deb5; width:44px; height:44px; font-size:1.45rem; cursor:pointer; }
+.world-choice-close:focus-visible { outline:2px solid #f5dba0; }
