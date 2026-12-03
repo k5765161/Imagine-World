@@ -1,4 +1,4 @@
-(() => {
+window.yerunMountWorldTouch = (signal) => {
  const scene = document.querySelector('.phone-layout .gates');
  if (!scene) return;
  const coarse = matchMedia('(hover: none) and (pointer: coarse)');
@@ -24,5 +24,6 @@
   lastPointer = '';
   delete scene.dataset.active;
   if (status) status.textContent = '';
- });
-})();
+ }, { signal });
+};
+if (!document.querySelector('script[src^="music-navigation.js"]')) window.yerunMountWorldTouch();

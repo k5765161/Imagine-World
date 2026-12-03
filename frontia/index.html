@@ -1,66 +1,163 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="frontia-document">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>프론티아 | 상상이 이루어지는 세계</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>프론티아 | 예린 엔터</title>
+  <meta name="description" content="프론티아의 작품 세계관, 창작 소설과 방명록.">
   <link rel="stylesheet" href="../style.css?v=gallery-links-5">
-  <link rel="stylesheet" href="../music-player.css?v=5">
-  <script src="../music-tracks.js?v=public-1" defer></script>
-  <script src="../music-player.js?v=6" defer></script>
-  <script src="../gallery-quicklinks.js?v=1" defer></script>
+  <link rel="stylesheet" href="../music-player.css?v=6">
+  <script src="../music-tracks.js?v=3" defer></script>
+  <script src="../music-player.js?v=7" defer></script>
+  <script src="../gallery-quicklinks.js?v=2" defer></script>
   <link rel="stylesheet" href="world-door.css?v=3">
-  <script src="world-door.js?v=2" defer></script>
+  <script src="world-door.js?v=5" defer></script>
+  <link rel="stylesheet" href="frontia.css?v=17">
+  <link rel="stylesheet" href="frontia-plaza.css?v=3">
+  <script src="districts.js" defer></script>
+  <script src="frontia-motion.js?v=1" defer></script>
 </head>
 <body class="area frontia">
-  <main class="shell">
-    <nav class="gallery-top" aria-label="사이트 이동">
-      <a class="gallery-brand" href="../?intro=1" aria-label="예린 엔터 대문으로 돌아가기"><svg viewBox="0 0 150 52" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M3 19q73 66 144-15"/><path fill="#e0ba78" d="M75 4q3 15 17 17-14 3-17 17-3-14-17-17 14-2 17-17z"/></svg><span>Yerun Ent.</span></a>
-      <a class="gallery-return" href="../main.html"><span aria-hidden="true">←</span> 두 세계로 돌아가기</a>
-    </nav>
-    <header>
-      <p class="kind">실사 세계관</p>
-      <h1>프론티아</h1>
-    </header>
-    <section class="worlds" aria-labelledby="worlds-title">
-      <h2 id="worlds-title">세계관</h2>
-      <!-- 공개 세계관을 추가할 때 아래 안내를 세계관 목록으로 바꾼다. -->
-      <p>〈너와 나의 계절〉의 서울을 둘러보세요.</p>
-    </section>
-  </main>
-  <footer class="gallery-links">
-    <div class="shell">
-      <h2 id="gallery-links-title">공식 채널</h2>
-      <nav aria-labelledby="gallery-links-title">
-        <a class="gallery-link gallery-art-music" href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l12-7z"/></svg><span class="gallery-copy"><strong>음악과 영상</strong><small>YouTube</small></span><span class="gallery-sr"> (새 탭)</span></a>
-        <a class="gallery-link gallery-art-seoul" href="https://frontia.ai/users/profile/6ae6a9d7ff4621b9584b7be5" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16m-8-8c4 4 4 12 0 16-4-4-4-12 0-16z"/></svg><span class="gallery-copy"><strong>현실 속 이야기</strong><small>Frontia</small></span><span class="gallery-sr"> (새 탭)</span></a>
-        <a class="gallery-link gallery-art-fantasy" href="https://crack.wrtn.ai/profile/8yocf5qY5NK-KKKOT0M1WjhU" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/></svg><span class="gallery-copy"><strong>상상 속 이야기</strong><small>Crack</small></span><span class="gallery-sr"> (새 탭)</span></a>
+  <a class="frontia-skip" href="#frontia-main">본문 바로가기</a>
+  <main id="frontia-main">
+    <div class="frontia-hero">
+      <h1 class="frontia-title">Frontia<span class="frontia-creator">_야간편집</span></h1>
+      <nav class="frontia-nav frontia-wrap" aria-label="프론티아 메뉴">
+        <a href="#works">프론티아 작품</a>
+        <span aria-hidden="true">/</span>
+        <a href="#novels">창작 소설</a>
+        <span aria-hidden="true">/</span>
+        <a href="#guestbook">방명록</a>
       </nav>
-      <button id="world-door" class="world-door" type="button" aria-haspopup="dialog" aria-controls="world-door-dialog" hidden>
-        <span class="world-door-copy"><span class="world-door-label">작품 세계관</span><span class="world-door-note">문을 열어보기</span></span>
-        <svg class="world-door-sill" aria-hidden="true" focusable="false" viewBox="0 0 200 50" preserveAspectRatio="xMaxYMid slice">
-          <defs><radialGradient id="door-glow"><stop stop-color="#dea773" stop-opacity=".52"/><stop offset="1" stop-color="#d8a976" stop-opacity="0"/></radialGradient><linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#f5d6a4" stop-opacity=".88"/><stop offset="1" stop-color="#986340" stop-opacity=".12"/></linearGradient></defs>
-          <ellipse cx="149" cy="38" rx="49" ry="34" fill="url(#door-glow)"/>
-          <path d="M95 45h98M115 42h62M128 47h58" fill="none" stroke="currentColor" stroke-opacity=".28"/>
-          <path d="M128 44V26a21 21 0 0 1 42 0v18m-38 0V26a17 17 0 0 1 34 0v18" fill="none" stroke="currentColor" stroke-opacity=".66"/>
-          <path d="M135 44V26a14 14 0 0 1 28 0v18Z" fill="url(#door-light)" opacity=".88"/>
-          <path class="world-door-leaf" d="M140 44V26a11 11 0 0 1 17-9v27Z" fill="#262337" stroke="currentColor" stroke-opacity=".83"/>
-          <circle cx="153" cy="33" r="1" fill="#fff0bf"/>
-          <path d="M172 10l1.4 3.5 3.6 1.5-3.6 1.5-1.4 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z" fill="#ead09a"/>
-        </svg>
+    </div>
+    <div class="frontia-landscape">
+    <div class="frontia-wrap frontia-content">
+    <div class="frontia-editorial">
+    <section class="frontia-section" aria-labelledby="worlds-title" id="works" tabindex="-1">
+      <div class="section-title world-heading" data-frontia-reveal>
+        <h2 id="worlds-title">프론티아 작품</h2>
+        <button id="world-door" class="world-door" type="button" aria-haspopup="dialog" aria-controls="world-door-dialog" hidden>
+        <span>전체 작품 보기</span><span aria-hidden="true">→</span>
       </button>
+      </div>
+      <div class="works-carousel" aria-label="프론티아 작품 둘러보기" data-order="recommended">
+        <div class="works-stage">
+          <article class="work-slide" data-position="center" data-recommended="1" data-title="너와 나의 계절">
+            <a class="work-open" href="world/">
+              <img src="./world/night-neighborhoods.webp" width="1672" height="941" alt="" decoding="async">
+              <span class="work-caption"><small>공개 작품</small><strong>너와 나의 계절</strong><span>세계관 살펴보기</span></span>
+            </a>
+            <button class="work-focus" type="button" aria-label="너와 나의 계절 카드 보기" hidden></button>
+          </article>
+          <article class="work-slide work-pending tone-1" data-position="right" data-recommended="2" data-title="출시 준비 중">
+            <div class="work-placeholder" aria-hidden="true"><i></i></div>
+            <div class="work-caption"><small>미공개</small><strong>출시 준비 중</strong></div>
+            <button class="work-focus" type="button" aria-label="출시 준비 중인 카드 1 보기"></button>
+          </article>
+          <article class="work-slide work-pending tone-2" data-position="off" data-recommended="3" data-title="출시 준비 중">
+            <div class="work-placeholder" aria-hidden="true"><i></i></div>
+            <div class="work-caption"><small>미공개</small><strong>출시 준비 중</strong></div>
+            <button class="work-focus" type="button" aria-label="출시 준비 중인 카드 2 보기"></button>
+          </article>
+          <article class="work-slide work-pending tone-3" data-position="off" data-recommended="4" data-title="출시 준비 중">
+            <div class="work-placeholder" aria-hidden="true"><i></i></div>
+            <div class="work-caption"><small>미공개</small><strong>출시 준비 중</strong></div>
+            <button class="work-focus" type="button" aria-label="출시 준비 중인 카드 3 보기"></button>
+          </article>
+          <article class="work-slide work-pending tone-4" data-position="left" data-recommended="5" data-title="출시 준비 중">
+            <div class="work-placeholder" aria-hidden="true"><i></i></div>
+            <div class="work-caption"><small>미공개</small><strong>출시 준비 중</strong></div>
+            <button class="work-focus" type="button" aria-label="출시 준비 중인 카드 4 보기"></button>
+          </article>
+        </div>
+        <div class="works-controls" hidden>
+          <button type="button" data-step="-1" aria-label="이전 작품">‹</button>
+          <span class="works-counter" role="status" aria-live="polite">1 / 5</span>
+          <button type="button" data-step="1" aria-label="다음 작품">›</button>
+          <button class="works-rotation" type="button" aria-label="자동 넘김 멈추기">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path class="pause-icon" d="M6 4h3v12H6zm5 0h3v12h-3z"/><path class="play-icon" d="m7 4 9 6-9 6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="frontia-section" aria-labelledby="novels-title" id="novels" tabindex="-1">
+      <div data-frontia-reveal>
+        <div class="section-title"><h2 id="novels-title">창작 소설</h2><button type="button" id="add-novel" hidden class="frontia-button" hidden>소설 등록</button></div>
+        <p class="section-lede">작품 세계관과 별개로 쓴 이야기.</p>
+      </div>
+      <p class="sections-note" id="novel-status" role="status">창작 소설은 준비 중이에요.</p>
+      <div id="novel-list" class="novel-list" data-frontia-reveal></div>
+    </section>
+    </div>
+    <section class="frontia-section" aria-labelledby="guest-title" id="guestbook" tabindex="-1">
+      <div class="guest-panel" data-frontia-reveal>
+        <div class="guest-heading">
+          <div>
+            <h2 id="guest-title">방명록</h2>
+            <p class="guest-subtitle">최근에 남긴 인사</p>
+          </div>
+          <button id="guest-history-open" hidden class="guest-history-link" type="button" aria-haspopup="dialog" aria-controls="guest-history">전체 보기</button>
+        </div>
+        <div class="guest-feed">
+          <p id="guest-status" role="status">공개 방명록은 준비 중이에요.</p>
+          <div class="guest-entries" role="region" aria-label="최근 방명록 글" tabindex="0" hidden>
+            <div id="guest-list" class="guest-list"></div>
+          </div>
+        </div>
+        <form id="guest-form" hidden class="frontia-form" aria-label="방명록에 인사 남기기" aria-describedby="guest-form-hint">
+          <label class="guest-field-label" for="guest-nickname">닉네임</label>
+          <input id="guest-nickname" name="nickname" placeholder="닉네임" maxlength="24" autocomplete="off" required>
+          <div class="guest-send-row">
+            <label class="guest-field-label" for="guest-body">내용</label>
+            <textarea id="guest-body" name="body" placeholder="인사를 남겨 주세요" rows="1" maxlength="50" aria-describedby="guest-body-count" required></textarea>
+            <button class="frontia-button" type="submit" disabled>전송</button>
+            <small id="guest-body-count" class="guest-count">0/50</small>
+          </div>
+          <p class="field-hint" id="guest-form-hint">글은 바로 공개돼요. 수정·삭제는 글을 쓴 브라우저에서 할 수 있어요.</p>
+        </form>
+        <form id="guest-admin-form" hidden class="frontia-form" aria-labelledby="guest-admin-label" hidden>
+          <p class="guest-admin-label" id="guest-admin-label"><span class="guest-admin-badge">관리자</span> Yerun Ent.로 글 남기기</p>
+          <div class="guest-send-row">
+            <label class="guest-field-label" for="guest-admin-body">관리자 글 내용</label>
+            <textarea id="guest-admin-body" name="body" placeholder="관리자 이름으로 인사를 남겨 주세요" rows="1" maxlength="50" aria-describedby="guest-admin-body-count" required></textarea>
+            <button class="frontia-button" type="submit" disabled>전송</button>
+            <small id="guest-admin-body-count" class="guest-count">0/50</small>
+          </div>
+        </form>
+        <p id="guest-compose-status" role="status"></p>
+      </div>
+    </section>
+    </div>
+    </div>
+  </main>
+  <footer class="gallery-links frontia-shortcuts">
+    <div class="shell">
+      <nav aria-label="프론티아 바로가기">
+        <a class="gallery-link gallery-art-music" href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer"><span class="gallery-copy"><strong>YouTube</strong><small>음악과 영상</small></span><span class="gallery-sr"> (새 탭)</span></a>
+        <a class="gallery-link gallery-art-fantasy" href="https://frontia.ai/users/profile/6ae6a9d7ff4621b9584b7be5" target="_blank" rel="noopener noreferrer"><span class="gallery-copy"><strong>Frontia</strong><small>제작자 프로필</small></span><span class="gallery-sr"> (새 탭)</span></a>
+        <a class="gallery-link gallery-art-worlds" href="../?intro=1" data-local-shortcut><span class="gallery-copy"><strong>Yerun Ent.</strong><small>처음으로 돌아가기</small></span></a>
+      </nav>
     </div>
   </footer>
   <dialog id="world-door-dialog" class="world-door-dialog" aria-labelledby="world-door-title">
     <div class="world-door-content">
-      <h2 id="world-door-title">세계관 선택</h2>
-      <form method="dialog"><button class="world-choice-close" type="submit" aria-label="세계관 선택 닫기">×</button></form>
+      <h2 id="world-door-title">작품 선택</h2>
+      <form method="dialog"><button class="world-choice-close" type="submit" aria-label="작품 선택 닫기">×</button></form>
       <button class="world-choice" type="button" data-world-path="world/">
         <img src="../world-seoul.webp" alt="" width="600" height="250" loading="lazy">
         <strong>너와 나의 계절</strong>
       </button>
+      <div class="world-choice-pending" aria-label="아직 공개되지 않은 작품"></div>
     </div>
   </dialog>
+  <dialog id="novel-reader" class="frontia-dialog" aria-labelledby="reader-title"><div class="dialog-head"><h2 id="reader-title" tabindex="-1"></h2><form method="dialog"><button class="frontia-button secondary" type="submit">닫기</button></form></div><p id="reader-summary"></p><h3>회차</h3><ol id="episode-list"></ol><article id="episode-read" hidden><h3 id="episode-title" tabindex="-1"></h3><div id="episode-text"></div></article></dialog>
+  <dialog id="novel-editor" class="frontia-dialog" aria-labelledby="editor-title"><div class="dialog-head"><h2 id="editor-title">창작 소설 편집</h2><form method="dialog"><button class="frontia-button secondary" type="submit">닫기</button></form></div><form id="novel-form" class="frontia-form"><label>제목<input name="title" maxlength="100" required></label><label>표지 이미지 주소<input name="cover" placeholder="https://…" maxlength="700"></label><label>짧은 소개<textarea name="summary" rows="2" maxlength="500" required></textarea></label><div id="episode-fields"></div><div class="form-row actions"><button id="episode-add" class="frontia-button secondary" type="button">회차 추가</button><button class="frontia-button" type="submit">저장</button></div><p id="novel-form-status" role="status"></p></form></dialog>
+  <dialog id="guest-history" class="frontia-dialog" aria-labelledby="guest-history-title">
+    <div class="dialog-head"><h2 id="guest-history-title">방명록 전체 보기</h2><form method="dialog"><button id="guest-history-close" class="frontia-button secondary" type="submit">닫기</button></form></div>
+    <p id="guest-history-status" class="sections-note" role="status"></p><div id="guest-history-list"></div>
+    <button class="frontia-button secondary" id="guest-more" type="button" hidden>이전 글 더 보기</button>
+  </dialog>
+  <dialog id="guest-editor" class="frontia-dialog" aria-labelledby="guest-editor-title"><div class="dialog-head"><h2 id="guest-editor-title">방명록 글 수정</h2><form method="dialog"><button class="frontia-button secondary" type="submit">닫기</button></form></div><form id="guest-change" class="frontia-form"><label id="guest-edit-nick">닉네임<input name="nickname" maxlength="24"></label><label id="guest-edit-text">내용<textarea name="body" rows="4" maxlength="50" aria-describedby="guest-edit-count"></textarea><small id="guest-edit-count" class="guest-count">0/50</small></label><p id="guest-confirm-copy" hidden>삭제한 글은 다시 볼 수 없어요.</p><button class="frontia-button" type="submit">확인</button><p id="guest-edit-status" role="status"></p></form></dialog>
   <aside id="site-music" data-gallery="frontia" aria-label="갤러리 음악"></aside>
 </body>
 </html>

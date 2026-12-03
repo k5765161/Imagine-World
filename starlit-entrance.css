@@ -85,6 +85,7 @@ h1{
  text-decoration:none;white-space:nowrap;text-shadow:0 2px 8px #091328;
  transition:color .35s ease,text-shadow .35s ease;
 }
+button.enter-world{appearance:none;border:0;background:none;cursor:pointer;line-height:inherit}
 .enter-world span{
  padding-bottom:.33em;border-bottom:1px solid #d7b986a6;
  transition:border-color .35s ease,box-shadow .35s ease;

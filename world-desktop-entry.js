@@ -1,4 +1,4 @@
-(() => {
+window.yerunMountWorldDesktop = () => {
  const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
  if (!desktopPointer.matches) return;
 
@@ -11,4 +11,5 @@
   entry.addEventListener('click', () => location.assign(destination));
   link.replaceWith(entry);
  }
-})();
+};
+if (!document.querySelector('script[src^="music-navigation.js"]')) window.yerunMountWorldDesktop();

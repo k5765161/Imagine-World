@@ -1,0 +1,119 @@
+.plaza {grid-template-rows:auto auto 1fr;align-content:start}
+.scenery .backdrop {object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity .55s ease-in-out,transform .8s ease-out}
+.scenery .square-backdrop {opacity:1}
+[data-room=square] .square-backdrop,
+[data-room=theatre] .theatre-backdrop,
+[data-room=guild] .guild-backdrop,
+[data-room=palace] .palace-backdrop {opacity:1;transform:scale(1)}
+.scenery img.palace-backdrop {object-position:69% center}
+.scenery img.guild-backdrop {object-position:center}
+.destinations {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.4rem;padding-block:.85rem;margin-top:.85rem}
+.destinations button {font:600 1rem/1.45 var(--serif);background:#182033bf;border:1px solid transparent;border-radius:.25rem;min-height:44px;padding:.45rem .9rem;cursor:pointer;text-shadow:0 1px 4px #151017}
+.destinations button:is(:hover,[aria-pressed=true]) {border-color:#dfc28a;color:#ffe4b5}
+.plaza .theatre {margin-top:1.5rem;align-self:end}
+/* The page layer shares the dimensions of the room artwork. Keep the paper
+   notes inside the illustrated board instead of painting another panel over it. */
+.plaza[data-room=guild] {min-height:max(39rem,100svh)}
+.plaza[data-room=guild] :is(.mast,.destinations) {position:relative;z-index:3}
+.guild-layer {position:absolute;inset:0;container-type:size;pointer-events:none;z-index:2}
+.guild {
+  --scene-w:max(100cqw,177.7cqh);
+  --scene-h:max(100cqh,56.28cqw);
+  position:absolute;
+  inset:max(10.25rem,calc(50% - var(--scene-h) * .304))
+        max(1rem,calc(50% - var(--scene-w) * .305))
+        max(1.25rem,calc(50% - var(--scene-h) * .276));
+  color:#fff2d5;display:flex;flex-direction:column;pointer-events:auto;isolation:isolate;
+}
+.guild-head {display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:.7rem}
+.guild h2,.palace h2 {font:500 clamp(1.6rem,3vw,2.45rem)/1.22 var(--serif);margin:0;text-shadow:0 2px 4px #321507}
+.guild button {cursor:pointer}
+#compose-note {
+  appearance:none;display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;
+  background:none;border:0;color:#fff0c4;font:400 2rem/1 system-ui,sans-serif;text-shadow:0 1px 5px #361600;
+}
+#compose-note:hover {color:#fff;filter:drop-shadow(0 0 6px #ffdeb3)}
+#guild-status,#guild-compose-status {margin:.3rem 0;font-size:.9rem;text-shadow:0 1px 3px #311609}
+#guild-status:empty,#guild-compose-status:empty {display:none}
+#retry-notes {align-self:start}
+#guild-notes {
+  list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;
+  gap:clamp(.78rem,2cqw,1.55rem);margin:0;padding:.65rem .45rem .9rem;min-height:0;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e8bd82 #572e21;
+}
+#guild-notes:focus-visible {outline:1px dashed #ffe9ab;outline-offset:-1px}
+#guild-notes li {
+  --paper-a:#f4deb3;--paper-b:#fff2ce;--tilt:-.65deg;
+  position:relative;display:flex;flex-direction:column;gap:.15rem;min-width:0;
+  padding:1rem .74rem .34rem;color:#382a22;overflow-wrap:anywhere;
+  background:linear-gradient(107deg,var(--paper-a),var(--paper-b));
+  box-shadow:0 4px 7px #2a130a9e,inset 0 0 16px #946b3a24;
+  border-radius:.12rem .2rem .42rem .2rem;transform:rotate(var(--tilt));
+}
+#guild-notes li:nth-child(3n+2){--paper-a:#f9e8c8;--paper-b:#fff8df;--tilt:.7deg}
+#guild-notes li:nth-child(3n+3){--paper-a:#ebcea2;--paper-b:#f8e2bd;--tilt:-.25deg}
+#guild-notes li::before {
+  content:"";position:absolute;width:.5rem;height:.5rem;border-radius:50%;top:.27rem;left:50%;
+  background:radial-gradient(circle at 35% 28%,#efd093,#9b6437 60%,#634125);
+  box-shadow:1px 2px 2px #50322295;
+}
+#guild-notes strong {font-size:.91rem;color:#553b2c}
+#guild-notes p {margin:.14rem 0 .3rem;white-space:pre-wrap;font:600 .97rem/1.48 var(--serif);flex:1}
+.guild-note-meta {display:flex;justify-content:space-between;align-items:center;gap:.25rem;min-height:22px}
+.guild-note-meta time {font-size:.73rem;color:#634634}
+.guild-note-meta button {background:none;border:0;min-height:35px;color:#774924;text-decoration:underline;padding:.15rem .25rem;font-size:.78rem}
+.guild-note-meta button:focus-visible,#guild-compose :focus-visible {outline-color:#774924}
+.guild-pager {display:flex;flex:none;justify-content:center;align-items:center;gap:1rem;margin-top:auto;padding-top:.25rem}
+.guild-pager button,.guild #retry-notes {
+  background:#4c281c;color:#fff0d0;border:1px solid #ffe0a37b;border-radius:.22rem;
+  min-height:44px;padding:.28rem .62rem;font-size:.83rem;
+}
+.guild-pager button:disabled {opacity:.54;cursor:default}
+#guild-page {white-space:nowrap;font-size:.83rem;text-shadow:0 1px 3px #311609}
+#guild-compose {
+  pointer-events:auto;max-height:calc(100dvh - 2rem);width:min(calc(100% - 1.5rem),25rem);
+  padding:1.2rem 1.3rem;color:#412b25;background:#fff0cf;border:1px solid #d1a66a;
+  border-radius:.28rem;box-shadow:0 1rem 4rem #130b07a8;
+}
+#guild-compose::backdrop {background:#1b1111a6}
+.guild-compose-head {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.guild-compose-head h2 {margin:0;font:600 1.45rem/1.3 var(--serif)}
+#close-compose {background:none;color:#412b25;border:0;min-width:44px;min-height:44px;font-size:1.6rem;cursor:pointer}
+#guild-form {display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+#guild-form label {display:grid;gap:.3rem;font-size:.9rem}
+#guild-form input,#guild-form textarea {border:1px solid #ab8b67;border-radius:.2rem;background:#fffaf0;color:#2b251e;padding:.55rem;font:inherit;font-size:1rem;width:100%}
+#guild-form textarea {resize:vertical}
+#guild-count {text-align:right;font-size:.8rem;color:#644830}
+#guild-compose-status {color:#782f22;text-shadow:none}
+#guild-form .ink-button {justify-self:end;min-height:44px;border:1px solid #8e6742;color:#fff5da;background:#503227;padding:.42rem .9rem;border-radius:.2rem;cursor:pointer}
+.palace {align-self:end;text-shadow:0 2px 8px #131826}
+.palace p {margin:.6rem 0 0}
+@media(max-width:680px) {
+  .plaza {gap:.5rem}
+  .destinations {gap:.25rem;margin-top:.8rem}
+  .destinations button {font-size:.87rem;padding:.3rem .55rem}
+  .plaza .theatre,.palace {align-self:stretch;margin-top:auto}
+  .plaza .theatre {padding-top:2rem}
+  .guild {--scene-w:max(100cqw,56.28cqh);--scene-h:max(100cqh,177.7cqw);
+    inset:max(11.75rem,calc(50% - var(--scene-h) * .248)) max(1rem,calc(50% - var(--scene-w) * .365)) max(2.2rem,calc(50% - var(--scene-h) * .285));
+  }
+  .guild h2 {font-size:1.45rem}
+  #guild-notes {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  #guild-notes p {font-size:.92rem}
+  .guild-pager {gap:.48rem}
+  .plaza + #site-music {top:auto;bottom:.5rem;height:max-content}
+}
+@media(max-width:380px) {#guild-notes {grid-template-columns:1fr}.guild{inset-block-start:max(13rem,calc(50% - var(--scene-h) * .248))}}
+@media(prefers-reduced-motion:no-preference) {
+  [data-panel]:not(.guild-layer):not([hidden]) {animation:room-arrival .4s ease-out}
+  @keyframes room-arrival {from {opacity:.55;transform:translateY(6px)} to {opacity:1;transform:none}}
+}
+
+@media(max-width:680px){
+  .scenery .guild-art{height:100%;min-height:0;max-height:none}
+  .plaza[data-room=guild] .scenery::after{background:linear-gradient(180deg,#1713227d,transparent 28% 68%,#1713225e)}
+}
+@media(max-width:380px){
+  .plaza[data-room=guild] .mast nav :is(a,button){min-height:38px}
+  .guild{inset-block-start:max(14.2rem,calc(50% - var(--scene-h) * .248))}
+}

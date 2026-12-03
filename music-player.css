@@ -38,3 +38,18 @@
 
 #site-music.is-dragging .music-toggle{cursor:grabbing}
 .music-reset{margin-top:.62rem;min-height:36px;padding:0 .45rem;border:1px solid #ecd1a159;border-radius:.38rem;background:transparent}
+
+/* Place both gallery pets by the top-right safe area. Dragging still takes precedence. */
+body #site-music:is([data-gallery="frontia"],[data-gallery="crack"]) {
+  top:calc(env(safe-area-inset-top,0px) + .8rem);
+  right:calc(env(safe-area-inset-right,0px) + .85rem);
+  bottom:auto;
+}
+@media(max-width:680px) {
+  body:has(#site-music[data-gallery="crack"]) .mast {flex-wrap:wrap;gap:.35rem}
+  body:has(#site-music[data-gallery="crack"]) .mast h1 {flex:0 0 100%;padding-inline-end:3.7rem}
+  body:has(#site-music[data-gallery="crack"]) .mast nav {width:100%;justify-content:flex-end;column-gap:.32rem}
+}
+@media(min-width:681px) {
+  body:has(#site-music[data-gallery="crack"]) .mast nav {padding-right:max(3.55rem,4vw)}
+}

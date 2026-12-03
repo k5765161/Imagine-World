@@ -2,22 +2,89 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>크랙 | 상상이 이루어지는 세계</title>
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#182542">
+  <meta name="description" content="야간편집의 크랙 작품을 둘러보는 애니메이션 광장.">
+  <title>Crack_야간편집 | Yerun Ent.</title>
+  <link rel="stylesheet" href="./plaza.css?v=1">
+  <link rel="stylesheet" href="./rooms.css?v=6">
+  <link rel="stylesheet" href="../music-player.css?v=6">
+  <script src="../music-player.js?v=7" defer></script>
+  <script src="./plaza.mjs?v=2" type="module"></script>
+  <script src="./rooms.mjs?v=public-1" type="module"></script>
 </head>
-<body class="area crack">
-  <main class="shell">
-    <a class="back" href="../index.html">첫 화면</a>
-    <header>
-      <p class="kind">애니메이션 세계관</p>
-      <h1>크랙</h1>
+<body>
+  <main class="plaza" id="top" data-room="square" data-static-release>
+    <div class="scenery" aria-hidden="true">
+      <img class="backdrop square-backdrop" src="./fountain-square.jpg?v=2" fetchpriority="high" alt="">
+      <img class="backdrop theatre-backdrop" src="./theatre.jpg?v=2" alt="">
+      <picture class="guild-art"><source media="(max-width:680px)" srcset="./guild-board-phone.webp"><img class="backdrop guild-backdrop" src="./guild-board-wide.webp" alt=""></picture>
+      <img class="backdrop palace-backdrop" src="./palace.jpg" alt="">
+    </div>
+    <header class="mast">
+      <h1>Crack<span>_야간편집</span></h1>
+      <nav aria-label="사이트 이동">
+        <a data-plaza-nav href="../?intro=1">Yerun Ent.</a>
+        <a data-plaza-nav href="https://crack.wrtn.ai/profile/8yocf5qY5NK-KKKOT0M1WjhU" target="_blank" rel="noopener noreferrer">제작자 프로필<span class="sr"> (새 탭)</span></a>
+        <a data-plaza-nav href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer">YouTube<span class="sr"> (새 탭)</span></a>
+      </nav>
     </header>
-    <section class="worlds" aria-labelledby="worlds-title">
-      <h2 id="worlds-title">세계관</h2>
-      <!-- 공개 세계관을 추가할 때 아래 안내를 세계관 목록으로 바꾼다. -->
-      <p>공개된 세계관이 아직 없습니다.</p>
+    <nav class="destinations" id="places" aria-label="장소 선택">
+      <button type="button" data-go="square" aria-pressed="true">광장</button>
+      <button type="button" data-go="theatre" aria-pressed="false"><span>극장</span></button>
+      <button type="button" data-go="guild" aria-pressed="false"><span>길드</span></button>
+      <button type="button" data-go="palace" aria-pressed="false"><span>왕궁</span></button>
+    </nav>
+    <section class="theatre" data-panel="theatre" aria-label="이야기 극장" hidden>
+      <button class="details-toggle" id="work-details" type="button" aria-expanded="true" aria-controls="feature" hidden><span>선택한 작품 소개</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      <div class="feature" id="feature">
+        <div class="featured-cover" id="featured-cover"></div>
+        <div class="featured-copy" id="featured-copy" aria-live="polite">
+          <p class="eyebrow" id="work-status">상영 준비 중</p>
+          <h2 id="work-title">광장의 첫 상영</h2>
+          <p class="synopsis" id="work-intro">아직 이 광장에 연결된 작품은 없어요. 표지를 넘겨 광장에 걸릴 작품의 자리를 먼저 둘러보세요.</p>
+          <button id="work-start" class="start" type="button" hidden>작품 시작하기<span class="sr"> (새 탭)</span></button>
+        </div>
+      </div>
+      <div class="browse" aria-label="작품 선택">
+        <div class="browse-top">
+          <h2>작품 둘러보기</h2>
+          <div class="pager"><button class="step" data-step="-1" type="button" aria-label="이전 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="work-count" aria-hidden="true"></span><button class="step" data-step="1" type="button" aria-label="다음 작품"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        </div>
+        <div id="covers" class="covers" aria-label="작품 표지 목록"></div>
+      </div>
     </section>
+    <div class="guild-layer" data-panel="guild" hidden>
+      <section class="guild" aria-labelledby="guild-title">
+        <header class="guild-head">
+          <h2 id="guild-title">길드 게시판</h2>
+          <button id="compose-note" type="button" hidden aria-label="쪽지 쓰기" aria-haspopup="dialog" aria-controls="guild-compose"><span aria-hidden="true">＋</span></button>
+        </header>
+        <p id="guild-status" role="status">공개 길드 쪽지는 준비 중이에요.</p>
+        <button id="retry-notes" type="button" hidden>다시 불러오기</button>
+        <ul id="guild-notes" aria-label="길드 쪽지" tabindex="0" hidden></ul>
+        <nav class="guild-pager" aria-label="쪽지 페이지" hidden>
+          <button type="button" id="newer-notes">‹ <span>새 쪽지</span></button>
+          <span id="guild-page" aria-live="polite"></span>
+          <button type="button" id="older-notes"><span>이전 쪽지</span> ›</button>
+        </nav>
+      </section>
+      <dialog id="guild-compose" aria-labelledby="guild-compose-title">
+        <div class="guild-compose-head"><h2 id="guild-compose-title">쪽지 남기기</h2><button id="close-compose" type="button" aria-label="쪽지 작성 닫기">×</button></div>
+        <form id="guild-form">
+          <label>닉네임<input name="nickname" required maxlength="24" autocomplete="nickname" autofocus></label>
+          <label>한마디<textarea name="body" required maxlength="50" rows="3"></textarea></label>
+          <output id="guild-count">0/50</output>
+          <p id="guild-compose-status" role="status"></p>
+          <button class="ink-button" type="submit">게시판에 붙이기</button>
+        </form>
+      </dialog>
+    </div>
+    <section class="palace" data-panel="palace" aria-labelledby="palace-title" hidden>
+      <h2 id="palace-title">왕궁</h2><p>준비 중</p>
+    </section>
+    <noscript><p class="js-off">작품 둘러보기를 사용하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
+  <aside id="site-music" data-gallery="crack" aria-label="광장 음악"></aside>
 </body>
 </html>

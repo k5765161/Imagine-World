@@ -34,7 +34,10 @@
     return {name,age,job,mbti,traits,quote:quotes[i],home,desc,position:seatPositions[i],image,photos,kind:'person',work:{label:'관련 작품',url:null}};
   });
   const places=[
-    {kind:'place',name:'한강공원',x:44,y:72,desc:'해가 지면 다리의 불빛이 수면까지 내려오는, 서울의 긴 산책길.',photos:[photo('강변 산책길',scene('river-path'),'서울 한강변 산책길'),photo('한강의 다리와 불빛','../../world-seoul.webp','한강 위 다리 불빛')],work:{label:'관련 장면',url:null}}
+    {kind:'place',name:'남산',x:53,y:17,desc:'산책을 멈추면 언덕 너머 서울의 불빛이 층층이 보이는 곳.',photos:[photo('언덕 위의 서울',scene('namsan'),'남산 언덕의 푸른 야경')],work:{label:'관련 장면',url:null}},
+    {kind:'place',name:'한강공원',x:44,y:72,desc:'해가 지면 다리의 불빛이 수면까지 내려오는, 서울의 긴 산책길.',photos:[photo('강변 산책길',scene('river-path'),'서울 한강변 산책길'),photo('한강의 다리와 불빛','../../world-seoul.webp','한강 위 다리 불빛')],work:{label:'관련 장면',url:null}},
+    {kind:'place',name:'롯데월드타워',x:91,y:27,desc:'강 건너에서도 쉽게 찾을 수 있는 서울 동쪽의 이정표.',photos:[photo('도시의 이정표','./night.webp','서울 시가지와 타워가 보이는 야경')],work:{label:'관련 장면',url:null}},
+    {kind:'company',name:'예린 엔터',x:67,y:52,desc:'현대의 기술로, 아날로그의 감성을 이어가다.',photos:[photo('가상의 예린 엔터 사옥',img('company'),'예린 엔터 건물을 상상한 실사풍 이미지')],work:{label:'예린 엔터 음악과 영상',url:'https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw'}}
   ];
   // Demonstration records only: coordinates position UI controls, not actual locations.
   // Confirmed records can replace these later using the same id, photos and work.url fields.
@@ -48,5 +51,5 @@
     {chapter:'첫 장',title:'처음 만나는 저녁',text:'평소보다 조금 일찍 일을 마치고, 여덟 사람은 약속된 장소로 향합니다. 무슨 일을 하는지 말하기도 전에, 누군가는 창가 자리를 고르고 누군가는 물잔을 먼저 채웁니다. 이 이야기는 그날 저녁의 작은 인사에서 시작됩니다.',image:img('house'),alt:'따뜻한 불이 켜진 서울의 벽돌집',caption:'여덟 사람을 기다리는 불빛'},
     {chapter:'다음 이야기',title:'저마다의 서울',text:'연애 프로그램 한 편과 여덟 사람의 개인 이야기. 아홉 편은 같은 서울을 공유합니다. 그날 밖에서 각자가 보내는 하루는 도시 곳곳의 사진에서 먼저 살펴볼 수 있습니다.',image:scene('river-path'),alt:'가로등이 켜진 한강 산책길',caption:'각자의 하루가 이어지는 길'}
   ];
-  window.seasons = {people,places,district,book,music:null};
+  window.seasons = {people,places,district,book,music:{title:'너와 나의 계절',src:'../../audio/the-seasons-of-you-and-me.mp3'}};
 })();

@@ -47,7 +47,8 @@
   const audio = root.querySelector('audio');
   const status = root.querySelector('[role=status]');
   const reset = root.querySelector('.music-reset');
-  const storageKey = 'yerun.music.pet.v1.' + root.dataset.gallery;
+  const placementVersion = ['frontia','crack'].includes(root.dataset.gallery) ? 'v2' : 'v1';
+  const storageKey = 'yerun.music.pet.' + placementVersion + '.' + root.dataset.gallery;
   let current = -1, gesture = null, ignoreClick = false, position = null;
   const viewport = () => ({
     w: document.documentElement.clientWidth,
