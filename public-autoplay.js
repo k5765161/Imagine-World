@@ -1,6 +1,5 @@
 // Sound is best-effort until the browser permits it after a user gesture.
 (() => {
-  const src = new URL('audio/the-seasons-of-you-and-me.mp3', document.currentScript.src).href;
   const key = 'yerun.public.music.v1';
   const read = () => {
     try { return JSON.parse(sessionStorage.getItem(key)) || {}; }
@@ -51,24 +50,4 @@
     });
     attempt();
   };
-
-  const gate = document.querySelector('[data-entrance-music]');
-  if (!gate) return;
-  const audio = document.createElement('audio');
-  audio.preload = 'none';
-  audio.src = src;
-  audio.volume = .35;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:10;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid #e4c99a80;background:#131827e8;color:#fff0d6;font:inherit;font-size:12px;cursor:pointer';
-  const sync = () => {
-    button.textContent = audio.paused || audio.ended ? '♪ 음악 켜기' : 'Ⅱ 음악 멈추기';
-  };
-  button.addEventListener('click', () => {
-    if (audio.paused) void audio.play().catch(sync); else audio.pause();
-  });
-  for (const event of ['play','pause','ended']) audio.addEventListener(event, sync);
-  sync();
-  gate.append(audio, button);
-  window.yerunPublicAutoplay(audio, () => audio.play(), {skip:target => button.contains(target),onBlocked:sync});
 })();
