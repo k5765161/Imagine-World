@@ -208,6 +208,7 @@ if(music?.src){
   play.hidden=$('volume-label').hidden=false;document.querySelector('.music').removeAttribute('data-pending');
   audio.src=music.src;audio.volume=Number(vol.value);$('track-label').textContent=music.title;play.disabled=vol.disabled=false;play.textContent='▶';
   play.addEventListener('click',async()=>{try{if(audio.paused)await audio.play();else audio.pause();}catch{$('track-label').textContent='음악을 불러오지 못했어요';}});
+  window.yerunPublicAutoplay?.(audio, () => audio.play(), {skip:target => play.contains(target) || vol.contains(target)});
   vol.addEventListener('input',()=>{audio.volume=Number(vol.value);});
   ['pause','play','ended'].forEach(event=>audio.addEventListener(event,()=>{play.classList.toggle('playing',!audio.paused);play.textContent=audio.paused?'▶':'Ⅱ';play.setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시 정지');}));
 }

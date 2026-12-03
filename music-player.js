@@ -214,6 +214,15 @@
   };
   for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, sync);
   sync();
+  if (root.dataset.gallery === 'frontia' && tracks.length && window.yerunPublicAutoplay) {
+    current = 0;
+    buttons[0].setAttribute('aria-current', 'true');
+    audio.src = tracks[0].src;
+    audio.hidden = false;
+    window.yerunPublicAutoplay(audio, () => audio.play().then(() => setStatus('')), {
+      skip:target => root.contains(target)
+    });
+  }
   toggle.addEventListener('click', event => {
     if (ignoreClick && event.detail !== 0) { ignoreClick = false; return; }
     setOpen(panel.hidden);
