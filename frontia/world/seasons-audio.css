@@ -1,0 +1,24 @@
+.seasons-audio[hidden],.seasons-audio-status[hidden]{display:none}
+.seasons-audio{
+  position:relative;display:flex;align-items:center;gap:8px;
+  margin-inline-start:auto;max-width:min(54vw,13rem);padding:2px 3px 2px 12px;
+  border:1px solid #dbbf8a70;border-radius:999px;background:#211c2deb;
+  color:#fff2da;box-shadow:0 3px 14px #0e0a1760;
+}
+.seasons-audio-copy{display:grid;min-width:0;line-height:1.2}
+.seasons-audio-label{font:600 .67rem/1.1 system-ui,sans-serif;color:#ecd29e}
+#seasons-audio-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .86rem/1.35 var(--serif)}
+.seasons-audio-toggle{
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:#fff2da;
+}
+.seasons-audio-toggle:hover{background:#fff2da1a}
+.seasons-audio-toggle:focus-visible{outline:2px solid #f6d79e;outline-offset:-3px}
+.seasons-audio .seasons-pause,.seasons-audio.is-playing .seasons-play{display:none}
+.seasons-audio.is-playing .seasons-pause{display:block}
+.seasons-audio-status{position:absolute;top:calc(100% + 5px);right:0;width:max-content;max-width:min(64vw,16rem);padding:5px 8px;border-radius:6px;background:#211c2df5;color:#fff2da;font:.75rem/1.4 system-ui,sans-serif}
+@media(max-width:760px){
+  body .mast{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .seasons-audio{gap:3px;padding:0 2px 0 9px}
+  #seasons-audio-title{font-size:.78rem}
+}

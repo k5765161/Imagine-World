@@ -13,11 +13,6 @@ img{display:block;max-width:100%}
 .mast>*{pointer-events:auto}
 .brand{min-height:44px;display:grid;place-items:center}
 .brand img{width:138px;height:auto;filter:drop-shadow(0 2px 7px #100e18)}
-.music{display:flex;gap:8px;align-items:center;color:#e9cda3;font-size:.77rem}
-.disc{width:37px;height:37px;border:1px solid #b79866;border-radius:50%;background:radial-gradient(circle,#241625 0 7%,#dbb274 8% 22%,#382c31 24% 27%,#24212a 29% 38%,#62504e 39% 41%,#231e29 43% 48%,#675252 49% 51%,#2c222e 53% 60%,#4b3941 61% 63%,#221d28 65%);text-shadow:0 1px 5px #281725}
-.disc.playing{box-shadow:0 0 12px #edcea85c}
-.music input{accent-color:#dec18b;width:clamp(38px,6vw,83px)}
-.music input:disabled{display:none}
 .city{position:relative;min-height:max(690px,100svh);isolation:isolate;background:#24243c;overflow:hidden}
 .city::after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,#2b1a1a);pointer-events:none;z-index:-1}
 .skyline,.skyline img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2}
@@ -134,7 +129,7 @@ h1{font-size:clamp(2.4rem,4.55vw,5.05rem);margin:0;line-height:1.16;letter-spaci
 @media(min-width:1550px) and (min-height:830px){.tarot-grid{grid-template-columns:repeat(8,minmax(0,1fr));width:min(95%,1310px);gap:22px}.tarot-table{display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:900px) and (min-width:761px){h1{font-size:2.65rem}.hero{left:4%}.album-room{padding-inline:5%}}
 @media(max-width:760px){
-  .mast{padding:5px 17px}.brand img{width:105px}.music{font-size:.71rem}.disc{height:32px;width:32px}
+  .mast{padding:5px 17px}.brand img{width:105px}
   .city{min-height:max(765px,100svh)}
   .skyline img{object-position:56% center}
   .skyline::after{background:linear-gradient(#202039a3,transparent 44%,#321d1a78)}
@@ -346,7 +341,6 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 .seasons-pc .skyline::after{background:radial-gradient(ellipse at 9% 37%,#151325b8,transparent 49%),linear-gradient(0deg,#29172178,transparent 29%)}
 .seasons-pc .city .hero .lede{color:#fff2e0;text-shadow:0 1px 3px #0f0e1c,0 2px 12px #171220}
 .seasons-pc .city-controls::before{content:"";position:absolute;inset:auto 0 0;height:clamp(75px,15vh,145px);background:linear-gradient(0deg,#261518bd,#2b1a1a2f 67%,transparent);pointer-events:none}
-.seasons-pc .music[data-pending]{font: .8rem var(--serif);opacity:.86;text-shadow:0 2px 6px #100e18}
 .seasons-pc .left-book,.seasons-pc .loose-print{min-height:44px;transition:filter .2s,translate .2s}
 .seasons-pc .left-book:is(:hover,:focus-visible),.seasons-pc .loose-print:is(:hover,:focus-visible){translate:0 -4px;filter:brightness(1.18)}
 .desk-invitation{position:absolute;z-index:2;left:clamp(180px,24vw,390px);bottom:clamp(45px,8vh,93px);width:clamp(70px,8vw,117px);height:65px;display:grid;place-items:center}

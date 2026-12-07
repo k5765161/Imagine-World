@@ -135,7 +135,7 @@ function photoViewer(surface,prefix){
     if(prefix==='location')$('close-location').textContent=item.kind==='district'?'약도로 돌아가기':sceneMode.getAttribute('aria-pressed')==='true'?'장면으로 돌아가기':'서울 야경으로 돌아가기';
     field('desc').textContent=prefix==='photo'?item.desc+' · '+item.home:item.desc;
     const work=field('work');work.replaceChildren();
-    if(item.work?.url){const a=node('a','',item.work.label);a.href=item.work.url;a.target='_blank';a.rel='noopener noreferrer';work.append(a);}
+    if(item.work?.url){const a=node('a','',item.work.label);a.href=item.work.url;a.target='_blank';a.rel='noopener noreferrer';window.yerunQuietLink?.(a);work.append(a);}
     else if(item.kind==='district')work.textContent='프로그램 이야기는 아직 연결되지 않았어요.';
     else work.textContent=invitationEnabled?(prefix==='photo'?'이 사람의 이야기는 공개 후 이곳에서 만날 수 있어요.':'이곳의 장면은 아직 공개되지 않았어요.'):(item.work?.label??'관련 작품')+' · 공개 후 연결';
     field('contact').replaceChildren(...item.photos.slice(1,4).map(photo=>picture(photo.file,'','')));
@@ -203,19 +203,9 @@ $('open-film').addEventListener('click',e=>{
   const river=data.places.find(place=>place.name==='한강공원');
   if(river)openLocation(river,e.currentTarget);
 });
-const music=data.music,audio=$('track'),play=$('play'),vol=$('volume');
-if(music?.src){
-  play.hidden=$('volume-label').hidden=false;document.querySelector('.music').removeAttribute('data-pending');
-  audio.src=music.src;audio.volume=Number(vol.value);$('track-label').textContent=music.title;play.disabled=vol.disabled=false;play.textContent='▶';
-  play.addEventListener('click',async()=>{try{if(audio.paused)await audio.play();else audio.pause();}catch{$('track-label').textContent='음악을 불러오지 못했어요';}});
-  window.yerunPublicAutoplay?.(audio, () => audio.play(), {skip:target => play.contains(target) || vol.contains(target)});
-  vol.addEventListener('input',()=>{audio.volume=Number(vol.value);});
-  ['pause','play','ended'].forEach(event=>audio.addEventListener(event,()=>{play.classList.toggle('playing',!audio.paused);play.textContent=audio.paused?'▶':'Ⅱ';play.setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시 정지');}));
-}
 // The PC preview uses the same page at desktop dimensions; leave the mobile tour unchanged.
 const invitationEnabled=matchMedia('(min-width:761px)').matches;
 document.body.classList.toggle('seasons-pc',invitationEnabled);
-if(!invitationEnabled){play.hidden=false;$('track-label').textContent=music?.src?music.title:'음악 공개 예정';}
 {
   const dialog=$('invitation'),desk=$('reopen-invitation'),sealed=$('invitation-closed'),paper=$('invitation-paper');
   const opener=$('open-invitation'),accept=$('accept-invitation'),skip=$('skip-invitation'),close=$('close-invitation');
@@ -249,6 +239,8 @@ if(!invitationEnabled){play.hidden=false;$('track-label').textContent=music?.src
   function finish(){
     if(entering||!dialog.open||replay)return;
     entering=true;
+    // Start within the visitor's acceptance gesture, not after the animation.
+    dialog.dispatchEvent(new Event('seasons:enter'));
     try{localStorage.setItem(storageKey,String(Date.now()));}catch{/* Browser storage is optional. */}
     const reveal=()=>{
       dialog.close();dialog.classList.remove('leaving');entering=false;

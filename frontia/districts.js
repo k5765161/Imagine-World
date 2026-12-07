@@ -11,13 +11,14 @@
       else links[index].removeAttribute('aria-current');
     });
   }
-  for (const link of links) {
+  for (const [index, link] of links.entries()) {
+    const hash = link.hash;
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      if (location.hash !== hash) history.pushState(null, '', hash);
       selectSection();
-      document.querySelector(link.hash).focus({preventScroll:true});
+      sections[index].focus({preventScroll:true});
     });
   }
   window.addEventListener('popstate', selectSection);

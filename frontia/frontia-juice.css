@@ -1,0 +1,211 @@
+/* Juice study: courtyard photograph, restrained wordmark, centered work and bottom navigation. */
+html.frontia-document { background: #15130f; }
+.area.frontia { background: #15130f; }
+.area.frontia::before {
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  background: linear-gradient(180deg,#0b0a09e0,transparent 32%,#15100e24 59%,#0b0a09e8),
+              url("./juice/courtyard.jpg") center center / cover no-repeat;
+}
+.frontia #frontia-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  --juice-edge: clamp(1rem,4vw,4rem);
+  --juice-ink: #fffaf1;
+}
+.frontia .frontia-hero {
+  min-height: 0;
+  padding: max(clamp(.95rem,3svh,2.25rem),env(safe-area-inset-top)) var(--juice-edge) .4rem;
+  text-align: center;
+}
+.frontia .frontia-hero::after,
+.frontia .frontia-landscape::before { background: none; }
+.frontia .frontia-title {
+  position: static;
+  margin: 0;
+  color: var(--juice-ink);
+  font: 400 clamp(3.1rem,min(9.3vw,14svh),8.1rem)/.93 Georgia,serif;
+  letter-spacing: -.048em;
+  text-shadow: 0 .12em .38em #150c09ad;
+}
+.frontia .frontia-creator {
+  display: block;
+  margin: .42rem 0 0;
+  font: 500 clamp(.83rem,1.6vw,1.03rem)/1.25 system-ui,sans-serif;
+  letter-spacing: .07em;
+}
+.frontia[data-district] .frontia-landscape,
+.frontia .frontia-landscape {
+  flex: 1 0 auto;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+}
+.frontia[data-district] .frontia-content,
+.frontia .frontia-content {
+  width: min(calc(100% - 2 * var(--juice-edge)),63rem);
+  margin-inline: auto;
+}
+.frontia[data-district] .frontia-editorial { max-width: none; }
+.frontia[data-district] .frontia-section:not([hidden]) { animation: none; }
+.frontia .frontia-section { padding: clamp(.7rem,2.5svh,1.5rem) 0; }
+.frontia #works {
+  min-block-size: 0;
+  grid-template-rows: auto auto auto;
+  row-gap: .15rem;
+}
+.frontia #works .world-heading {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.frontia .works-carousel { --card-width: clamp(19rem,54%,35rem); --side-offset: 59%; }
+.frontia .works-stage {
+  height: clamp(13rem,42svh,24rem);
+  filter: none;
+}
+.frontia .work-slide {
+  inset-block: 3%;
+  transform: translateX(-50%) translateX(var(--offset)) scale(var(--size));
+  border: 1px solid #fff5e15e;
+  border-radius: .2rem;
+  color: var(--juice-ink);
+  background: #151511;
+  box-shadow: none;
+}
+.frontia .work-slide[data-position="center"] { animation: none; }
+.frontia .work-slide[data-position="center"]:focus-within { outline-color: #fff2d4; outline-offset: 1px; }
+.frontia .work-slide[data-position]:not([data-position="center"]) { filter: brightness(.75); }
+.frontia .work-slide:is([data-position="left"],[data-position="right"]) { opacity: .7; }
+.frontia .work-placeholder { background: linear-gradient(145deg,#34302b,#161614 80%); }
+.frontia .work-placeholder i { opacity: .26; }
+.frontia .work-caption {
+  padding: clamp(.78rem,2.1vw,1.45rem);
+  color: var(--juice-ink);
+  background: linear-gradient(transparent,#100d0ad6 42%,#0a0807f0);
+  text-shadow: 0 1px 5px #000;
+}
+.frontia .work-caption small { color: #f2dbc0; font-size: .78rem; }
+.frontia .work-caption strong { font-size: clamp(1.18rem,2.5vw,1.9rem); font-weight: 500; }
+.frontia .work-caption span { font-size: .87rem; }
+.frontia .work-slide:is([data-position="left"],[data-position="right"]) .work-caption strong { font-size: .86rem; }
+.frontia .works-controls { gap: .35rem; }
+.frontia .works-controls button,
+.frontia .works-controls .works-rotation {
+  color: var(--juice-ink); background: #16110c7a; border: 1px solid transparent;
+  text-shadow: 0 1px 4px #000; border-radius: .25rem;
+}
+.frontia .works-controls button:is(:hover,:focus-visible) {
+  background: #211a13e6; border-color: #f6dfbcbd;
+}
+.frontia .works-counter { color: var(--juice-ink); font-size: .82rem; }
+.frontia #works > .world-door { min-height: 44px; font-size: .89rem; }
+.frontia .frontia-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .25rem var(--juice-edge) max(.55rem,env(safe-area-inset-bottom));
+  gap: .35rem 1.35rem;
+  background: linear-gradient(transparent,#0b0908dd);
+}
+.frontia[data-district=guestbook] .guest-panel { margin-inline: auto; }
+@media (max-width: 700px) {
+  .area.frontia::before { background-position: 48% center; }
+  .frontia .frontia-title { font-size: clamp(2.75rem,12.8vw,5.75rem); }
+  .frontia .frontia-bottom { flex-direction: column; justify-content: center; gap: 0; }
+  .frontia .works-carousel { --card-width: 80%; --side-offset: 64%; }
+  .frontia .works-stage { height: clamp(11rem,38svh,19.5rem); }
+  .frontia .work-slide:not([data-position="center"]) .work-caption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frontia .work-slide { transition: none; }
+}
+
+/* Return only the masthead text to the original corners. Preserve the spacing
+   above/below the center stage and the existing foreground/background fades. */
+.frontia .frontia-hero {
+  --title-space: clamp(3.1rem,min(9.3vw,14svh),8.1rem);
+  --subtitle-space: clamp(.83rem,1.6vw,1.03rem);
+  --header-top: max(clamp(.95rem,3svh,2.25rem),env(safe-area-inset-top));
+  --header-left: max(1.5rem,calc((100% - 72rem)/2),calc(env(safe-area-inset-left) + .65rem));
+  display: block;
+  flex: none;
+  overflow: visible;
+  text-align: start;
+  z-index: 2;
+  min-height: calc(var(--header-top) + var(--title-space) * .93 + var(--subtitle-space) * 1.25 + .82rem);
+}
+.frontia .frontia-hero .frontia-title {
+  position: absolute;
+  inset: var(--header-top) auto auto var(--header-left);
+  font-size: clamp(2.35rem,4.5vw,3.5rem);
+}
+.frontia .frontia-hero .frontia-creator {
+  display: inline;
+  margin: 0 0 0 .16em;
+  font-size: .36em;
+  letter-spacing: 0;
+  vertical-align: baseline;
+}
+.frontia .frontia-hero .frontia-nav {
+  position: absolute;
+  inset: calc(var(--header-top) + clamp(2.65rem,4.8vw,3.75rem)) auto auto var(--header-left);
+  margin: 0;
+  gap: clamp(.35rem,1.1vw,.85rem);
+}
+.frontia .frontia-hero .frontia-nav a { min-height: 44px; }
+.frontia .frontia-hero .frontia-mast-links {
+  inset-block-start: var(--header-top);
+}
+.frontia .frontia-bottom { min-block-size: calc(44px + .25rem + max(.55rem,env(safe-area-inset-bottom))); }
+@media (max-width: 700px) {
+  .frontia .frontia-hero {
+    --title-space: clamp(2.75rem,12.8vw,5.75rem);
+    --header-left: max(.7rem,calc(env(safe-area-inset-left) + .45rem));
+  }
+  .frontia .frontia-hero .frontia-title { font-size: clamp(1.55rem,6vw,2.25rem); }
+  .frontia .frontia-hero .frontia-nav { inset-block-start: calc(var(--header-top) + 2.3rem); }
+  .frontia .frontia-hero .frontia-nav a { font-size: clamp(.79rem,3vw,1rem); }
+  .frontia .frontia-hero .frontia-mast-links {
+    inset-inline-end: max(.6rem,calc(env(safe-area-inset-right) + .4rem));
+    gap: clamp(.2rem,.75vw,.5rem);
+    font-size: clamp(.69rem,2.6vw,.84rem);
+  }
+  .frontia .frontia-bottom { min-block-size: calc(88px + .25rem + max(.55rem,env(safe-area-inset-bottom))); }
+}
+
+/* The works scene fits a single viewport. Other sections and modal contents
+   keep their normal scroll, and the carousel keeps its horizontal gestures. */
+@media (min-height: 320px) {
+  html.frontia-document:has(> body.frontia[data-district="works"]),
+  body.frontia[data-district="works"] {
+    overflow: hidden;
+    overscroll-behavior-y: none;
+  }
+  body.frontia[data-district="works"] { min-height: 0; }
+  .frontia[data-district="works"] #frontia-main { block-size: 100svh; block-size: 100dvh; }
+  .frontia[data-district="works"] .frontia-hero {
+    margin-block: 0;
+    min-block-size: max(
+      calc(var(--header-top) + var(--title-space) * .93 + var(--subtitle-space) * 1.25 + .82rem),
+      calc(var(--header-top) + clamp(2.65rem,4.8vw,3.75rem) + 44px)
+    );
+  }
+  .frontia[data-district="works"] .frontia-landscape {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+  .frontia[data-district="works"] .frontia-bottom { flex-shrink: 0; }
+  .frontia[data-district="works"] .works-stage { max-block-size: max(6.5rem,calc(100svh - 19rem)); }
+  .frontia[data-district="works"] .world-door-dialog { overscroll-behavior-y: contain; }
+}
+@media (min-width: 701px) and (min-height: 320px) and (pointer: fine) {
+  /* Keep the catalogue at the bottom of the usable frame, as at the old
+     scroll end, without hiding the top navigation. */
+  .frontia[data-district="works"] .frontia-landscape { align-items: end; }
+}
+@media (min-height: 320px) and (max-height: 520px) {
+  .frontia[data-district="works"] .frontia-bottom { min-block-size: max(.85rem,env(safe-area-inset-bottom)); }
+  .frontia[data-district="works"] #works { padding-block: .4rem; }
+}

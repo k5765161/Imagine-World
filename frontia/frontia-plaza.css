@@ -1,4 +1,9 @@
-/* One continuous real-world plaza; content and existing controls stay intact. */
+/* Keep the viewport width stable when a shorter section does not need scrolling. */
+html.frontia-document { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html.frontia-document { overflow-y: scroll; }
+}
+/* The plaza is a fixed backdrop shared by all three sections. */
 .area.frontia {
   background: #263b42;
   isolation: isolate;
@@ -12,7 +17,7 @@
   min-height: 12rem;
   background: transparent;
 }
-.frontia .frontia-hero nav { margin-block-start: 5.2rem; }
+.frontia .frontia-hero .frontia-nav { margin-block-start: 5.2rem; }
 .frontia .frontia-landscape::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(9,24,33,.45), rgba(9,24,33,.12) 70%, rgba(9,24,33,.18));
@@ -47,21 +52,6 @@
 .frontia[data-district] .guest-panel {margin-inline-start:auto; margin-inline-end:0; background:#fff9eab8}
 .frontia[data-district] .frontia-nav [aria-current] {text-decoration:underline; text-underline-offset:.38em; text-decoration-color:#ffe0aa}
 .frontia[data-district] .frontia-landscape {min-height:calc(100svh - 12rem)}
-/* Keep the label readable on both the bright sky and the dark foliage. */
-.frontia .world-heading .world-door {
-  background:#fff7e6; color:#24394a; text-shadow:none;
-  min-height:44px; padding:.48rem .74rem;
-  border:1px solid #b89c72; border-radius:.3rem;
-  box-shadow:0 2px 9px #121d293b;
-}
-.frontia .world-heading .world-door:is(:hover,:focus-visible) {
-  background:#fff0cc; color:#24394a; border-color:#b89c72;
-  box-shadow:0 2px 9px #121d293b;
-  text-decoration:underline; text-underline-offset:.24em;
-}
-.frontia .world-heading .world-door:focus-visible {
-  outline:2px solid #fff4da; outline-offset:2px;
-}
 .frontia[data-district] #guest-title {text-shadow:none}
 @media(prefers-reduced-motion:no-preference) {
   .frontia[data-district] .frontia-section:not([hidden]) {animation:district-arrives .3s ease-out}
@@ -73,8 +63,50 @@
   .frontia .frontia-hero { min-height: 11rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .area.frontia::before { animation:plaza-breathe 24s ease-in-out infinite alternate; }
   .frontia .work-slide[data-position="center"] { animation: plaza-arrive .65s ease-out both; }
-  @keyframes plaza-breathe { from { transform:scale(1); } to { transform:scale(1.035) translateX(-.3%); } }
   @keyframes plaza-arrive { from { opacity:.7; } to { opacity:1; } }
+}
+
+/* The same catalogue button sits beneath the carousel on all screen sizes. */
+.frontia #works {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"title" "carousel" "catalogue";
+  grid-template-rows:auto auto minmax(8.2rem,auto); align-items:start;
+}
+.frontia #works .world-heading { grid-area:title; align-self:center; }
+.frontia #works .works-carousel { grid-area:carousel; min-width:0; }
+.frontia #works > .world-door {
+  grid-area:catalogue; justify-self:center; align-self:center; margin:0;
+  min-height:52px; gap:.65rem; padding:.45rem 1.1rem;
+  border:0; border-radius:.15rem; background:none; color:#fff7e5; box-shadow:none;
+  font:700 .97rem/1.2 system-ui,sans-serif; letter-spacing:.025em;
+  text-shadow:0 1px 3px #121a24,0 2px 11px #101c2b;
+}
+.frontia #works > .world-door .world-door-text {
+  position:relative; display:block; padding-block-end:.45rem;
+}
+.frontia #works > .world-door .world-door-text::after {
+  content:""; position:absolute; bottom:0; inset-inline:10%; height:1px;
+  background:linear-gradient(90deg,#d9b57985,#f8dfa2 36%,#f8dfa2 64%,#d9b57985);
+  box-shadow:0 1px 2px #121a24ab;
+}
+.frontia #works > .world-door .world-door-angle {
+  display:block; margin-block-end:.45rem; flex:none;
+  color:#eed4a0; font-size:1rem; font-weight:600;
+}
+.frontia #works > .world-door:is(:hover,:focus-visible) {
+  background:none; color:#ffe6b2; box-shadow:none; text-decoration:none;
+}
+.frontia #works > .world-door:focus-visible { outline:2px solid #fff4da; outline-offset:2px; }
+.frontia #works > .world-door:is(:hover,:focus-visible,:active) .world-door-text::after { inset-inline:0; }
+.frontia #works > .world-door:active { color:#ffe6b2; }
+@media(max-width:670px) {
+  .frontia #works {
+    min-block-size:calc(100svh - 12rem);
+    grid-template-rows:auto auto minmax(8.2rem,1fr); padding-block-end:0;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .frontia #works > .world-door { transition:color .18s ease; }
+  .frontia #works > .world-door .world-door-text::after { transition:inset-inline .18s ease; }
 }

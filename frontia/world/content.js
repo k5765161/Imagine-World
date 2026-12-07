@@ -47,9 +47,9 @@
     {id:'preview-c',kind:'district',name:'장소 C',x:77,y:67,desc:'사진 미리보기를 확인하기 위한 임시 표시예요. 약도에서의 위치와 실제 지형은 정해지지 않았어요.',photos:[photo('야외 참고','./details/nightwalk.webp','서울의 야외 야경 참고 이미지')],work:{label:'관련 이야기',url:null}}
   ];
   const book=[
-    {chapter:'프롤로그',title:'너와 나의 계절',text:'밤이 되면 서울의 창문에 하나씩 불이 켜집니다. 퇴근길에 강을 건너는 사람, 늦게까지 작업실에 남아 있는 사람. 같은 도시에 살았지만 서로의 이름은 몰랐던 여덟 사람이 한곳에 모입니다.',image:scene('namsan'),alt:'언덕 너머 서울의 초저녁 풍경',caption:'불이 하나씩 켜지는 서울'},
+    {chapter:'프롤로그',title:'사랑의 반경',text:'밤이 되면 서울의 창문에 하나씩 불이 켜집니다. 퇴근길에 강을 건너는 사람, 늦게까지 작업실에 남아 있는 사람. 같은 도시에 살았지만 서로의 이름은 몰랐던 여덟 사람이 한곳에 모입니다.',image:scene('namsan'),alt:'언덕 너머 서울의 초저녁 풍경',caption:'불이 하나씩 켜지는 서울'},
     {chapter:'첫 장',title:'처음 만나는 저녁',text:'평소보다 조금 일찍 일을 마치고, 여덟 사람은 약속된 장소로 향합니다. 무슨 일을 하는지 말하기도 전에, 누군가는 창가 자리를 고르고 누군가는 물잔을 먼저 채웁니다. 이 이야기는 그날 저녁의 작은 인사에서 시작됩니다.',image:img('house'),alt:'따뜻한 불이 켜진 서울의 벽돌집',caption:'여덟 사람을 기다리는 불빛'},
     {chapter:'다음 이야기',title:'저마다의 서울',text:'연애 프로그램 한 편과 여덟 사람의 개인 이야기. 아홉 편은 같은 서울을 공유합니다. 그날 밖에서 각자가 보내는 하루는 도시 곳곳의 사진에서 먼저 살펴볼 수 있습니다.',image:scene('river-path'),alt:'가로등이 켜진 한강 산책길',caption:'각자의 하루가 이어지는 길'}
   ];
-  window.seasons = {people,places,district,book,music:{title:'너와 나의 계절',src:'../../audio/the-seasons-of-you-and-me.mp3'}};
+  window.seasons = {people,places,district,book,music:{title:'너와 나의 계절',src:'../../audio/the-seasons-of-you-and-me.mp3?v=4d6024ac'}};
 })();

@@ -109,7 +109,7 @@
   background:linear-gradient(0deg,#142235c7, #1422353f 28%,transparent 57%);
 }
 .frontia-title { font-size:1rem; line-height:1; letter-spacing:normal; }
-.frontia-hero nav {
+.frontia-hero .frontia-nav {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.4rem,1.25vw,.95rem);
   width:min(calc(100% - 3rem),41rem); justify-self:start; margin-inline:0;
   margin-inline-start:max(1.5rem,calc((100% - 72rem) / 2));
@@ -141,7 +141,7 @@
 
 @media(max-width:670px) {
   .frontia-hero { min-height:clamp(9.5rem,25vh,13rem); min-height:clamp(9.5rem,25svh,13rem); }
-  .frontia-hero nav { width:calc(100% - 2rem); margin-inline-start:1rem; }
+  .frontia-hero .frontia-nav { width:calc(100% - 2rem); margin-inline-start:1rem; }
   .frontia .frontia-nav a { min-height:49px; padding-inline:.25rem; }
   .frontia-hero-art img { object-position:61% 57%; }
   .frontia-city-art { height:44rem; }
@@ -174,11 +174,11 @@
 #works,#guestbook { padding-top:clamp(1.2rem,3.2vw,2.6rem); }
 .frontia .world-heading { margin-bottom:.65rem; }
 .frontia .world-heading h2 { margin:0; }
-.frontia .world-heading .world-door {
+.frontia #works > .world-door {
   min-width:0; min-height:44px; padding:.45rem .65rem; background:#fffbefec;
   border-color:#bdab8a; border-radius:.35rem; box-shadow:none;
 }
-.frontia .world-heading .world-door:hover { background:#fff4d9; }
+.frontia #works > .world-door:hover { background:#fff4d9; }
 .frontia .world-door-copy { padding-inline-end:2.8rem; }
 .frontia .world-door-label { font-size:.92rem; letter-spacing:0; }
 .frontia .world-door-sill { width:92px; }
@@ -234,13 +234,12 @@
   @media(hover:hover) { .work-open:hover img { scale:1.035; } }
 }
 @media(max-width:560px) {
-  .works-carousel { --card-width:64%; --side-offset:68%; }
-  .works-stage { height:clamp(11.1rem,52vw,15rem); }
-  .work-slide[data-position]:not([data-position="center"]) .work-caption small,
-  .work-slide:not([data-position="center"]):not(.work-pending) .work-caption { display:none; }
-  .work-slide[data-position]:not([data-position="center"]) .work-caption strong { font-size:.72rem; max-width:3em; display:inline-block; }
+  /* Fill the shaded works area while leaving room for the carousel controls. */
+  .works-carousel { --card-width:73%; --side-offset:62%; }
+  .works-stage { height:clamp(13rem,calc(100svh - 21.5rem),20rem); }
+  .work-slide[data-position]:not([data-position="center"]) .work-caption { display:none; }
   .frontia .world-heading { gap:.45rem; }
-  .frontia .world-heading .world-door { flex-shrink:0; padding-inline:.44rem; }
+  .frontia #works > .world-door { flex-shrink:0; padding-inline:.44rem; }
   .frontia .world-door-copy { padding-inline-end:2rem; }
   .frontia .world-door-label { font-size:.84rem; }
   .frontia .world-door-sill { width:70px; }
@@ -263,18 +262,18 @@
 
 /* Street photography and carousel controls. */
 .frontia-hero-art img { object-position:54% 58%; }
-.frontia .world-heading .world-door { margin-inline-end:.6rem; }
+.frontia #works > .world-door { margin-inline-end:.6rem; }
 .works-controls .works-rotation { display:grid; place-items:center; background:transparent; border-color:#8a77594d; }
 .works-rotation .play-icon,.works-rotation.is-paused .pause-icon { display:none; }
 .works-rotation.is-paused .play-icon { display:block; }
 @media(max-width:560px) {
  .frontia-hero-art img { object-position:57% 58%; }
- .frontia .world-heading .world-door { margin-inline-end:0; }
+ .frontia #works > .world-door { margin-inline-end:0; }
 }
 
 /* Keep the street visible: the primary navigation is a line of type, not tiles. */
 .frontia-hero::after { background:linear-gradient(0deg,#182635db,#18263578 27%,transparent 63%); }
-.frontia .frontia-hero nav { display:flex; flex-wrap:nowrap; align-items:center; gap:clamp(.26rem,1.65vw,1.25rem); width:auto; }
+.frontia .frontia-hero .frontia-nav { display:flex; flex-wrap:nowrap; align-items:center; gap:clamp(.26rem,1.65vw,1.25rem); width:auto; }
 .frontia .frontia-nav a,.frontia .frontia-nav a:is(:hover,:focus-visible) {
   color:#fffdf4; border:0; background:none; box-shadow:none; min-height:44px;
   padding:.28rem .16rem; text-shadow:0 1px 3px #111b29,0 1px 12px #111b29a6;
@@ -282,15 +281,15 @@
 }
 .frontia .frontia-nav a:is(:hover,:focus-visible) { color:#fff; text-decoration-color:#fff7dc; }
 .frontia .frontia-nav > span { color:#ffedc9c9; text-shadow:0 1px 4px #0c1928; }
-.frontia .world-heading .world-door {
+.frontia #works > .world-door {
   background:none; border:0; min-width:0; width:auto; padding:.35rem .12rem;
   color:#263b4b; gap:.35rem; font:650 .94rem/1.2 system-ui,sans-serif; white-space:nowrap;
 }
-.frontia .world-heading .world-door:is(:hover,:focus-visible) { background:none; box-shadow:none; color:#513e28; text-decoration:underline; text-underline-offset:.3em; }
-.frontia .world-heading .world-door span:last-child { color:#806342; }
+.frontia #works > .world-door:is(:hover,:focus-visible) { background:none; box-shadow:none; color:#513e28; text-decoration:underline; text-underline-offset:.3em; }
+.frontia #works > .world-door .world-door-arrow { color:#806342; }
 @media(max-width:560px) {
- .frontia .frontia-hero nav { gap:clamp(.28rem,2.3vw,.65rem); }
- .frontia .world-heading .world-door { font-size:.85rem; }
+ .frontia .frontia-hero .frontia-nav { gap:clamp(.28rem,2.3vw,.65rem); }
+ .frontia #works > .world-door { font-size:.85rem; }
 }
 
 /* Guestbook: a separate rail, never an overlay on the works. */
@@ -382,9 +381,7 @@
   .frontia .guest-panel { border-radius:.65rem; }
 }
 
-/* The hero carries the wordmark. The three shortcuts stay low and compact. */
-:root.frontia-document { scroll-padding-block-end:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
-.area.frontia { padding-block-end:calc(4.45rem + env(safe-area-inset-bottom,0px)); }
+/* The hero carries the wordmark and page navigation. */
 .frontia .frontia-hero::after {
   background:linear-gradient(0deg,#182635db,#18263578 25%,transparent 56%),
              radial-gradient(ellipse at top left,#121c2cab 0%,#121c2c60 22%,transparent 61%);
@@ -398,50 +395,49 @@
 .frontia .frontia-creator {
   margin-inline-start:.22em; font:600 .42em/1.15 system-ui,sans-serif; letter-spacing:0; white-space:nowrap;
 }
-/* Warm paper and quiet destination artwork echo the daylight streetscape. */
-.area.frontia .frontia-shortcuts {
-  position:fixed; z-index:18; inset:auto 0 max(.65rem,env(safe-area-inset-bottom,0px));
-  width:min(calc(100% - 1.5rem),33.5rem); margin-inline:auto;
-  background:#f8f4ebf5; border:1px solid #a594796b; border-radius:.72rem;
-  box-shadow:0 2px 12px #463e301e; padding:0; color:#24394a;
+/* Match the compact text shortcuts on the Crack masthead. */
+.frontia .frontia-mast-links {
+  position:absolute; z-index:2; display:flex; align-items:center; justify-content:flex-end;
+  inset-block-start:max(clamp(1rem,3vw,2.2rem),calc(env(safe-area-inset-top,0px) + .7rem));
+  inset-inline-end:calc(env(safe-area-inset-right,0px) + 5.3rem);
+  gap:clamp(.48rem,1.15vw,1.35rem);
+  color:#fff8e8; text-shadow:0 2px 12px #121825,0 1px 3px #121825;
+  font:650 .88rem/1.2 system-ui,sans-serif;
 }
-.area.frontia .frontia-shortcuts .shell { box-sizing:border-box; width:100%; display:block; padding:.24rem; }
-.area.frontia .frontia-shortcuts nav {
-  display:grid; grid-template-columns:1fr 1fr 1.19fr; gap:.26rem; min-width:0;
+.frontia .frontia-mast-links :is(a,button) {
+  display:inline-flex; align-items:center; min-height:44px; padding-inline:.2rem;
+  border:0; background:none; color:inherit; font:inherit; text-shadow:inherit;
+  cursor:pointer; white-space:nowrap; text-decoration:none;
 }
-.area.frontia .frontia-shortcuts .gallery-link {
-  position:relative; isolation:isolate; overflow:hidden; width:100%; min-height:44px; height:44px;
-  padding:.17rem .45rem; justify-content:center; text-align:center;
-  background:var(--shortcut-paper,#f8f3e7); border:1px solid #b9aa916e; color:#233747;
+.frontia .frontia-mast-links :is(a,button):is(:hover,:focus-visible) {
+  color:#ffe0a9; text-decoration:underline; text-underline-offset:.3em;
 }
-.area.frontia .frontia-shortcuts .gallery-link::before {
-  content:""; position:absolute; z-index:-1; inset:0 0 0 40%; pointer-events:none;
-  background:var(--channel-art) center / cover no-repeat;
-  filter:grayscale(.82) sepia(.18); opacity:.19;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 70%); mask-image:linear-gradient(90deg,transparent,#000 70%);
+.frontia .frontia-mast-links :is(a,button):focus-visible {
+  outline:2px solid #ffe0a9; outline-offset:1px; border-radius:.18rem;
 }
-.frontia .frontia-shortcuts .gallery-art-music { --shortcut-paper:#f6efe0; --channel-art:url("../channel-art/music.svg"); }
-.frontia .frontia-shortcuts .gallery-art-fantasy { --shortcut-paper:#edf0e7; --channel-art:url("../channel-art/fantasy.webp"); }
-.frontia .frontia-shortcuts .gallery-art-worlds { --shortcut-paper:#f5ecdf; }
-.area.frontia .frontia-shortcuts .gallery-link:is(:hover,:focus-visible) { border-color:#907c5b; color:#162838; }
-.area.frontia .frontia-shortcuts .gallery-link:focus-visible { outline:2px solid #675340; outline-offset:-3px; }
-.frontia .frontia-shortcuts .gallery-copy { gap:.13rem; }
-.frontia .frontia-shortcuts .gallery-copy strong { white-space:nowrap; font-size:.86rem; text-shadow:none; }
-.frontia .frontia-shortcuts .gallery-copy small { color:#465455; font-size:.69rem; text-shadow:none; }
-.frontia .gallery-art-worlds { --channel-art:url("../channel-art/two-worlds.webp"); }
 @media(max-width:670px) {
   .frontia .frontia-title { inset-inline-start:max(1rem,calc(env(safe-area-inset-left,0px) + .65rem)); }
-  .area.frontia .frontia-shortcuts {
-    inset-inline:max(.38rem,env(safe-area-inset-left,0px)) max(.38rem,env(safe-area-inset-right,0px));
-    inset-block-end:max(.34rem,env(safe-area-inset-bottom,0px)); width:auto; max-width:29rem;
+  .frontia .frontia-mast-links {
+    inset-block-start:calc(env(safe-area-inset-top,0px) + .65rem);
+    inset-inline-end:max(.72rem,calc(env(safe-area-inset-right,0px) + .5rem));
+    gap:.34rem; font-size:.81rem;
   }
-  .area.frontia .frontia-shortcuts .gallery-link { padding-inline:.16rem; }
-  .frontia .frontia-shortcuts .gallery-copy strong { font-size:clamp(.7rem,3.35vw,.83rem); }
-  .frontia .frontia-shortcuts .gallery-copy small { font-size:.63rem; }
+}
+/* On narrow phones, reserve the top-left room for the wordmark. */
+@media(max-width:430px) {
+  .frontia .frontia-title { font-size:clamp(1.5rem,7.25vw,1.9rem); }
+  .frontia .frontia-mast-links { gap:.22rem; font-size:.75rem; }
+  .frontia .frontia-mast-links :is(a,button) { padding-inline:.12rem; }
+}
+@media(max-width:380px) {
+  .frontia .frontia-creator { display:block; margin:.12rem 0 0; }
+}
+@media(max-width:355px) {
+  .frontia .frontia-mast-links :is(a,button):nth-child(2) {
+    max-inline-size:3.3rem; white-space:normal; text-align:center; word-break:keep-all;
+  }
 }
 @media(max-width:670px) and (pointer:coarse) {
   /* Keep mobile browsers from zooming into the composer on focus. */
   .frontia :is(#guest-form,#guest-admin-form) :is(input,textarea) { font-size:1rem; }
-  /* Keep the bar out of the way of the on-screen keyboard. */
-  .area.frontia:has(:is(#guest-form,#guest-admin-form) :is(input,textarea):focus) .frontia-shortcuts { visibility:hidden; }
 }
