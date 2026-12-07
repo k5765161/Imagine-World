@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sun">
+      <stop stop-color="#efc9ae" stop-opacity="0"/>
+      <stop offset=".30" stop-color="#efc9ae" stop-opacity=".60"/>
+      <stop offset=".56" stop-color="#ead4be" stop-opacity=".81"/>
+      <stop offset=".80" stop-color="#ded1bf" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#ded1bf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#cbbbd1" stop-opacity="0"/>
+      <stop offset=".39" stop-color="#d2c6cc" stop-opacity=".62"/>
+      <stop offset=".70" stop-color="#ddd0c6" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#ddd0c6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-.1" y="-.8" width="1.2" height="2.6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12 8"/>
+    </filter>
+  </defs>
+  <g filter="url(#soft)">
+    <path fill="url(#sun)" d="M0 65 C90 72 129 38 220 49 S318 68 426 55 S602 74 700 57 C601 86 522 77 426 85 S293 76 209 80 S88 89 0 65Z"/>
+    <path fill="url(#shade)" d="M0 113 C78 89 144 122 232 107 S372 89 457 105 S605 100 700 105 C598 117 551 129 459 123 S333 117 233 127 S85 115 0 113Z"/>
+    <path fill="url(#sun)" opacity=".43" d="M14 58 C104 51 182 65 266 44 S405 34 466 42 S581 53 654 39 C553 62 492 52 400 53 S262 64 178 65 S77 56 14 58Z"/>
+  </g>
+</svg>

@@ -1,45 +1,47 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=1200">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="예린 엔터. 현대의 기술로, 아날로그의 감성을 이어가다.">
-<title>Yerun Ent. | 예린 엔터</title>
-<link rel="stylesheet" data-yerun-page href="starlit-entrance.css?v=6">
-<script src="starlit-entrance.js?v=3" defer></script>
-<script src="world-touch.js?v=2" defer></script>
-<script src="world-desktop-entry.js?v=2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Yerun Ent. 공식 홈페이지">
+  <title>Yerun Ent. | 예린 엔터</title>
+  <link rel="stylesheet" href="meadow-film/gate.css?v=23">
+  <link rel="stylesheet" href="text-selection.css?v=1">
+<script src="quiet-navigation.js?v=1" defer></script>
+<script src="meadow-film/gate-context.js?v=1" defer></script>
 </head>
-<body class="desktop-preview">
-<main class="entrance">
- <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-   <path id="star-shape" d="M20 0C22 13 28 18 40 20C28 22 22 27 20 40C18 27 12 22 0 20C12 18 18 13 20 0Z"/>
-  </defs>
- </svg>
- <div class="setting" aria-hidden="true">
-  <div class="sky-beam"></div><div class="water-glints"></div>
-  <div class="floor-aura"></div><div class="floor-wave"></div>
-  <i class="mote" style="--x:16%;--y:54%;--d:-4s"></i>
-  <i class="mote" style="--x:78%;--y:38%;--d:-9s"></i>
-  <i class="mote" style="--x:87%;--y:65%;--d:-13s"></i>
-  <i class="mote" style="--x:28%;--y:73%;--d:-6s"></i>
- </div>
- <div class="title-card">
-  <div class="crest" aria-hidden="true">
-   <svg viewBox="0 0 150 74"><use class="crest-star" href="#star-shape" transform="translate(52 0) scale(1.15)"/><path d="M3 26q72 87 144 0Q76 123 3 26Z" fill="currentColor"/></svg>
-  </div>
-  <p class="name">예린 엔터</p>
-  <h1 lang="en">Yerun Ent.</h1>
-  <div class="name-light" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#star-shape"/></svg></div>
-  <p class="slogan-ko">현대의 기술로,<br>아날로그의 감성을 이어가다.</p>
-  <div class="separator" aria-hidden="true"><span></span><svg viewBox="0 0 180 46"><path d="M2 23h60m56 0h60M22 16l-14 7 14 7m20-14-14 7 14 7m96-14 14 7-14 7m20-14 14 7-14 7" fill="none" stroke="currentColor"/><use href="#star-shape" x="70" y="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span></span></div>
-  <p class="slogan-en" lang="en">Preserving the warmth of the past<br>through the technology of today.</p>
-  <a class="enter-world" href="pc-main.html">
-   <span>메인 화면으로 들어가기</span>
-  </a>
- </div>
- <div class="curtain" aria-hidden="true"></div>
-</main>
-</body></html>
+<body>
+  <main class="entry" aria-label="예린 엔터 대문">
+    <div class="entry-scene">
+      <picture class="entry-picture">
+        <source media="(orientation: landscape) and (min-width: 900px) and (pointer: fine)" srcset="meadow-film/shared-meadow-pc-original.png">
+        <img class="entry-art" src="meadow-film/shared-meadow.webp?v=8" width="2048" height="1152" alt="노을 진 들판에서 서로 마주 보는 두 인물." fetchpriority="high">
+      </picture>
+      <svg class="entry-filters" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="gate-ink" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 .76  0 0 0 0 .42  0 0 0 0 .18  -.9 -.65 -.30 0 .86"/>
+            <feComponentTransfer result="ink"><feFuncA type="linear" slope="2.4"/></feComponentTransfer>
+            <feGaussianBlur stdDeviation="1.25" result="soft"/>
+            <feMerge><feMergeNode in="soft"/><feMergeNode in="ink"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+      <span class="entry-fog" aria-hidden="true"><i></i><i></i></span>
+      <picture class="entry-picture">
+        <source media="(orientation: landscape) and (min-width: 900px) and (pointer: fine)" srcset="meadow-film/shared-meadow-pc-original.png">
+        <img class="entry-ink" src="meadow-film/shared-meadow.webp?v=8" width="2048" height="1152" alt="" aria-hidden="true">
+      </picture>
+      <span class="entry-stars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <a class="entry-title-link" href="pc-main.html" aria-label="모든 상상이 이루어지는 공간, 입장하기"></a>
+    </div>
+    <a class="entry-youtube" href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer" aria-label="예린 엔터 유튜브 채널 (새 탭)">
+      <svg width="18" height="14" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5v7l6-3.5z" fill="currentColor"/></svg>
+      YouTube
+    </a>
+  </main>
+</body>
+</html>

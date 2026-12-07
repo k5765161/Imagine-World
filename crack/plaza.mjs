@@ -19,17 +19,6 @@ const title = byId('work-title'), intro = byId('work-intro'), status = byId('wor
 const count = byId('work-count');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let active = -1, press, lastSwipe = -Infinity, animations = [], activeUrl = '';
-for (const link of document.querySelectorAll('[data-plaza-nav]')) {
-  const button = document.createElement('button');
-  const destination = link.href, newTab = link.target === '_blank';
-  button.type = 'button';
-  button.append(...link.childNodes);
-  button.addEventListener('click', () => {
-    if (newTab) window.open(destination, '_blank', 'noopener,noreferrer');
-    else location.assign(destination);
-  });
-  link.replaceWith(button);
-}
 start.addEventListener('click', () => {
   if (activeUrl) window.open(activeUrl, '_blank', 'noopener,noreferrer');
 });
