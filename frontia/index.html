@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>프론티아 | 예린 엔터</title>
-  <meta name="description" content="프론티아의 작품 세계관, 창작 소설과 방명록.">
+  <meta name="description" content="프론티아의 작품 세계관, 예린 엔터 앨범과 방명록.">
   <link rel="stylesheet" href="../style.css?v=gallery-links-5">
   <link rel="stylesheet" href="world-door.css?v=3">
   <script src="world-door.js?v=5" defer></script>
   <link rel="stylesheet" href="frontia.css?v=21">
   <link rel="stylesheet" href="frontia-plaza.css?v=10">
-  <link rel="stylesheet" href="frontia-juice.css?v=3">
-  <script src="districts.js?v=2" defer></script>
+  <link rel="stylesheet" href="frontia-juice.css?v=5">
+  <link rel="stylesheet" href="frontia-library.css?v=12">
+  <script src="frontia-library.js?v=7" defer></script>
+  <script src="districts.js?v=4" defer></script>
   <script src="frontia-motion.js?v=1" defer></script>
 <link rel="stylesheet" href="../text-selection.css?v=1"><script src="../quiet-navigation.js?v=1" defer></script></head>
 <body class="area frontia">
@@ -27,11 +29,64 @@
       <nav class="frontia-nav" aria-label="프론티아 메뉴">
         <a href="#works">프론티아 작품</a>
         <span aria-hidden="true">/</span>
-        <a href="#novels">창작 소설</a>
+        <a href="#albums">앨범</a>
         <span aria-hidden="true">/</span>
         <a href="#guestbook">방명록</a>
       </nav>
     </header>
+    <section id="album-mini-player" class="album-mini" aria-label="프론티아 음악 재생바" hidden>
+      <button class="stream-handle" type="button" data-stream-handle aria-label="음악 재생바 열기" aria-controls="stream-player-panel" aria-expanded="false" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" title="눌러서 열기 · 드래그해서 옮기기">
+        <img class="stream-cover" data-stream-cover src="albums/stories-of-the-heart.webp" alt="" draggable="false" width="42" height="42">
+      </button>
+      <div id="stream-player-panel" class="stream-panel" data-stream-panel hidden>
+      <div class="stream-controls">
+        <span class="stream-now" data-stream-title aria-live="polite">나는 잘 모르겠어</span>
+        <button type="button" class="stream-skip" data-stream-prev aria-label="이전 곡">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M5 5h2v14H5zm3 7 11-7v14z"/></svg>
+        </button>
+        <button type="button" class="stream-play" data-stream-toggle aria-label="재생">
+          <svg class="stream-play-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m8 5 12 7-12 7z"/></svg>
+          <svg class="stream-pause-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button type="button" class="stream-skip" data-stream-next aria-label="다음 곡">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M17 5h2v14h-2zm-1 7L5 5v14z"/></svg>
+        </button>
+        <button type="button" class="stream-queue" data-stream-menu aria-label="재생목록" aria-controls="frontia-playlist" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg><span>재생목록</span>
+        </button>
+      </div>
+      <div class="stream-progress">
+        <span data-stream-elapsed aria-hidden="true">0:00</span>
+        <input type="range" min="0" max="1" step="1" value="0" aria-label="재생 위치" data-stream-seek disabled>
+        <span data-stream-duration aria-hidden="true">3:32</span>
+      </div>
+      <div id="frontia-playlist" class="stream-playlist" aria-labelledby="frontia-playlist-title" hidden>
+        <h2 id="frontia-playlist-title">재생목록</h2>
+        <ol>
+          <li><button type="button" class="playlist-track" data-stream-src="albums/i-dont-know.mp3?v=cc4a7d55" data-stream-length="3:32">
+            <span class="playlist-number" aria-hidden="true">01</span>
+            <img src="albums/stories-of-the-heart.webp" alt="" width="36" height="36">
+            <span class="playlist-meta"><strong>나는 잘 모르겠어</strong><small>마음의 이야기</small></span>
+            <span class="playlist-duration">3:32</span>
+          </button></li>
+          <li><button type="button" class="playlist-track" data-stream-src="albums/my-child.mp3?v=9f6ce2ac" data-stream-length="3:55">
+            <span class="playlist-number" aria-hidden="true">02</span>
+            <img src="albums/stories-of-the-heart.webp" alt="" width="36" height="36">
+            <span class="playlist-meta"><strong>나의 아이야</strong><small>마음의 이야기</small></span>
+            <span class="playlist-duration">3:55</span>
+          </button></li>
+          <li><button type="button" class="playlist-track" data-stream-src="../audio/the-seasons-of-you-and-me.mp3?v=4d6024ac" data-stream-length="3:48">
+            <span class="playlist-number" aria-hidden="true">03</span>
+            <img src="albums/our-season.png" alt="" width="36" height="36">
+            <span class="playlist-meta"><strong>너와 나의 계절</strong><small>너와 나의 계절</small></span>
+            <span class="playlist-duration">3:48</span>
+          </button></li>
+        </ol>
+      </div>
+      <p class="listening-error" data-stream-error role="status" hidden>곡을 불러오지 못했어요. 재생을 눌러 다시 시도해 주세요.</p>
+      </div>
+      <audio preload="none" data-stream-audio></audio>
+    </section>
     <div class="frontia-landscape">
     <div class="frontia-wrap frontia-content">
     <div class="frontia-editorial">
@@ -44,7 +99,7 @@
           <article class="work-slide" data-position="center" data-recommended="1" data-title="사랑의 반경">
             <a class="work-open" href="world/">
               <img src="./juice/seoul-evening.jpg" width="1536" height="864" alt="" decoding="async">
-              <span class="work-caption"><small>공개 작품</small><strong>사랑의 반경</strong><span>세계관 살펴보기</span></span>
+              <span class="work-caption"><small>준비중 작품</small><strong>사랑의 반경</strong><span>세계관 살펴보기</span></span>
             </a>
             <button class="work-focus" type="button" aria-label="사랑의 반경 카드 보기" hidden></button>
           </article>
@@ -82,13 +137,63 @@
         <span class="world-door-angle" aria-hidden="true">&gt;</span><span class="world-door-text">전체 작품 보기</span><span class="world-door-angle" aria-hidden="true">&lt;</span>
       </button>
     </section>
-    <section class="frontia-section" aria-labelledby="novels-title" id="novels" tabindex="-1">
-      <div data-frontia-reveal>
-        <div class="section-title"><h2 id="novels-title">창작 소설</h2><button type="button" id="add-novel" class="frontia-button" hidden>소설 등록</button></div>
-        <p class="section-lede">작품 세계관과 별개로 쓴 이야기.</p>
+    <section class="frontia-section" aria-labelledby="albums-title" id="albums" tabindex="-1">
+      <div class="album-library">
+        <h2 id="albums-title">앨범</h2>
+        <ul class="album-shelf">
+          <li>
+            <button class="album-tile" type="button" data-album-open="seasons" aria-haspopup="dialog" aria-controls="album-dialog" aria-label="너와 나의 계절 앨범 열기">
+              <img src="albums/our-season.png" alt="" width="900" height="900" decoding="async">
+              <span>너와 나의 계절</span>
+            </button>
+          </li>
+          <li>
+            <button class="album-tile" type="button" data-album-open="heart" aria-haspopup="dialog" aria-controls="album-dialog" aria-label="마음의 이야기 앨범 열기">
+              <img src="albums/stories-of-the-heart.webp" alt="" width="900" height="900" decoding="async">
+              <span>마음의 이야기</span>
+            </button>
+          </li>
+        </ul>
+        <dialog class="album-dialog" id="album-dialog" aria-label="앨범 상세">
+          <form method="dialog" class="album-dialog-tools"><button class="album-back" type="submit" autofocus>앨범 목록</button></form>
+          <article class="album-detail" data-album-detail="seasons" hidden>
+            <div class="album-detail-heading">
+              <img src="albums/our-season.png" width="900" height="900" alt="">
+              <div>
+                <p>〈사랑의 반경〉 주제곡</p>
+                <h3 id="album-seasons-title">너와 나의 계절</h3>
+              </div>
+            </div>
+            <p class="album-intro">가까이 살면서도 서로를 몰랐던 여덟 사람. 〈사랑의 반경〉에서 그들이 처음 마주하는 계절을 담은 앨범입니다.</p>
+            <ol class="album-track-list">
+                <li>
+                  <div class="album-track-heading"><h4 id="seasons-track-1">너와 나의 계절</h4><span>3:48</span></div>
+
+                </li>
+            </ol>
+          </article>
+          <article class="album-detail" data-album-detail="heart" hidden>
+            <div class="album-detail-heading">
+              <img src="albums/stories-of-the-heart.webp" width="900" height="900" alt="">
+              <div>
+                <p>두 곡이 담긴 앨범</p>
+                <h3 id="album-heart-title">마음의 이야기</h3>
+              </div>
+            </div>
+            <p class="album-intro">자기 마음을 들여다보는 사람과, 사랑하는 이를 떠나보낸 뒤 아이의 손을 잡고 하루를 살아가는 부모. 저마다 다른 두 마음의 이야기를 담았습니다.</p>
+            <ol class="album-track-list">
+                <li>
+                  <div class="album-track-heading"><h4 id="heart-track-1">나는 잘 모르겠어</h4><span>3:32</span></div>
+
+                </li>
+                <li>
+                  <div class="album-track-heading"><h4 id="heart-track-2">나의 아이야 (My Child)</h4><span>3:55</span></div>
+
+                </li>
+            </ol>
+          </article>
+        </dialog>
       </div>
-      <p class="sections-note" id="novel-status" role="status">창작 소설은 준비 중이에요.</p>
-      <div id="novel-list" class="novel-list" data-frontia-reveal></div>
     </section>
     </div>
     <section class="frontia-section" aria-labelledby="guest-title" id="guestbook" tabindex="-1">
@@ -98,7 +203,7 @@
             <h2 id="guest-title">방명록</h2>
             <p class="guest-subtitle">최근에 남긴 인사</p>
           </div>
-          <button id="guest-history-open" class="guest-history-link" type="button" aria-haspopup="dialog" aria-controls="guest-history" hidden>전체 보기</button>
+          <button id="guest-history-open" hidden class="guest-history-link" type="button" aria-haspopup="dialog" aria-controls="guest-history">전체 보기</button>
         </div>
         <div class="guest-feed">
           <p id="guest-status" role="status">공개 방명록은 준비 중이에요.</p>
@@ -106,7 +211,7 @@
             <div id="guest-list" class="guest-list"></div>
           </div>
         </div>
-        <form id="guest-form" class="frontia-form" aria-label="방명록에 인사 남기기" aria-describedby="guest-form-hint" hidden>
+        <form id="guest-form" hidden class="frontia-form" aria-label="방명록에 인사 남기기" aria-describedby="guest-form-hint">
           <label class="guest-field-label" for="guest-nickname">닉네임</label>
           <input id="guest-nickname" name="nickname" placeholder="닉네임" maxlength="24" autocomplete="off" required>
           <div class="guest-send-row">
@@ -131,7 +236,13 @@
     </section>
     </div>
     </div>
-    <div class="frontia-bottom" aria-hidden="true"></div>
+    <div class="frontia-bottom">
+      <nav class="frontia-mast-links frontia-mobile-links" aria-label="프론티아 바로가기">
+        <a href="../?intro=1" data-local-shortcut aria-label="Yerun Ent. 처음으로 돌아가기">Yerun Ent.</a>
+        <a href="https://frontia.ai/users/profile/6ae6a9d7ff4621b9584b7be5" target="_blank" rel="noopener noreferrer">제작자 프로필<span class="gallery-sr"> (새 탭)</span></a>
+        <a href="https://www.youtube.com/channel/UCltDACwx6y3w2C3VtyNGtrw" target="_blank" rel="noopener noreferrer">YouTube<span class="gallery-sr"> (새 탭)</span></a>
+      </nav>
+    </div>
   </main>
   <dialog id="world-door-dialog" class="world-door-dialog" aria-labelledby="world-door-title">
     <div class="world-door-content">
@@ -144,8 +255,6 @@
       <div class="world-choice-pending" aria-label="아직 공개되지 않은 작품"></div>
     </div>
   </dialog>
-  <dialog id="novel-reader" class="frontia-dialog" aria-labelledby="reader-title"><div class="dialog-head"><h2 id="reader-title" tabindex="-1"></h2><form method="dialog"><button class="frontia-button secondary" type="submit">닫기</button></form></div><p id="reader-summary"></p><h3>회차</h3><ol id="episode-list"></ol><article id="episode-read" hidden><h3 id="episode-title" tabindex="-1"></h3><div id="episode-text"></div></article></dialog>
-  <dialog id="novel-editor" class="frontia-dialog" aria-labelledby="editor-title"><div class="dialog-head"><h2 id="editor-title">창작 소설 편집</h2><form method="dialog"><button class="frontia-button secondary" type="submit">닫기</button></form></div><form id="novel-form" class="frontia-form"><label>제목<input name="title" maxlength="100" required></label><label>표지 이미지 주소<input name="cover" placeholder="https://…" maxlength="700"></label><label>짧은 소개<textarea name="summary" rows="2" maxlength="500" required></textarea></label><div id="episode-fields"></div><div class="form-row actions"><button id="episode-add" class="frontia-button secondary" type="button">회차 추가</button><button class="frontia-button" type="submit">저장</button></div><p id="novel-form-status" role="status"></p></form></dialog>
   <dialog id="guest-history" class="frontia-dialog" aria-labelledby="guest-history-title">
     <div class="dialog-head"><h2 id="guest-history-title">방명록 전체 보기</h2><form method="dialog"><button id="guest-history-close" class="frontia-button secondary" type="submit">닫기</button></form></div>
     <p id="guest-history-status" class="sections-note" role="status"></p><div id="guest-history-list"></div>

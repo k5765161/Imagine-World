@@ -1,0 +1,288 @@
+/* Balance the desktop catalogue within the usable frame. The masthead and
+   courtyard stay fixed; the card and its controls share one centered block. */
+@media (min-width: 701px) {
+  .frontia[data-district] .frontia-hero {
+    --header-left: max(clamp(1.5rem, 5.3vw, 5.3rem), calc(env(safe-area-inset-left, 0px) + .65rem));
+    min-height: calc(var(--header-top) + clamp(2.65rem,4.8vw,3.75rem) + 44px + .6rem);
+  }
+  .frontia[data-district] .frontia-content {
+    width: min(calc(100% - 2 * var(--juice-edge)), 70rem);
+  }
+  .frontia[data-district="works"] .works-carousel {
+    --card-width: min(61%, 42rem);
+    --side-offset: 57%;
+  }
+  .frontia[data-district="works"] .works-stage {
+    height: clamp(13rem, 47svh, 28rem);
+  }
+  .frontia[data-district="works"] #works > .world-door {
+    margin-block-start: clamp(.85rem, 3.4svh, 2rem);
+  }
+}
+@media (min-width: 701px) and (max-height: 520px) {
+  .frontia[data-district="works"] #works > .world-door { margin-block-start: clamp(.35rem, 1.8svh, .6rem); }
+}
+@media (max-width: 620px) {
+  .frontia .guest-feed { height: clamp(7rem,23svh,14.25rem); }
+}
+
+/* Editorial hierarchy: the active tab, the work, then the utility links. */
+.frontia .frontia-hero .frontia-nav a {
+  color: #eee7da;
+  font-weight: 500;
+}
+.frontia .frontia-hero .frontia-nav > span {
+  color: #e5caa682;
+  font-weight: 400;
+}
+.frontia[data-district] .frontia-hero .frontia-nav a[aria-current="location"] {
+  color: #ffe7ba;
+  font-weight: 700;
+  text-decoration-color: #e7be83;
+  text-decoration-thickness: 2px;
+}
+.frontia .frontia-hero .frontia-nav a:is(:hover,:focus-visible) {
+  color: #fff6e4;
+  text-decoration-color: currentColor;
+}
+
+.frontia .work-open .work-caption small {
+  color: #f3d6a4;
+  font-weight: 500;
+  letter-spacing: .065em;
+}
+.frontia .work-open .work-caption > span {
+  color: #fff0d4;
+  font-weight: 500;
+  text-decoration: underline solid #e1ba7d9e;
+  text-underline-offset: .28em;
+  text-decoration-thickness: 1px;
+}
+.frontia .work-open:is(:hover,:focus-visible) .work-caption > span {
+  color: #fffaf0;
+  text-decoration-color: currentColor;
+}
+
+.frontia #works > .world-door {
+  color: #fff4dd;
+  font-family: var(--frontia-serif);
+  font-weight: 600;
+  letter-spacing: .065em;
+}
+.frontia #works > .world-door .world-door-angle {
+  color: #e8be7e;
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+}
+.frontia #works > .world-door .world-door-text::after {
+  background: linear-gradient(90deg, transparent, #e8c18c 30%, #e8c18c 70%, transparent);
+}
+
+.frontia .frontia-mast-links a {
+  color: #ece0cd;
+  font-size: .94em;
+  font-weight: 500;
+}
+
+/* Album covers are the catalogue; details and playback open on demand. */
+.frontia #albums .album-library { width: min(100%, 49rem); margin-inline: auto; }
+.frontia #albums h2 { margin-block: 0 clamp(.65rem, 2svh, 1.3rem); }
+.frontia .album-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 3vw, 2rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.frontia .album-tile {
+  display: grid;
+  width: 100%;
+  gap: .55rem;
+  padding: .45rem;
+  border: 1px solid #e8cc9560;
+  border-radius: .55rem;
+  background: #1a1611e8;
+  color: #fff5e2;
+  cursor: pointer;
+  text-align: center;
+  font: 600 clamp(.875rem, 2.8vw, 1.18rem)/1.35 var(--frontia-serif);
+}
+.frontia .album-tile:hover { border-color: #f2d39d; background: #2c2218; }
+.frontia .album-tile img {
+  display: block;
+  width: 100%;
+  max-height: min(44svh, 22rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: .3rem;
+}
+.frontia .album-tile span { padding: 0 .2rem .2rem; overflow-wrap: anywhere; }
+.frontia .album-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 1.5rem), 38rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(.8rem, 3vw, 1.55rem);
+  border: 1px solid #f0cf9275;
+  border-radius: .65rem;
+  background: #1a1611;
+  color: #fffaf1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.frontia .album-dialog::backdrop { background: #100c08bc; }
+.frontia .album-dialog-tools { display: flex; justify-content: flex-end; margin: 0 0 .65rem; }
+.frontia .album-back {
+  min-height: 44px;
+  padding: .4rem .75rem;
+  border: 1px solid #f0cf9275;
+  border-radius: .3rem;
+  background: #30251b;
+  color: #fff4dd;
+  font: 600 .875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.frontia :is(.album-tile,.album-back):focus-visible { outline: 2px solid #ffdfa5; outline-offset: 3px; }
+.frontia .album-detail-heading { display: grid; grid-template-columns: clamp(3.5rem, 16vw, 6.5rem) minmax(0, 1fr); align-items: center; gap: .7rem; }
+.frontia .album-detail-heading img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+.frontia .album-detail-heading p { margin: 0 0 .25rem; color: #e9d8bc; font-size: .825rem; }
+.frontia .album-detail-heading h3 { margin: 0; font: 600 clamp(1.15rem, 4vw, 1.8rem)/1.35 var(--frontia-serif); }
+.frontia .album-intro { margin: .7rem 0 .85rem; line-height: 1.55; color: #f1e8dc; word-break: keep-all; }
+.frontia .album-track-list { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.frontia .album-track-list li + li { padding-top: .7rem; border-top: 1px solid #f0cf9240; }
+.frontia .album-track-heading { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.frontia .album-track-heading h4 { margin: 0; font-size: 1rem; }
+.frontia .album-track-heading span { font-size: .8rem; color: #e9d8bc; }
+.frontia .listening-error { color: #ffe0b2; margin: .5rem 0 0; }
+@media (max-width: 700px) {
+  .frontia #albums .album-library { max-width: 30rem; }
+}
+
+.frontia .album-mini:not([hidden]) {
+  position: fixed;
+  inset-block-start: max(.35rem, calc(env(safe-area-inset-top) + .15rem));
+  inset-inline: 0;
+  inline-size: 42px;
+  block-size: 42px;
+  margin: 0 auto;
+  z-index: 8;
+}
+.frontia .album-mini[data-moved] { inset-inline-end: auto; margin: 0; }
+.frontia .stream-handle {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 42px;
+  block-size: 42px;
+  border: 1px solid #e8c58cbb;
+  border-radius: .48rem;
+  background: #1a1611;
+  box-shadow: 0 .2rem .6rem #0008;
+  overflow: hidden;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.frontia .stream-handle:active { cursor: grabbing; }
+.frontia .stream-panel:not([hidden]) {
+  box-sizing: border-box;
+  position: fixed;
+  display: grid;
+  inline-size: min(calc(100% - 12px), 18rem);
+  max-block-size: calc(100dvh - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .14rem .35rem;
+  border: 1px solid #f0cf9275;
+  border-radius: .55rem;
+  color: #fff4dd;
+  background: #1a1611f8;
+  box-shadow: 0 .3rem 1rem #0008;
+}
+.frontia .stream-controls { display: flex; align-items: center; gap: .12rem; }
+.frontia .stream-cover { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.frontia .stream-now {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-inline: .25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 .78rem/1.3 system-ui, sans-serif;
+}
+.frontia .stream-controls button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  min-height: 32px;
+  min-width: 28px;
+  padding: .15rem .25rem;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.frontia .stream-controls .stream-play { min-width: 32px; background: #e9c995; color: #261a0e; border-radius: 50%; }
+.frontia .stream-controls button:disabled { opacity: .4; cursor: default; }
+.frontia .stream-controls button:not(:disabled):hover { box-shadow: inset 0 0 0 1px #f3deb38c; }
+.frontia .stream-controls .stream-queue { color: #f2d29e; }
+.frontia .stream-queue span { display: none; }
+.frontia .stream-pause-icon,
+.frontia [data-playing="true"] .stream-play-icon { display: none; }
+.frontia [data-playing="true"] .stream-pause-icon { display: block; }
+.frontia .stream-progress { display: flex; align-items: center; gap: .35rem; min-height: 16px; padding-inline: .16rem; font: 500 .65rem/1 system-ui, sans-serif; color: #e9d8bc; font-variant-numeric: tabular-nums; }
+.frontia .stream-progress input { flex: 1 1 auto; min-width: 0; width: 100%; height: 16px; margin: 0; accent-color: #eac483; }
+.frontia .album-mini audio { display: none; }
+.frontia .album-mini .listening-error { margin: 0 0 .5rem; font-size: .8rem; }
+.frontia .album-mini :is(input,button):focus-visible { outline: 2px solid #ffdfa5; outline-offset: 1px; }
+.frontia .stream-playlist:not([hidden]) {
+  margin: .3rem 0 .15rem;
+  padding: .45rem;
+  border: 1px solid #f0cf9275;
+  border-radius: .55rem;
+  background: #211912;
+  box-shadow: 0 .45rem 1.25rem #0008;
+}
+.frontia .stream-playlist h2 { margin: 0 .25rem .4rem; color: #f2d29e; font: 700 .86rem/1.3 system-ui, sans-serif; }
+.frontia .stream-playlist ol { display: grid; gap: .16rem; list-style: none; margin: 0; padding: 0; }
+.frontia .playlist-track {
+  display: grid;
+  grid-template-columns: 1.1rem 2rem minmax(0,1fr) auto;
+  gap: .55rem;
+  align-items: center;
+  width: 100%;
+  min-height: 49px;
+  padding: .35rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: transparent;
+  color: #fff4dd;
+  text-align: left;
+  font: 500 .875rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.frontia .playlist-track img { width: 2rem; height: 2rem; border-radius: .25rem; }
+.frontia .playlist-track:is(:hover,[aria-current="true"]) { border-color: #f0cf9270; background: #3b2b1c; }
+.frontia .playlist-track[aria-current="true"] .playlist-number { color: #ffd598; font-weight: 700; }
+.frontia .playlist-meta { display: grid; gap: .17rem; }
+.frontia .playlist-meta :is(strong,small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frontia :is(.playlist-meta small,.playlist-number,.playlist-duration) { color: #e0cbb0; font-size: .75rem; }
+/* Reserve a top strip only when the title and shortcuts would overlap the player. */
+@media (max-width: 950px) {
+  .frontia:has(.album-mini:not([hidden])) .frontia-hero {
+    --header-top: calc(max(.95rem, env(safe-area-inset-top)) + 2.35rem);
+  }
+  .frontia[data-district="works"]:has(.album-mini:not([hidden])) .works-stage {
+    max-block-size: max(3.5rem, calc(100svh - 21rem));
+  }
+}
+@media (pointer: coarse) {
+  .frontia .stream-controls button { min-height: 40px; min-width: 36px; }
+  .frontia .stream-controls .stream-play { min-width: 40px; }
+  .frontia .stream-progress input { height: 18px; }
+}

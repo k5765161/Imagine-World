@@ -8,6 +8,8 @@
   <title>Crack_야간편집 | Yerun Ent.</title>
   <link rel="stylesheet" href="./plaza.css?v=1">
   <link rel="stylesheet" href="./rooms.css?v=6">
+  <link rel="stylesheet" href="./bard.css?v=1">
+  <script src="./bard.mjs?v=1" type="module"></script>
   <script src="./plaza.mjs?v=3" type="module"></script>
   <script src="./rooms.mjs?v=public-1" type="module"></script>
 <link rel="stylesheet" href="../text-selection.css?v=1"><script src="../quiet-navigation.js?v=1" defer></script></head>
@@ -33,6 +35,18 @@
       <button type="button" data-go="guild" aria-pressed="false"><span>길드</span></button>
       <button type="button" data-go="palace" aria-pressed="false"><span>왕궁</span></button>
     </nav>
+    <div class="bard-layer">
+      <button class="plaza-bard" id="plaza-bard" type="button" aria-haspopup="dialog" aria-controls="bard-dialog">
+        <img src="./plaza-bard.webp" alt="" draggable="false" decoding="async">
+        <span>악사에게 말 걸기</span>
+      </button>
+    </div>
+    <dialog id="bard-dialog" class="bard-dialog" aria-labelledby="bard-title" aria-describedby="bard-greeting">
+      <p class="bard-place">분수 광장</p>
+      <h2 id="bard-title">광장의 악사</h2>
+      <p id="bard-greeting">“잠깐 쉬었다 가시겠어요? 다음에 오시면 이 광장의 노래를 들려드릴게요.”</p>
+      <form method="dialog"><button type="submit" autofocus>광장으로 돌아가기</button></form>
+    </dialog>
     <section class="theatre" data-panel="theatre" aria-label="이야기 극장" hidden>
       <button class="details-toggle" id="work-details" type="button" aria-expanded="true" aria-controls="feature" hidden><span>선택한 작품 소개</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
       <div class="feature" id="feature">

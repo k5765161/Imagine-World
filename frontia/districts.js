@@ -1,9 +1,15 @@
 (() => {
   const links = Array.from(document.querySelectorAll('.frontia-nav a'));
   const sections = links.map(link => document.querySelector(link.hash));
+  // Stop native image/link dragging without consuming taps, swipe gestures,
+  // text editing, or the browser's built-in audio controls.
+  document.getElementById('frontia-main').addEventListener('dragstart', event => {
+    if (event.target.closest('img, a')) event.preventDefault();
+  });
 
   function selectSection() {
-    const current = sections.find(section => '#' + section.id === location.hash) || sections[0];
+    const hash = location.hash === '#novels' ? '#albums' : location.hash;
+    const current = sections.find(section => '#' + section.id === hash) || sections[0];
     document.body.dataset.district = current.id;
     sections.forEach((section, index) => {
       section.hidden = section !== current;
