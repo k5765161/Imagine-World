@@ -107,7 +107,7 @@ function appear(world,book=''){
   }
   if(book==='theatre')prepareTheatre();
   if(book==='gallery')prepareGallery();
-  document.title=(book?(books[book]||halls[book]):worlds[world])+' | Yerun Ent.';
+  document.title=world==='entrance'?'여린엔터 | Yerun Ent.':(book?(books[book]||halls[book]):worlds[world])+' | 여린엔터';
   $('meta[name=theme-color]').content=world==='frontia'?'#f7eeee':'#101735';
   $('#'+world+(world==='frontia'||world==='crack'?' [data-book]:not([hidden])':'')+' h1').focus({preventScroll:true});
   if(world==='frontia'&&!book)openLinkedPanel();
