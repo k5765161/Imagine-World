@@ -1,0 +1,148 @@
+/* The master drawing is rendered once. Its contrast comes from the light
+   behind it, without artificial outlines or a second copy of its strokes. */
+header .brand{position:relative;isolation:isolate;gap:4px;filter:none}
+header .brand img,.insignia,.imprint h1 img{filter:none}
+header .brand::before{
+  content:"";position:absolute;inset:-58% -54%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#070f35cc,#07123470 55%,transparent);
+}
+.brand .emblem{width:clamp(53px,4.6vw,88px);color:#fffcf3}
+.brand img{width:clamp(122px,10.3vw,196px)}
+header .brand:hover{filter:none}
+.brand .emblem,.imprint h1 svg{--star-ink:#ffdb85}
+.brand svg,.imprint h1 svg{transition:translate .45s var(--ease)}
+.brand:hover svg{translate:0 -2px}
+.imprint h1{filter:none}
+.imprint h1 img{width:100%}
+.imprint h1 svg{width:37%;margin:0 auto 2%}
+[data-world=frontia] header .brand{filter:none;color:#193951}
+[data-world=frontia] header .brand:before{background:radial-gradient(ellipse closest-side,#fff9effc,#fff9eb8a 53%,transparent)}
+[data-world=frontia] header .brand .emblem{color:#193951;--star-ink:#ae5f30}
+[data-world=frontia] header .brand img{filter:brightness(0) saturate(100%) invert(18%) sepia(23%) saturate(810%) hue-rotate(160deg)}
+:is([data-world=entrance],[data-world=gate]) .divider,body:not([data-world=crack]) .night-route{display:none}
+.volume-book{font-family:var(--serif)}
+.excerpt [data-go]{color:#8c4c27;margin-top:.55em;border-bottom:1px solid}
+.excerpt [data-go]:hover{color:#893222}
+#directory footer{flex-wrap:wrap}
+#directory footer button:hover{color:var(--champagne)}
+#directory nav button small{white-space:nowrap}
+#directory nav button{width:100%;text-align:left}
+@media(max-width:730px){
+ .brand img{width:101px}.brand .emblem{width:43px}.brand{gap:1px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .brand img{width:clamp(73px,22dvh,102px)}.brand .emblem{width:clamp(32px,9.7dvh,47px)}
+ header .brand{gap:1px}
+}
+@media(max-height:450px){
+ .excerpt [data-go]{margin-top:0;min-height:34px}
+}
+/* Theatre and guild are rooms in the plaza, with the same navigation and live music. */
+[data-chapter=guild] #crack-art img{object-fit:fill}
+[data-chapter=guild] #crack-art:after{
+  background:radial-gradient(ellipse 24% 19% at 6% 5%,#060a30cb,#090c335a 54%,transparent),
+  radial-gradient(ellipse 28% 18% at 96% 2%,#030a32c7,transparent),
+  linear-gradient(0deg,#0809299c,transparent 15%,transparent 86%,#06092c42)
+}
+[data-chapter=guild] .return{
+  text-shadow:0 1px 4px #050824,0 0 12px #050824;
+  background:radial-gradient(ellipse closest-side,#080b31b3,transparent);
+}
+[data-chapter=guild] .tools{filter:drop-shadow(0 1px 4px #040923)}
+[data-chapter=guild] #weather{opacity:.48}
+/* The scene itself is the stage. The controls sit outside its focal point. */
+[data-chapter=theatre] #crack-art img{object-fit:cover;object-position:68% 45%}
+:is([data-chapter=theatre],[data-chapter=gallery]) .tools{isolation:isolate;filter:drop-shadow(0 1px 3px #050c18)}
+:is([data-chapter=theatre],[data-chapter=gallery]) .tools:before{
+ content:"";position:absolute;inset:-80% -26%;background:radial-gradient(ellipse closest-side,#060c24bc,#060c2485 54%,transparent);z-index:-1;pointer-events:none
+}
+[data-chapter=theatre] #crack-art:after{
+ background:linear-gradient(90deg,#050816dc,transparent 67%),linear-gradient(#05081876,transparent 25%,transparent 60%,#050815dc);
+}
+:is([data-chapter=theatre],[data-chapter=gallery]) #weather{display:none}
+:is([data-chapter=theatre],[data-chapter=gallery]) .return{
+ bottom:max(1dvh,env(safe-area-inset-bottom));left:max(var(--pad),env(safe-area-inset-left));text-shadow:0 1px 6px #060616;background:none
+}
+.auditorium,.portrait-hall{position:absolute;inset:0;font-family:var(--serif);color:#fff8e7;--gilt:#f6d698}
+.view.active .auditorium{pointer-events:auto;touch-action:pan-y}
+.screen-copy,.portrait-copy{position:absolute;left:max(7.5vw,env(safe-area-inset-left));top:48%;transform:translateY(-50%);text-shadow:0 2px 15px #040410cf}
+:is(.screen-copy,.portrait-copy) h1{
+ display:flex;align-items:center;gap:.85em;color:var(--gilt);font-size:clamp(.95rem,1.95dvh,1.65rem);letter-spacing:.12em;line-height:1.35
+}
+:is(.screen-copy,.portrait-copy) h1 span{letter-spacing:.06em;font-size:.88em;color:#fffaec}
+:is(.screen-copy,.portrait-copy) h1 span:before{content:"";display:inline-block;width:2.2em;height:1px;vertical-align:middle;background:#f1cf8a99;margin-right:.9em}
+:is(.screen-copy,.portrait-copy) h2{font-size:clamp(30px,min(5.8vw,8.1dvh),110px);line-height:1.3;letter-spacing:-.035em;margin:.25em 0}
+:is(.screen-copy,.portrait-copy) p{font-size:clamp(1rem,min(2.12vw,2.8dvh),32px);line-height:1.6;letter-spacing:.025em}
+#program,#portrait-open{margin-top:clamp(14px,4dvh,60px);font-size:clamp(.95rem,2.2dvh,26px);gap:.7em;color:var(--gilt);border-bottom:1px solid #f0ca8880;letter-spacing:.06em;text-shadow:inherit}
+#program:hover,#portrait-open:hover{color:white;border-color:white}
+#program .icon{width:1.15em;height:1.15em}
+.bill{position:absolute;right:max(3vw,env(safe-area-inset-right));bottom:7dvh;display:flex;align-items:center;gap:.6vw}
+.playbills{display:flex;gap:1vw}
+.playbills button{width:clamp(68px,min(10.4vw,17dvh),236px);position:relative;display:grid;place-items:center}
+.playbills img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.68);border:1px solid #ffe7b568;transition:filter .25s}
+.playbills button[aria-pressed=true] img,.playbills button:hover img{filter:none;outline:1px solid var(--gilt);outline-offset:3px}
+.bill .step{width:44px;color:var(--gilt)}
+.bill .step:hover{color:white}
+.programme-count{position:absolute;bottom:12dvh;left:7.5vw;display:flex;gap:1em;align-items:center;font-size:clamp(.9rem,1.85dvh,22px);letter-spacing:.08em}
+#actPosition{color:var(--gilt);letter-spacing:.16em;font-family:Georgia,serif}
+#actStatus{border-left:1px solid #f3d09570;padding-left:1em;line-height:1}
+#programme[open]{width:min(45rem,90vw);display:grid;grid-template-columns:29% 1fr;align-items:center;gap:6%;border-radius:3px;font-family:var(--serif);background:linear-gradient(135deg,#17243f,#0c101f);border-color:#b69562}
+#bill-image{display:block;width:100%;outline:1px solid #f7ca83;outline-offset:3px}
+#programme small{color:var(--champagne);letter-spacing:.06em}
+#programme h2{margin:.28em 0 .48em;font-size:clamp(21px,2.25vw,31px)}
+#programme p{font-size:1.04rem;line-height:1.72;white-space:pre-line}
+#bill-open{border-bottom:1px solid currentColor;color:var(--champagne)}
+/* The portrait and its backdrop always refer to the same character. */
+[data-chapter=gallery] #crack-art img{object-fit:cover;object-position:50% 35%;filter:blur(9px);scale:1.08}
+[data-chapter=gallery] #crack-art:after{background:linear-gradient(95deg,#050c1eea,transparent 89%),linear-gradient(#080e2570,#171f3644,#070f24c9)}
+.portrait-copy{left:12vw;top:49%}
+.portrait-print{
+ position:absolute;top:51%;left:70%;transform:translate(-50%,-50%);height:min(68dvh,48vw);
+ aspect-ratio:2/3;border:1px solid #f6d99b;padding:6px;box-shadow:0 20px 60px #0008,0 0 0 3px #081329a6,0 0 0 4px #f9deaa85;background:#1c2135;cursor:zoom-in;
+}
+.portrait-print img{width:100%;height:100%;object-fit:cover}
+.portrait-print .icon{position:absolute;bottom:1rem;right:1rem;filter:drop-shadow(0 1px 4px #000)}
+.portrait-print:hover{outline:1px solid #ffedc9;outline-offset:6px}
+.portrait-list{position:absolute;display:flex;left:12vw;bottom:18%;width:36vw;overflow-x:auto;gap:1.5rem;white-space:nowrap;pointer-events:auto}
+.portrait-list button[aria-pressed=true]{color:var(--gilt);border-bottom:1px solid}
+#enlarge{padding:0;width:auto;border:0;background:#080e1a;border-radius:0}
+#enlarge img{display:block;margin:auto;width:auto;max-width:94vw;height:auto;max-height:calc(95dvh - 52px)}
+#enlarge p{text-align:center;padding:.8em .45em;font:1rem/1.4 var(--serif)}
+#enlarge .x{background:#071222ab;border-radius:100%}
+@media(orientation:portrait){
+ [data-chapter=guild] #crack-art img{width:162%;left:53%}
+ [data-chapter=theatre] #crack-art img{object-position:75% center;height:72%;top:36%}
+ [data-chapter=theatre] #crack-art{background:#080d1c}
+ [data-chapter=theatre] #crack-art:after{background:linear-gradient(#060c219c,transparent 20%,transparent 31%,#080d1c85 49%,#080d1c 71%)}
+ .screen-copy{left:7vw;top:auto;bottom:26%;transform:none}
+ .screen-copy h2,.portrait-copy h2{font-size:clamp(27px,min(9.2vw,5.8dvh),60px)}
+ .screen-copy p{font-size:clamp(15px,3.85vw,20px)}
+ #program{margin-top:1.2dvh}
+ .bill{bottom:10%;right:auto;left:50%;transform:translateX(-50%);gap:1vw}
+ .playbills{gap:3vw}
+ .playbills button{width:20vw}
+ .programme-count{bottom:21%;left:7vw}
+ #programme[open]{grid-template-columns:1fr;text-align:center;gap:16px}
+ #bill-image{width:min(36vw,20dvh);margin:0 auto}
+ #programme p{font-size:.96rem}
+ .portrait-copy{left:0;width:100%;top:74%;text-align:center;transform:none}
+ .portrait-copy h1{justify-content:center}
+ .portrait-copy h2{margin:.1em 0}
+ .portrait-print{left:50%;top:42%;height:min(82vw,54dvh)}
+ .portrait-list{left:8%;width:84%;bottom:8%}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .screen-copy{top:46%;left:6vw}
+ #program{margin-top:1.8dvh;min-height:36px}
+ .programme-count{bottom:14%;left:6vw}
+ .bill{bottom:5dvh;right:max(1.5vw,env(safe-area-inset-right))}
+ .portrait-print{height:64dvh;top:54%}
+ #programme[open]{padding:1.5rem 2.4rem;grid-template-columns:24% 1fr}
+}
+@media(max-height:395px) and (orientation:landscape){
+ .screen-copy{top:45%}
+ .screen-copy h2{font-size:8dvh;margin:.15em 0}
+ .screen-copy p{font-size:15px}
+ .bill{bottom:1.5dvh}
+ .programme-count{bottom:14.5%;font-size:13px}
+}

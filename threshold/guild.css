@@ -1,0 +1,43 @@
+/* The blue velvet and gilt frame are painted into the room. Align the scroll
+   area with that painting; the host uses a wider crop in portrait mode. */
+#crack .guild173{
+  position:absolute;inset:0;
+  font:400 clamp(.97rem,1.05vw,1.26rem)/1.5 var(--serif);
+  --gilt:#efd39c;--brass:#af8147;
+}
+#crack .guild173 .guild-board{
+  position:absolute;inset:max(15.1%,54px) 26% max(23%,51px) 22%;isolation:isolate;
+  display:flex;flex-direction:column;pointer-events:auto;
+}
+#crack .guild173 .guild-seal{
+  position:absolute;pointer-events:none;fill:none;stroke:currentColor;
+  color:var(--gilt);z-index:-1;left:50%;top:57%;
+  transform:translate(-50%,-50%);width:min(48%,31dvh);stroke-width:.68;opacity:.13;
+}
+#crack .guild173 .guild-top{
+  display:grid;align-items:center;position:relative;min-height:44px;
+  margin:0 .5rem;flex:none;padding-bottom:clamp(8px,1.4dvh,20px);
+}
+#crack .guild173 .guild-top:after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--brass) 20%,var(--gilt),var(--brass) 80%,transparent);
+}
+#crack .guild173 h1{
+  text-align:center;font-size:clamp(1.6rem,min(2.48vw,4.8dvh),3.4rem);
+  letter-spacing:.045em;color:#fff2d0;text-shadow:0 2px 5px #060d29;
+}
+#crack .guild173 h1:before,#crack .guild173 h1:after{
+  content:"";display:inline-block;vertical-align:middle;width:.25em;height:.25em;
+  background:#f9d597;box-shadow:0 0 8px #e6ac59a3;transform:rotate(45deg);margin:0 .65em .1em;
+}
+#crack .guild173 #guild-status{
+  text-align:center;color:#fff2d6;line-height:1.6;margin:auto 0;font-size:1em;
+  text-shadow:0 1px 4px #020917,0 0 12px #020917;
+}
+@media(orientation:portrait){
+  #crack .guild173 .guild-board{left:8%;right:8%}
+}
+@media(max-width:910px),(max-height:580px){
+  #crack .guild173 h1{font-size:1.3rem}
+  #crack .guild173 .guild-top{min-height:38px;padding-bottom:0}
+}

@@ -1,0 +1,206 @@
+/* An in-world consultation. Only the opened room loads its art. */
+#tarot{
+ --gold:#ffdda2;--veil:#070410;--paper:#fff2d9;--slot:min(10vw,16.3dvh,13.5rem);
+ position:fixed;inset:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;border-radius:0;
+ color:#fff5e4;background:#080610;font-family:var(--serif);text-align:center;isolation:isolate;overflow:auto;
+}
+#tarot[open]{animation:show .5s var(--ease)}
+#tarot[open]:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:linear-gradient(0deg,#0c071449,transparent 40%,#0c07141f 68%,#06030d9c),url(oracle.webp) center 32%/cover no-repeat,#0c0610
+}
+/* Keep the cat and crystal in frame. Fade the felt into the room below. */
+@media (aspect-ratio > 1/1) and (aspect-ratio < 16/9){
+ #tarot[open]:before{
+  background-size:100% 100%,100% auto;background-position:center,center top;
+  mask-image:linear-gradient(#000 min(80%,43vw),transparent 56.28vw)
+ }
+}
+#tarot:after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 33% 29% at 50% 12%,#0a0416dc,#1106235e 63%,transparent 100%)}
+#tarot .x,#tarot .tarot-controls{position:absolute;top:max(env(safe-area-inset-top),2.9dvh);color:var(--gold);z-index:3}
+#tarot .x{right:max(env(safe-area-inset-right),3vw)}
+#tarot .tarot-controls{display:flex;gap:.7em;align-items:center;left:max(env(safe-area-inset-left),3vw)}
+#tarot .x,#tarot .chime{width:44px;border-radius:50%;background:#10092096}
+#tarot .logbook{font-size:1rem;text-shadow:0 1px 5px #000}
+#tarot .oracle-room{position:relative;display:flex;flex-direction:column;align-items:center;gap:2dvh;min-height:100%;padding:6.8dvh 0 3.6dvh}
+#tarot .or-title{text-shadow:0 2px 7px #080411,0 1px 22px #03040d}
+#tarot .or-title small{font-size:clamp(14px,1.96dvh,24px);letter-spacing:.09em;color:var(--gold)}
+#tarot h2{font-size:clamp(26px,4.85dvh,60px);margin-top:.16em;line-height:1.28;outline:0;color:var(--paper)}
+#tarot section{width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3dvh}
+#tarot .ask{margin-top:0;flex:1;justify-content:space-between;gap:1.5dvh;padding:1dvh 0 5dvh}
+#tarot :is(.whisper,.cadence,.prompt,.insight,.week-label){font-size:clamp(16px,2.35dvh,29px);line-height:1.75;text-shadow:0 2px 5px #090111,0 0 16px #080314;text-wrap:balance}
+#tarot :is(.prompt,.whisper){max-width:62vw;padding:0 8px}
+#tarot .cadence{font-size:clamp(14px,1.88dvh,21px);color:#f1dcbf}
+#tarot .questions,#tarot .reading{display:flex;align-items:center;justify-content:center;gap:min(3.2vw,6dvh)}
+#tarot .questions button,#tarot .reading button{display:flex;flex-direction:column;position:relative;gap:0;min-width:0}
+#tarot :is(.questions,.reading) b{font:400 clamp(16px,min(1.78vw,2.68dvh),32px)/1.3 var(--serif);color:#fff0d5;margin:.72em 0 .25em;white-space:nowrap}
+#tarot :is(.questions,.reading) small{font:400 clamp(14px,1.75dvh,23px) var(--serif);color:#e8c693}
+#tarot .cardback,#tarot .illustration{display:block;width:var(--slot);aspect-ratio:5/8;min-height:0;flex:none;
+ position:relative;isolation:isolate;
+ border:1px solid #ffda88;border-radius:5% / 3.1%;
+ box-shadow:0 1px #fcdda0,0 2px #80552f,0 4px 5px #01000ac4,0 8px 22px #040009a6,0 0 0 2px #191023;
+ transition:translate .4s var(--ease),box-shadow .4s,filter .4s}
+#tarot :is(.cardback,.illustration):after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(123deg,transparent 34%,#ffedc80a 43%,#ffebbf4d 49%,#fffde61a 53%,transparent 63%) 100% 50%/330% 100% no-repeat;
+ box-shadow:inset 1px 1px 1px #fff5c64d,inset -1px -2px 2px #06010b69
+}
+@media(hover:hover) and (pointer:fine){
+ #tarot button:enabled:is(:hover,:focus-visible) :is(.cardback,.illustration):after,
+ #tarot .fan .cardback:enabled:is(:hover,:focus-visible):after{animation:gild .8s ease-out both}
+}
+@keyframes gild{from{background-position:100% 50%}to{background-position:0 50%}}
+#tarot .cardback{
+ background:url(../crack/tarot-back.svg) center/100% 100%,radial-gradient(ellipse at 33% 20%,#393455,#1f192f 55%,#100e1e);
+}
+#tarot .questions button:nth-child(2) .cardback{background-color:#773852;background-blend-mode:normal,luminosity}
+#tarot .questions button:nth-child(3) .cardback{background-color:#315959;background-blend-mode:normal,luminosity}
+#tarot .questions button:nth-child(4) .cardback{background-color:#663973;background-blend-mode:normal,luminosity}
+#tarot .questions button:is(:hover,:focus-visible) :is(.cardback,.illustration),
+#tarot .reading button:is(:hover,:focus-visible,[aria-pressed=true]) .illustration{
+ translate:0 -5%;box-shadow:0 0 24px #ffbc574f,0 8px 17px #09001099,0 0 0 2px #ffdb9d}
+#tarot .rewind{color:#ffe1a9;letter-spacing:.045em;min-height:39px;padding:0 .9em;font-size:clamp(14px,2dvh,23px);text-shadow:0 2px 5px #090313}
+#tarot .rewind:before,#tarot .rewind:after{content:'';width:.35em;height:.35em;transform:rotate(45deg);background:#f4c174}
+#tarot .dealing{margin:0;flex:1;justify-content:space-between;gap:1.6dvh}
+#tarot .spread{display:flex;gap:min(4vw,7dvh);margin-top:auto;color:#d3bc9d}
+#tarot .spread div{display:flex;align-items:center;gap:.5em;min-height:2em;font-size:clamp(14px,1.95dvh,22px)}
+#tarot .spread div:before{content:"";display:block;width:.54em;height:.54em;border:1px solid #dfbb78;transform:rotate(45deg);transition:background .35s}
+#tarot .spread .chosen{color:var(--gold)}
+#tarot .spread .chosen:before{background:#ffdc90;box-shadow:0 0 .8em #ffd69d}
+#tarot .fan{display:flex;justify-content:center;align-items:flex-start;padding-top:5.7dvh;width:100%;margin-bottom:auto}
+#tarot .fan .cardback{--slot:min(10vw,18.5dvh);margin:0 calc(var(--slot)*-.125);position:relative;
+ rotate:calc(var(--i)*4.5deg);top:calc(var(--i)*var(--i)*.42dvh);transition:translate .3s,opacity .4s,box-shadow .45s,filter .45s}
+#tarot .fan button:enabled:is(:hover,:focus-visible){translate:0 -16%;z-index:3;filter:brightness(1.35);box-shadow:0 0 24px #efba52a1}
+#tarot .fan button:disabled{translate:0 -48%;opacity:0;pointer-events:none}
+#tarot .answer{gap:1.5dvh}
+#tarot .reading small{margin-bottom:1.3em}
+#tarot .reading button[aria-pressed=true] b{color:#ffe094}
+#tarot .reading button:not([aria-pressed=true]) .illustration{filter:brightness(.74)}
+#tarot .first-draw .reading button{animation:deal .65s calc(var(--j)*.11s) var(--ease) backwards}
+#tarot .first-draw .illustration:after{animation:gild .8s calc(.13s + var(--j)*.11s) ease-out both}
+@keyframes deal{0%{transform:perspective(640px) translateY(14%) rotateY(90deg);opacity:0}100%{transform:perspective(640px) translateY(0) rotateY(0);opacity:1}}
+#tarot .insight{width:min(53vw,37em);min-height:3.5em;display:grid;align-items:center}
+#tarot .week-list{width:min(64vw,40rem);max-height:43dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#tarot .week-list button{width:100%;padding:.78em 1em;justify-content:flex-start;border-bottom:1px solid #e1b67063;background:#0c041992}
+#tarot .week-list button:hover{background:#32203de0}
+#tarot .week-list time{font-size:.88rem;color:#e9c087}
+#tarot .week-list small{margin-left:auto;font-size:.88rem}
+@media(max-aspect-ratio:1/1){
+ #tarot{--slot:min(24vw,15dvh)}
+ #tarot[open]:before{background-size:100% 100%,auto 58%;background-position:center,8% top}
+ #tarot:after{background:linear-gradient(transparent 11%,#10071c2b 15%,#12091e40 22%,#130719 56%,#090510)}
+ #tarot .oracle-room{padding-top:max(10dvh,65px)}
+ #tarot .or-title,#tarot :is(.whisper,.prompt){width:70vw;max-width:70vw;margin-left:21vw}
+ #tarot .or-title h2{font-size:clamp(21px,5vw,34px)}
+ #tarot .questions{display:grid;grid-template-columns:1fr 1fr;gap:min(2.3dvh,2.5rem) 12vw}
+ #tarot .questions button{--slot:min(25vw,11.3dvh)}
+ #tarot .ask{padding-bottom:1.1dvh}
+ #tarot section .cadence{width:92%}
+ #tarot .reading{gap:5vw}
+ #tarot .reading small{font-size:clamp(12px,3.2vw,17px)}
+ #tarot .reading b{font-size:clamp(14px,3.9vw,22px)}
+ #tarot .insight{width:86vw;min-height:6.8em}
+ #tarot .week-list{width:88vw;max-height:48dvh}
+ #tarot .week-list button{display:grid;grid-template-columns:32% 1fr;text-align:left}
+ #tarot .week-list small{grid-column:1/-1;margin:0}
+ #tarot .fan{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2dvh 6vw;width:auto;padding-top:0}
+ #tarot .fan .cardback{--slot:min(22vw,9.1dvh);top:0;rotate:0;margin:0}
+ #tarot .spread{gap:3vw}#tarot .spread div{font-size:clamp(12px,3.3vw,18px)}
+ #tarot .spread .chosen{font-weight:700}
+ #tarot .journal{margin-top:13dvh}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #tarot{--slot:16.8dvh}
+ #tarot .x,#tarot .tarot-controls{top:1.7dvh}
+ #tarot .tarot-controls{gap:.2rem}
+ #tarot .oracle-room{padding:3dvh 0 1.5dvh;gap:1.5dvh}
+ #tarot .or-title small{font-size:12px}
+ #tarot .or-title h2{font-size:clamp(19px,5.6dvh,29px);margin-top:0}
+ #tarot .questions{gap:5vw}
+ #tarot .questions button{--slot:min(10.7vw,17.3dvh)}
+ #tarot :is(.questions,.reading) b{margin:.47em 0 .1em;font-size:clamp(14px,3.6dvh,18px)}
+ #tarot :is(.questions,.reading) small{font-size:12px}
+ #tarot :is(.cadence,.logbook,.spread div){font-size:13px}
+ #tarot :is(.whisper,.prompt,.insight,.week-label){font-size:clamp(14px,3.65dvh,20px);line-height:1.5}
+ #tarot .ask{padding:0 0 2dvh}
+ #tarot .answer{gap:1dvh}
+ #tarot .insight{width:68vw;min-height:3em}
+ #tarot .fan{padding-top:3dvh}
+ #tarot .reading small{margin-bottom:1em}
+ #tarot .rewind{font-size:.92rem;min-height:32px}
+}
+
+#tarot .interpret{display:flex;justify-content:center;align-items:center;gap:clamp(1em,2.2vw,4em);min-height:42px}
+#tarot .deeper{min-height:42px;padding:.3em 1.3em;font-size:clamp(15px,2.1dvh,24px);border:1px solid #c0905eaf;border-radius:50px;background:linear-gradient(125deg,#281d33db,#1d1428d6);color:#ffe7bd;box-shadow:inset 0 0 0 2px #140e1e,inset 0 0 0 3px #8d633f6e}
+#tarot .deeper:hover{border-color:#edc57e;box-shadow:0 0 22px #daa04a55}
+#tarot .deeper svg{width:1.05em}
+#tarot .oracle-letter{width:min(46vw,36em);color:#512c31;background:radial-gradient(ellipse at 54% 37%,#fff8e8aa,#f6d9ae33),url(../frontia/world/paper-grain.svg),#ffefd2;border:4px double #a47742;outline:1px solid #c09961;outline-offset:-.6em;padding:clamp(20px,4.2dvh,60px) 3em;box-shadow:4px 12px 38px #000b;transform:rotate(-.7deg);font-size:clamp(16px,2.15dvh,23px);line-height:1.76;text-wrap:pretty;animation:show .6s var(--ease)}
+#tarot .oracle-letter p{margin:0;text-align:left}
+#tarot .oracle-letter .letter-topic{font-size:.88em;text-align:center;color:#714434;letter-spacing:.095em}
+#tarot .oracle-letter h3{font-size:1.55em;font-weight:400;margin:.3em 0 .75em;color:#6b343a;line-height:1.3}
+#tarot .oracle-letter h3:before,#tarot .oracle-letter h3:after{content:'✦';color:#a96725;vertical-align:middle;padding:0 .85em;font-size:.57em}
+#tarot .oracle-letter .letter-step{margin-top:.55em}
+#tarot .oracle-letter .signature{text-align:right;font-size:.86em;color:#813b3f;margin-top:1.3em}
+#tarot .message{gap:5dvh}
+@media(max-aspect-ratio:1/1){
+ #tarot .oracle-letter{width:min(86vw,30em);padding:1.9em 1.7em}
+ #tarot .interpret{gap:.65em}
+ #tarot .interpret button{font-size:clamp(.85rem,3.5vw,1.2rem);padding:0 .9em;white-space:nowrap;min-height:42px}
+ #tarot .insight{min-height:5.5em}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #tarot .interpret{min-height:35px}
+ #tarot .deeper{font-size:14px;min-height:35px}
+ #tarot .oracle-letter{width:min(63vw,34em);font-size:clamp(14px,3.5dvh,18px);padding:1.1em 2.1em;line-height:1.45}
+ #tarot .oracle-letter h3{font-size:1.3em;margin:.2em 0 .44em}
+ #tarot .oracle-letter .signature{margin-top:.65em}
+ #tarot .message{gap:2dvh}
+ #tarot .answer .illustration{--slot:15.8dvh}
+}
+@media(max-width:365px){#tarot .interpret{gap:4px}#tarot .interpret button{padding:0 .55em}}
+@media(orientation:portrait) and (max-height:710px){
+ #tarot .oracle-room{padding-block:max(58px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom));gap:1dvh}
+ #tarot .ask{padding:0;gap:1dvh}
+ #tarot .questions{row-gap:1.4dvh}
+ #tarot .questions button{--slot:min(23vw,10.5dvh)}
+ #tarot .questions b{margin-top:.4em}
+ #tarot .whisper{font-size:.94rem;line-height:1.5}
+ #tarot .cadence{line-height:1.45}
+}
+
+#tarot .manual,#tarot .next-reading{text-decoration:underline;text-underline-offset:.34em;text-decoration-color:#ecba7d7a;text-decoration-thickness:1px;color:#ffd797}
+#tarot .manual{font-size:clamp(14px,1.95dvh,20px);padding:.4em .65em;min-height:36px}
+#tarot .manual:hover,#tarot .next-reading:hover{color:white;text-decoration-color:currentColor}
+#tarot .next-reading{font-size:clamp(14px,2dvh,22px);padding:.4em;min-height:40px}
+#tarot .interpret button{white-space:nowrap}
+#tarot .tarot-foot{display:flex;gap:1.2em;align-items:center;justify-content:center;flex-wrap:wrap}
+#tarot .message .oracle-letter,#tarot .instructions .oracle-letter{width:min(53vw,38em)}
+#tarot .message .oracle-letter h3{font-size:1.28em;letter-spacing:-.03em;text-wrap:balance}
+#tarot .message .oracle-letter h3:before,#tarot .message .oracle-letter h3:after{display:none}
+#tarot .instructions ol{padding-left:1.25em;margin:1.2em 0;text-align:left}
+#tarot .instructions strong{color:#873d31;font-weight:600}
+#tarot .instructions li strong{display:inline-block;min-width:8em}
+#tarot .instructions .advice{font-size:.86em;margin-top:1.1em;color:#755039}
+#tarot .instructions .oracle-letter{transform:rotate(0)}
+@media(max-aspect-ratio:1/1){
+  #tarot .tarot-foot{flex-direction:column;gap:0}
+  #tarot .message .oracle-letter,#tarot .instructions .oracle-letter{width:min(89vw,31em)}
+  #tarot .instructions li{margin:.35em 0}
+  #tarot .instructions li strong{display:block}
+  #tarot .answer .interpret{display:grid;grid-template-columns:auto auto;gap:.6em 1em}
+  #tarot .answer .rewind{order:1;grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:570px){
+  #tarot .message .oracle-letter,#tarot .instructions .oracle-letter{width:min(67vw,40em);padding:1.2em 1.8em;line-height:1.42}
+  #tarot .message{gap:2dvh}
+  #tarot .instructions ol{margin:.5em auto}
+  #tarot .instructions .advice{margin-top:.4em}
+  #tarot .manual{min-height:31px}
+  #tarot .message .oracle-letter h3{font-size:1.22em}
+  #tarot .next-reading{min-height:36px}
+}
+@media(orientation:landscape) and (max-height:330px){
+  #tarot[data-mode=message] .or-title small,#tarot[data-mode=instructions] .or-title small{display:none}
+  #tarot .answer .illustration{--slot:14.4dvh}
+  #tarot .reading small{margin-bottom:.55em}
+}

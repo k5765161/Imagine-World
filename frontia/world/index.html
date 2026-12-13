@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#18172a">
-<title>사랑의 반경 | 예린 엔터</title>
-<link rel="preload" as="image" href="./walnut.webp"><link rel="preload" as="image" href="./tarot-back.svg"><link rel="stylesheet" href="world.css?v=62"><link rel="stylesheet" href="seasons-audio.css?v=1"><script defer src="content.js?v=59"></script><script defer src="world.js?v=62"></script><script defer src="seasons-audio.js?v=1"></script>
-<link rel="stylesheet" href="../../text-selection.css?v=1"><script src="../../quiet-navigation.js?v=1" defer></script>
-<meta property="og:type" content="website">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf4">
+  <meta property="og:type" content="website">
 <meta property="og:title" content="사랑의 반경 | 예린 엔터">
 <meta property="og:description" content="서울에서 만난 여덟 사람. 만남이 끝난 뒤에도 각자의 계절은 계속됩니다.">
 <meta property="og:url" content="https://k5765161.github.io/Imagine-World/frontia/world/">
@@ -16,156 +15,89 @@
 <meta property="og:image:alt" content="서울 한강 야경 위에 프로그램 이름 사랑의 반경과 소개 문구를 담은 배너">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Yerun Ent.">
+  <title>사랑의 반경 | 예린 엔터</title>
+  <meta name="description" content="예린 엔터의 연애 리얼리티 사랑의 반경. 인물 시안과 서울의 풍경, 수록곡을 만나 보세요.">
+  <link rel="preload" href="../../threshold/type.woff2?v=6" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../threshold/radius.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./show.css?v=6">
+  <script type="module" src="./show.mjs?v=6"></script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="shelf" viewBox="0 0 24 24"><path d="M12 20c-3-2-6-2.5-10-2V4c4-.5 7 .1 10 2 3-1.9 6-2.5 10-2v14c-4-.5-7 0-10 2ZM12 6v14"/></symbol>
+  <symbol id="look" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+</svg>
 <header class="mast">
-  <button class="brand" type="button" aria-label="예린 엔터 대문"><img src="../../yerun-wordmark.svg" alt="Yerun Ent." width="138" height="30"></button>
-  <div id="seasons-audio" class="seasons-audio" role="group" aria-label="작품 음악" hidden>
-    <audio id="seasons-track" preload="none" loop></audio>
-    <span class="seasons-audio-copy"><span class="seasons-audio-label">수록곡</span><span id="seasons-audio-title">너와 나의 계절</span></span>
-    <button class="seasons-audio-toggle" id="seasons-audio-toggle" type="button" aria-label="음악 재생">
-      <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18">
-        <path class="seasons-play" d="M6 4.5v11l9-5.5z" fill="currentColor"/>
-        <path class="seasons-pause" d="M7 5v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <span id="seasons-audio-status" class="seasons-audio-status" role="status" hidden></span>
-  </div>
+  <button class="yerun" data-return="entrance" aria-label="예린 엔터 첫 화면">
+    <svg viewBox="0 0 150 52" aria-hidden="true"><path fill="currentColor" d="M2 17 C48 54 96 53 148 2 C104 56 48 66 2 17Z"/><path fill="#bc563f" d="M75 1C77 14 80 18 93 20 80 22 77 26 75 39 73 26 70 22 57 20 70 18 73 14 75 1Z"/></svg>
+    <img src="../../yerun-wordmark.svg" alt="Yerun Ent.">
+  </button>
+  <nav aria-label="사랑의 반경">
+    <button data-jump="intro" aria-current="location">프로그램 소개</button>
+    <button data-jump="cast">인물 시안</button>
+    <button data-jump="gallery">포토</button>
+    <button data-jump="ost" lang="en">OST</button>
+  </nav>
+  <button class="back" data-return="frontia"><svg class="icon" aria-hidden="true"><use href="#shelf"/></svg>프론티아</button>
 </header>
-<main id="room">
-  <section class="city" id="city" aria-labelledby="world-title">
-    <picture class="skyline"><source media="(max-width:760px)" srcset="./night-neighborhoods-mobile.webp"><img class="city-photo" src="./night-neighborhoods.webp" alt="" fetchpriority="high" width="1672" height="941"></picture>
-    <div class="city-controls" id="city-controls">
-      <section class="hero" id="people-intro">
-        <span class="chapter-star" aria-hidden="true">✧</span>
-        <h1 id="world-title" tabindex="-1">사랑의 반경</h1>
-        <p class="english">가까이 있었지만, 서로를 몰랐던 우리.</p>
-        <p class="lede">서울에서 만난 여덟 사람.<br>만남이 끝난 뒤에도<br class="wide-break"> 각자의 계절은 계속됩니다.</p>
-      </section>
-      <div class="city-filter" role="group" aria-label="도시에서 보기">
-        <button type="button" id="show-scenes" aria-controls="district" aria-pressed="false">장면</button>
-        <button type="button" id="show-people" aria-controls="landmarks" aria-pressed="true">인물</button>
+<main>
+  <section id="intro" aria-labelledby="show-name">
+    <div class="poster">
+      <img class="panorama" src="../../threshold/radius.webp" width="1672" height="941" alt="봄날 노을이 지는 한강과 남산을 바라보며 나란히 앉은 여덟 사람" fetchpriority="high">
+      <div class="title">
+        <p class="lead">가까이 있었지만, 서로를 몰랐던 우리.</p>
+        <h1 id="show-name">사랑의 <em>반경</em><svg viewBox="0 0 540 150" aria-hidden="true" preserveAspectRatio="none">
+          <path class="thread" pathLength="1" d="M15 128C137 150 426 143 502 59C541 16 462 4 368 19C300 30 241 55 212 74"/>
+          <path class="heart" d="M491 33C485 26 468 16 475 8C480 2 488 7 490 15C494 4 504 4 506 10C510 19 496 28 491 33Z"/>
+        </svg></h1>
+        <p class="translated" lang="en">Radius of Love</p>
       </div>
-      <div class="landmarks" id="landmarks" role="group" aria-label="서울의 인물"><p class="mobile-cast-title" aria-hidden="true">등장인물</p></div>
-      <section class="district" id="district" aria-labelledby="district-title" hidden>
-        <header class="district-heading">
-          <p class="district-kicker">〈사랑의 반경〉 서울편</p>
-          <h2 id="district-title">프로그램 구역</h2>
-          <p>표시를 누르면 배경 사진을 볼 수 있어요.</p>
-        </header>
-        <div class="district-plan">
-          <p class="district-note">미리보기용 약도 · 지형과 장소 배치는 미정</p>
-          <svg class="district-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 39 H50 V67 H77 M50 39 V22 H70"/><circle cx="50" cy="39" r="1.1"/></svg>
-          <div id="district-markers" class="district-markers" role="group" aria-label="배경 사진을 볼 수 있는 임시 표시"></div>
-        </div>
-      </section>
-      <div class="desk-objects" role="group" aria-label="책상 위 소품">
-        <button type="button" class="desk-object left-book" id="open-book" aria-label="계절 노트 펼치기"><span class="prop-book object-art" aria-hidden="true"><i>계절 노트</i></span><span class="object-name" aria-hidden="true">계절 노트 펼치기</span></button>
-        <button type="button" class="desk-object loose-print" id="open-film" aria-label="한강의 사진"><span class="prop-print object-art" aria-hidden="true"><img src="./story-scenes/river-path.webp" alt="" loading="lazy" width="86" height="55"></span><span class="object-name" aria-hidden="true">한강의 사진</span></button>
-        <button type="button" class="desk-object desk-invitation" id="reopen-invitation" aria-label="초대장 다시 보기" hidden><span class="desk-envelope object-art" aria-hidden="true"><span class="envelope-liner"></span><span class="envelope-flap"></span><span class="envelope-seal">✦</span></span><span class="object-name" aria-hidden="true">초대장 다시 보기</span></button>
-      </div>
-      <button type="button" class="look-down scene-arrow" id="open-cards" aria-label="책상 위 오늘의 타로로 내려가기"><span class="scene-chevron" aria-hidden="true"></span></button>
+      <button class="scroll" data-jump="story" aria-label="소개 글 읽기"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
     </div>
-    <section id="book" class="book-room notebook-room" aria-labelledby="book-title" hidden>
-      <div class="book-shell">
-        <div id="spread" class="spread">
-          <section class="paper manuscript">
-            <span class="book-ornament notebook-label" aria-hidden="true">계절 노트</span>
-            <p class="folio-heading" id="chapter">프롤로그</p>
-            <h2 id="book-title" tabindex="-1">사랑의 반경</h2>
-            <p class="book-english" id="book-english">가까이 있었지만, 서로를 몰랐던 우리.</p>
-            <p id="book-text">밤이 되면 서울의 창문에 하나씩 불이 켜집니다. 퇴근길에 강을 건너는 사람, 늦게까지 작업실에 남아 있는 사람. 같은 도시에 살았지만 서로의 이름은 몰랐던 여덟 사람이 한곳에 모입니다.</p>
-          </section>
-          <figure class="paper illustration">
-            <div class="notebook-photo"><img id="book-art" draggable="false" src="./story-scenes/namsan.webp" alt="언덕 너머 서울의 초저녁 풍경" width="720" height="480"></div>
-            <figcaption id="book-caption">불이 하나씩 켜지는 서울</figcaption>
-            <span class="book-ribbon" aria-hidden="true"></span>
-          </figure>
-          <button id="prev-page" disabled class="page-edge prev" type="button" aria-label="이전 장"><span class="chevron" aria-hidden="true"></span></button>
-          <button id="next-page" disabled class="page-edge next" type="button" aria-label="다음 장"><span class="chevron" aria-hidden="true"></span></button>
-          <span id="folio" aria-live="polite">01 / 03</span>
-        </div>
-        <button type="button" class="close-book" id="close-book" disabled>노트를 덮고 서울 보기</button>
+    <div class="story page" id="story">
+      <div><p class="eyebrow">프로그램 소개</p>
+      <h2>사랑의 반경</h2></div>
+      <div class="copy">
+        <p>같은 서울에 살면서도 서로를 몰랐던 사람들.<br>그들이 처음 인사를 나누던 계절을 담은 연애 리얼리티.</p>
       </div>
-    </section>
-    <section class="album-room" id="photos" aria-labelledby="photo-title" hidden>
-      <div class="album">
-        <div class="album-leaf album-intro">
-          <p class="folio-heading" id="photo-kicker"></p><h2 id="photo-title" tabindex="-1"></h2>
-          <p id="photo-desc" class="album-desc"></p>
-          <p class="work-link" id="photo-work"></p>
-          <div class="album-contact" id="photo-contact" aria-hidden="true"></div>
-        </div>
-        <div class="album-leaf album-picture">
-          <figure class="photo-plate"><img id="photo-img" draggable="false" alt="" width="720" height="480"><figcaption id="photo-caption" aria-live="polite"></figcaption></figure>
-          <div class="photo-nav" id="photo-nav" aria-label="사진 넘기기"><button type="button" id="previous-photo" aria-label="이전 사진"><span class="chevron" aria-hidden="true"></span></button><span id="photo-count" aria-live="polite"></span><button type="button" id="next-photo" aria-label="다음 사진"><span class="chevron" aria-hidden="true"></span></button></div>
-          <button class="put-back return-button album-return" type="button" id="close-photos">앨범 내려놓기</button>
-        </div>
-      </div>
-    </section>
-    <section class="album-room location-room" id="locations" aria-labelledby="location-title" hidden>
-      <div class="album location-folio">
-        <div class="album-leaf album-intro">
-          <p class="folio-heading" id="location-kicker"></p><h2 id="location-title" tabindex="-1"></h2>
-          <p id="location-desc" class="album-desc"></p>
-          <p class="work-link" id="location-work"></p>
-          <div class="album-contact" id="location-contact" aria-hidden="true"></div>
-        </div>
-        <div class="album-leaf album-picture">
-          <figure class="photo-plate"><img id="location-img" draggable="false" alt="" width="720" height="480"><figcaption id="location-caption" aria-live="polite"></figcaption></figure>
-          <div class="photo-nav" id="location-nav" aria-label="장소 사진 넘기기"><button type="button" id="previous-location" aria-label="이전 사진"><span class="chevron" aria-hidden="true"></span></button><span id="location-count" aria-live="polite"></span><button type="button" id="next-location" aria-label="다음 사진"><span class="chevron" aria-hidden="true"></span></button></div>
-          <button class="put-back return-button album-return" type="button" id="close-location">서울 야경으로 돌아가기</button>
-        </div>
-      </div>
-    </section>
+    </div>
   </section>
-  <section class="tarot-table" id="tarot" hidden aria-labelledby="tarot-title">
-    <button type="button" class="look-up scene-arrow" id="look-up" aria-label="서울 야경으로 돌아가기"><span class="scene-chevron" aria-hidden="true"></span><small aria-hidden="true">서울 야경</small></button>
-    <div class="table-text reading-heading">
-      <h2 id="tarot-title" tabindex="-1">오늘의 한 장</h2>
-    </div>
-    <div class="daily-draw" id="daily-draw">
-      <p class="draw-instruction">마음에 떠오르는 생각을 하나 품고, 카드를 뽑아보세요.</p>
-      <button class="daily-deck" id="draw-card" type="button" aria-label="오늘의 카드 한 장 뽑기">
-        <span class="deck-leaf deck-bottom" aria-hidden="true"></span>
-        <span class="deck-leaf deck-middle" aria-hidden="true"></span>
-        <span class="deck-leaf deck-top" aria-hidden="true"></span>
-      </button>
-      <p class="draw-hint" aria-hidden="true">한 장 뽑기</p>
-    </div>
-    <article class="daily-reading" id="daily-reading" aria-labelledby="draw-name" hidden>
-      <div class="draw-face" aria-hidden="true">
-        <span id="draw-number" class="draw-number"></span>
-        <span id="draw-symbol" class="draw-symbol"></span>
-        <span id="draw-english" class="draw-english"></span>
+  <section id="cast" aria-labelledby="cast-title" class="page">
+    <div class="section-heading"><h2 id="cast-title">1기 인물 시안 <small class="draft">미확정</small></h2><p id="cast-status">남성 4명 · 여성 4명</p></div>
+    <div class="people"></div>
+  </section>
+  <section id="gallery" class="page" aria-labelledby="gallery-title">
+    <div class="section-heading"><h2 id="gallery-title">포토</h2><p>서울의 저녁</p></div>
+    <div class="photos"></div>
+  </section>
+  <section id="ost" aria-label="사랑의 반경 수록곡">
+    <div class="album page">
+      <div class="sleeve"><div class="vinyl" aria-hidden="true"></div><img loading="lazy" src="../albums/our-season.png" alt="너와 나의 계절 앨범 표지"></div>
+      <div class="listening">
+        <p class="eyebrow">사랑의 반경 &nbsp; OST</p>
+        <h2>너와 나의 계절</h2>
+        <audio preload="none"></audio>
+        <div class="controls">
+          <button id="play-song" aria-label="너와 나의 계절 재생"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          <time class="passed">0:00</time><input aria-label="재생 위치" type="range" min="0" value="0" max="100" step="0.01" disabled><time class="length">3:48</time>
+        </div>
+        <p class="error" role="status" hidden></p>
       </div>
-      <div class="draw-copy">
-        <h3 id="draw-name" tabindex="-1"></h3>
-        <p id="draw-message" class="draw-message"></p>
-        <p class="draw-note">같은 브라우저에서는 한국 시간 자정까지 같은 카드가 나와요.</p>
-        <button id="put-card-back" class="draw-dismiss" type="button">카드 내려놓기</button>
-      </div>
-    </article>
+    </div>
   </section>
 </main>
-<dialog id="invitation" class="invitation" aria-label="사랑의 반경 초대장">
-  <div id="invitation-closed" class="invitation-closed">
-    <button id="open-invitation" class="invitation-open" type="button" aria-label="초대장을 열어보세요">
-      <span class="envelope" aria-hidden="true"><span class="envelope-liner"></span><span class="envelope-flap"></span><span class="envelope-seal">✦</span><span class="envelope-mark">사랑의 반경</span></span>
-      <span class="invitation-prompt">초대장을 열어보세요</span>
-    </button>
-  </div>
-  <article id="invitation-paper" class="invitation-paper" aria-labelledby="invitation-heading" hidden>
-    <img class="invitation-ivory" src="./invitation-ivory.svg" alt="" aria-hidden="true" width="600" height="520"><p class="invitation-overline" lang="en">INVITATION</p>
-    <h2 id="invitation-heading" tabindex="-1">설렘이 시작되는 곳으로<br>당신을 초대합니다.</h2>
-    <p class="invitation-copy">같은 도시, 서로 다른 일상 속에 살던 여덟 사람.<br class="invite-break"> 낯선 만남은 어떤 이야기로 이어질까요?</p>
-    <p class="invitation-title">〈사랑의 반경〉</p>
-    <p class="invitation-watch">그들의 첫 만남을 함께 지켜봐 주세요.</p>
-    <button id="accept-invitation" type="button" class="invitation-accept">초대에 응하기 <span aria-hidden="true">↗</span></button>
-    <button id="close-invitation" type="button" class="invitation-accept" hidden>닫기</button>
-  </article>
-  <button id="skip-invitation" type="button" class="invitation-skip">바로 들어가기</button>
+<footer class="page"><p>예린 엔터 &nbsp; · &nbsp; 사랑의 반경</p><button data-return="books"><svg class="icon" aria-hidden="true"><use href="#shelf"/></svg>작품 책장으로</button></footer>
+<dialog class="lightbox" id="cast-view" aria-labelledby="cast-label">
+  <button class="close" aria-label="인물 사진 닫기"><svg class="icon" aria-hidden="true"><use href="#exit"/></svg></button>
+  <img class="still" alt=""><p class="caption" id="cast-label"></p>
 </dialog>
-<noscript><p class="js-note">계절 노트와 인물 카드를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<dialog class="lightbox" id="viewer" aria-labelledby="caption">
+  <button class="close" aria-label="사진 닫기"><svg class="icon" aria-hidden="true"><use href="#exit"/></svg></button>
+  <img class="still" alt=""><p class="caption" id="caption"></p>
+</dialog>
 </body>
 </html>
