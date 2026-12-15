@@ -11,22 +11,24 @@ body.in-place #weather{opacity:.94;mask-image:none}
 #universe .panorama:before{
   content:"";position:absolute;inset:-8%;background:var(--paint) 50% 58%/cover;filter:blur(24px) brightness(.73)
 }
-body.in-place #frontia-art{background:#462c22}
+/* The door reveals the festival before the active world changes. */
+body[data-chapter=""] #frontia-art{background:#462c22}
 body.in-place #crack-art{background:#0b0e21}
 body.in-place #grove-art{background:#071617}
-body.in-place #frontia-art:after{
+body[data-chapter=""] #frontia-art:after{
   background:linear-gradient(#1d151634,transparent 15%,transparent 76%,#23140f72),
              radial-gradient(ellipse 17% 18% at 5% 5%,#1c0d0580,transparent),
              radial-gradient(ellipse 24% 29% at 50% 15%,#fff7db82,transparent)
 }
-body.in-place.lamplit #frontia-art:after{
+body.lamplit[data-chapter=""] #frontia-art:after{
   background:linear-gradient(#09132d24,transparent 29%,transparent 78%,#190c0b90),
              radial-gradient(ellipse 26% 26% at 50% 16%,#070e2085,transparent)
 }
-body.in-place[data-phase=dawn] #frontia-art .panorama img{filter:sepia(.16) saturate(.85) brightness(.88)}
-body.in-place[data-phase=evening] #frontia-art .panorama img{filter:sepia(.22) saturate(1.1) brightness(.91)}
-body.in-place[data-season=autumn] #frontia-art .panorama img{filter:sepia(.22) saturate(1.2) hue-rotate(-13deg)}
-body.in-place[data-sky=rain] #frontia-art .panorama img{filter:saturate(.72) brightness(.88)}
+body:not(.in-place) #universe #frontia-art .panorama img{transition:none}
+body[data-phase=dawn] #frontia-art .panorama img{filter:sepia(.16) saturate(.85) brightness(.88)}
+body[data-phase=evening] #frontia-art .panorama img{filter:sepia(.22) saturate(1.1) brightness(.91)}
+body[data-season=autumn] #frontia-art .panorama img{filter:sepia(.22) saturate(1.2) hue-rotate(-13deg)}
+body[data-sky=rain] #frontia-art .panorama img{filter:saturate(.72) brightness(.88)}
 #universe #grove-art .panorama img{object-position:50% 61%}
 #universe #frontia-art .panorama img{object-position:87% 54%}
 @media(aspect-ratio > 1/1) and (max-aspect-ratio:3/2){
@@ -41,7 +43,7 @@ body.in-place[data-sky=rain] #frontia-art .panorama img{filter:saturate(.72) bri
 @media(max-aspect-ratio:1/1){
   #universe .art:not(#grove-art) .panorama img{width:clamp(100%,56.3dvh,110%);height:auto}
   #universe #frontia-art .panorama img{top:61%;transform:translate(-50%,-61%)}
-  body.in-place #frontia-art:after{background:radial-gradient(ellipse 45% 23% at 50% 25%,#fff8df6b,transparent),linear-gradient(#3928144f,transparent 12%,transparent 78%,#311b1790)}
+  body[data-chapter=""] #frontia-art:after{background:radial-gradient(ellipse 45% 23% at 50% 25%,#fff8df6b,transparent),linear-gradient(#3928144f,transparent 12%,transparent 78%,#311b1790)}
 }
 @media(max-aspect-ratio:51/100){
   #universe .art:not(#grove-art) .panorama img{mask-image:linear-gradient(transparent,#000 6% 93%,transparent)}
@@ -283,10 +285,10 @@ body[data-world=grove] .mini,body[data-world=grove] #listening :is(.studio,#nigh
 }
 
 /* Quiet the fair painting only. Keep the lettering and book scenes unchanged. */
-body.in-place[data-world=frontia][data-chapter=""] #frontia-art .panorama{
+body[data-chapter=""] #frontia-art .panorama{
   filter:saturate(.88) contrast(.86) brightness(.96)
 }
-body.in-place.lamplit[data-world=frontia][data-chapter=""] #frontia-art .panorama{
+body.lamplit[data-chapter=""] #frontia-art .panorama{
   filter:saturate(.83) contrast(.82) brightness(.95)
 }
 body.in-place[data-world=frontia][data-chapter=""] #weather{opacity:.32}
