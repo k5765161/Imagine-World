@@ -20,8 +20,8 @@
   <meta name="description" content="같은 서울에 살면서도 서로를 몰랐던 사람들의 첫 만남. 여린엔터의 연애 리얼리티 「사랑의 반경」 1기 인물 시안과 포토, 주제곡 「너와 나의 계절」을 소개합니다.">
   <link rel="preload" href="../../threshold/type.woff2?v=6" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../threshold/radius.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./show.css?v=6">
-  <script type="module" src="./show.mjs?v=6"></script>
+  <link rel="stylesheet" href="./show.css?v=ebfec63419">
+  <script type="module" src="./show.mjs?v=ddb12b7a3f"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,7 +35,7 @@
 <header class="mast">
   <button class="yerun" data-return="entrance" aria-label="여린엔터 첫 화면">
     <svg viewBox="0 0 150 52" aria-hidden="true"><path fill="currentColor" d="M2 17 C48 54 96 53 148 2 C104 56 48 66 2 17Z"/><path fill="#bc563f" d="M75 1C77 14 80 18 93 20 80 22 77 26 75 39 73 26 70 22 57 20 70 18 73 14 75 1Z"/></svg>
-    <img src="../../yerun-wordmark.svg" alt="Yerun Ent.">
+    <img src="../../yerun-wordmark.svg?v=yeorin1" alt="Yeorin Ent.">
   </button>
   <nav aria-label="사랑의 반경">
     <button data-jump="intro" aria-current="location">프로그램 소개</button>
@@ -43,7 +43,10 @@
     <button data-jump="gallery">포토</button>
     <button data-jump="ost" lang="en">OST</button>
   </nav>
-  <button class="back" data-return="frontia"><svg class="icon" aria-hidden="true"><use href="#shelf"/></svg>프론티아</button>
+  <div class="programme-tools">
+    <button type="button" id="theme-toggle" aria-label="주제곡 재생"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+    <button class="back" data-return="frontia"><svg class="icon" aria-hidden="true"><use href="#shelf"/></svg>프론티아</button>
+  </div>
 </header>
 <main>
   <section id="intro" aria-labelledby="show-name">
@@ -86,6 +89,7 @@
           <button id="play-song" aria-label="너와 나의 계절 재생"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
           <time class="passed">0:00</time><input aria-label="재생 위치" type="range" min="0" value="0" max="100" step="0.01" disabled><time class="length">3:48</time>
         </div>
+        <label class="own-level"><span>주제곡 음량</span><input type="range" id="ost-volume" value=".2" min="0" max="1" step=".01"></label>
         <p class="error" role="status" hidden></p>
       </div>
     </div>

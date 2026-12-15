@@ -1,12 +1,12 @@
 // A sparse layer above the paintings: wind, glints and projected ripples.
 // All movement is time based and independent from the page's event handlers.
+import {paintPlaces} from './season.mjs?v=1a19452892';
 import {living} from './living.mjs';
+import {skyTide} from './tide.mjs?v=43333840f0';
 export function weather(canvas,enhanced){
   const ctx=canvas.getContext('2d',{alpha:true});
   let book='',w=1,h=1,base=.72,l=.28,r=.72,crown=.155,portrait=false,world='gate',lit='',live=false,prev=0,raf,t=0,burst=0;
-  // Existing candle wicks in the 1672 × 941 night painting, in image pixels.
-  const candles=[[129,508,69],[65,631,54],[290,205,38],[1405,204,36],[1539,401,30],[1395,529,24]];
-  const quietScreen=matchMedia('(pointer:coarse), (max-width:1024px), (max-height:570px)');
+  const tide=skyTide(ctx,gleam);
   const seed=()=>Math.random();
   const particles=Array.from({length:155},()=>({x:seed(),y:seed(),z:seed(),a:seed()*6.28,s:seed()}));
   const dust=document.createElement('canvas');
@@ -49,6 +49,10 @@ export function weather(canvas,enhanced){
   }
   function draw(){
     ctx.clearRect(0,0,w,h);
+    if(paintPlaces(ctx,w,h,t,world,book,particles)){
+      if(world==='crack')tide(w,h,t,particles);
+      return;
+    }
     const gate=world==='gate',day=world==='frontia';
     ctx.globalCompositeOperation='lighter';
     if(world==='entrance'){
@@ -84,13 +88,6 @@ export function weather(canvas,enhanced){
       }
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
       return;
-    }
-    if(world==='crack'&&!book&&!quietScreen.matches&&w/h>=1.6){
-      const scale=Math.min(w/1672,h/941),offset=(w-1672*scale)/2;
-      for(const [x,y,radius] of candles){
-        const intensity=.115+.035*Math.sin(2.4*t+x)+.018*Math.sin(4.2*t+y);
-        gleam(offset+x*scale,y*scale,radius*scale,intensity);
-      }
     }
     // Nearer ripples have longer glints. Lights remain anchored to the two entrances.
     for(let i=0;i<particles.length;i++){

@@ -23,7 +23,7 @@ export const major=[
 [20,'심판','잠들어 있던 소리가 다시 퍼져요. 한 번 놓쳤던 부름에 귀를 기울여 볼 만해요.','예전의 실수 하나로 지금의 가능성까지 미리 판단하지 말아요.','한때 열심히 하던 취미를 십 분만 다시 꺼내 보세요. 여전히 즐거운지 느껴 봐요.','오래 미뤄 둔 고마움이 있다면 좋은 기억을 한 문장에 담아 전해 봐요.','지난번 받은 조언 중 아직 적용하지 않은 것 하나를 찾아 보세요.','묵혀 둔 초안을 소리 내 읽어 보세요. 다시 살릴 만한 문장이 들릴 거예요.'],
 [21,'세계','월계수가 둥글게 이어졌어요. 흩어진 경험이 하나의 이야기로 묶이는 순간이에요.','마침표를 찍자마자 다음 목표로 달려가면 끝낸 기쁨을 놓칠 수 있어요.','오늘 마친 일을 적고 작게 축하해 주세요. 함께한 사람도 잊지 말아요.','두 사람이 함께 지나온 길에서 가장 고마웠던 순간을 나눠 보세요.','마무리한 과정의 요점을 다음 사람이 볼 수 있게 짧게 정리해 두세요.','처음과 마지막 장면을 나란히 놓아 보세요. 달라진 작은 것 하나로도 멋진 끝맺음이 돼요.']
 ];
-export const topics=['오늘의 흐름','사랑과 인연','일과 학업','꿈과 창작'];
+export const topics=['오늘의 운세','사랑과 인연','일과 학업','꿈과 창작'];
 export const positions=['지금의 기운','살펴볼 그림자','오늘의 한 걸음'];
 export const dayKey=(t=Date.now())=>new Date(t+9*3600000).toISOString().slice(0,10);
 export const lastDates=(now=Date.now())=>Array.from({length:7},(_,i)=>dayKey(now-i*86400000));
@@ -34,7 +34,15 @@ export function cleanLog(rows,now=Date.now()){
     const key=r.day+'-'+r.topic;
     if(seen.has(key))return false;
     seen.add(key);return true;
-  }).map(({day,topic,cards})=>({day,topic,cards}));
+  }).map(({day,topic,cards,q,reply,extra})=>{
+    const row={day,topic,cards};
+    if(typeof q==='string' && /^[a-z]{2,12}$/.test(q)){
+      row.q=q;
+      if([0,1,2].includes(reply))row.reply=reply;
+      if(Number.isInteger(extra) && major[extra] && !cards.includes(extra))row.extra=extra;
+    }
+    return row;
+  });
 }
 // Deal cards face down. The actual clicked positions decide the reading.
 export function deal(rows,topic,now=Date.now(),random=Math.random){
@@ -110,6 +118,7 @@ const turns=[
  ['전부 정하기 전에 조금만 해 봐요.','결론을 서두르지 않아도 괜찮아요.','완벽한 답보다 따뜻한 반응이 어울려요.','하나씩 순서를 정하면 한결 편해져요.','당연했던 규칙 하나를 풀어 봐요.'],
  ['달라진 상황에서 딱 한 걸음만 옮겨 봐요.','달라진 풍경에 눈이 익을 시간을 줘요.','변화 속에서는 다정한 말이 힘이 돼요.','익숙한 것에서 다시 출발해 봐요.','지금은 빈자리를 새롭게 채울 때예요.']
 ];
+export const openingFor=(card,topic)=>beginnings[card][topic];
 export function letterFor({cards:[opening,shadow,step],topic}){
   const [a,b,c]=[opening,shadow,step].map(n=>major[n][1]);
   return {

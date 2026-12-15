@@ -17,6 +17,10 @@ button svg,.icon{flex:none}
 .yerun{color:var(--ink);width:clamp(118px,9.3vw,162px)}
 .yerun svg{width:42%;margin:0 auto 3%}
 .yerun img{width:100%;filter:brightness(0) saturate(100%) invert(19%) sepia(7%) saturate(1766%) hue-rotate(303deg) brightness(96%)}
+.programme-tools{display:flex;align-items:center;justify-self:end;gap:clamp(6px,1.35vw,22px);white-space:nowrap}
+#theme-toggle{display:grid;place-items:center;width:34px;height:34px;border:1px solid #a1464652;color:var(--rose);border-radius:50%}
+#theme-toggle:hover{background:#a1464612}
+#theme-toggle svg{width:16px;height:16px}
 .back,footer button{display:flex;align-items:center;gap:.45em;justify-self:end;font-size:.91em;min-height:44px}
 .back svg,footer button svg{width:1.15em;height:1.15em}
 .mast nav{display:flex;height:100%;gap:clamp(24px,3.25vw,56px)}
@@ -152,3 +156,5 @@ dialog::backdrop{background:#21171bbf;backdrop-filter:blur(6px)}
   #cast-view .caption{padding:6px;font-size:14px}
   #cast-view .pager{gap:0}
 }
+.own-level{display:flex;justify-content:flex-end;gap:12px;align-items:center;font-size:13px;letter-spacing:.025em;margin:12px 0 0;color:#714749}
+.own-level input{accent-color:var(--rose);height:28px;margin:0;width:clamp(105px,10vw,160px)}

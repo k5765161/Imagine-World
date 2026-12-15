@@ -120,7 +120,7 @@ header>*{pointer-events:auto}
 .pin i:after{content:'';position:absolute;bottom:-6px;left:-4px;width:9px;height:9px;background:#fffae1;transform:rotate(45deg);box-shadow:0 0 9px 2px #ffc854,0 0 23px 5px #ffcd64}
 .theatre{left:19%;top:44%}
 .castle{left:53%;top:24%}
-.guild{left:85%;top:47%}
+
 .bard{left:62%;top:67%}
 .bard img{height:clamp(68px,16vh,200px);filter:drop-shadow(0 6px 4px #0007)}
 .bard span{font-size:.9rem}
@@ -224,7 +224,7 @@ blockquote{font-size:1.2rem;margin:1rem 0 .58rem;line-height:1.55}
  .nightcopy h1{font-size:clamp(1.45rem,3.65dvh,2.1rem)}
  .town .bard{left:64%;top:71.5%}
  .bard img{filter:drop-shadow(0 8px 3px #141329b3)}
- .theatre{left:21%;top:50%}.guild{left:79%;top:50%}.castle{left:53%;top:33%}
+ .theatre{left:21%;top:50%}.castle{left:53%;top:33%}
  .bard{left:50%;top:65%}.bard img{height:13vh}
  .town span{font-size:.92rem;padding:.55em .8em}
  #crack-art img{object-position:center}
@@ -259,7 +259,7 @@ blockquote{font-size:1.2rem;margin:1rem 0 .58rem;line-height:1.55}
  #gate-art{background:linear-gradient(#142b68,#4266a2 30%,#121e4c 83%,#151831)}
  .heading{top:4%}.door{width:39%}
  .daycopy{left:6vw}
- .town .theatre{left:15%}.town .guild{left:85%}
+ .town .theatre{left:15%}
 }
 @media(min-aspect-ratio:801/1000) and (max-height:590px){
  .heading{top:3.5vh}.heading h1{font-size:clamp(1.27rem,5.8vh,2rem)}

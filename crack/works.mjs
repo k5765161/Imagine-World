@@ -11,7 +11,7 @@ export const works = [
    intro:'구름 위로 폭포가 쏟아지는 저 섬은 어릴 적 공책에 그린 그대로였다. 승강장에는 내가 연필로 그렸다 지운 아이가 서 있었다.\n\n“이번엔 나도 같이 가는 거지?”'}
 ];
 export const characters = [
-  {name:'토에모 유키', state:'제작 중 · 외형 미정', image:'threshold/portrait-veil.webp',
+  {name:'토에모 유키', vignette:'tea', state:'제작 중 · 외형 미정', image:'threshold/portrait-veil.webp',
    alt:'눈 내리는 창 너머의 실루엣', caption:'외형 공개 전 임시 이미지'}
 ];
 export function crackWorkUrl(raw) {

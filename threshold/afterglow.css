@@ -37,19 +37,6 @@ header .brand:hover{filter:none}
 @media(max-height:450px){
  .excerpt [data-go]{margin-top:0;min-height:34px}
 }
-/* Theatre and guild are rooms in the plaza, with the same navigation and live music. */
-[data-chapter=guild] #crack-art img{object-fit:fill}
-[data-chapter=guild] #crack-art:after{
-  background:radial-gradient(ellipse 24% 19% at 6% 5%,#060a30cb,#090c335a 54%,transparent),
-  radial-gradient(ellipse 28% 18% at 96% 2%,#030a32c7,transparent),
-  linear-gradient(0deg,#0809299c,transparent 15%,transparent 86%,#06092c42)
-}
-[data-chapter=guild] .return{
-  text-shadow:0 1px 4px #050824,0 0 12px #050824;
-  background:radial-gradient(ellipse closest-side,#080b31b3,transparent);
-}
-[data-chapter=guild] .tools{filter:drop-shadow(0 1px 4px #040923)}
-[data-chapter=guild] #weather{opacity:.48}
 /* The scene itself is the stage. The controls sit outside its focal point. */
 [data-chapter=theatre] #crack-art img{object-fit:cover;object-position:68% 45%}
 :is([data-chapter=theatre],[data-chapter=gallery]) .tools{isolation:isolate;filter:drop-shadow(0 1px 3px #050c18)}
@@ -110,7 +97,6 @@ header .brand:hover{filter:none}
 #enlarge p{text-align:center;padding:.8em .45em;font:1rem/1.4 var(--serif)}
 #enlarge .x{background:#071222ab;border-radius:100%}
 @media(orientation:portrait){
- [data-chapter=guild] #crack-art img{width:162%;left:53%}
  [data-chapter=theatre] #crack-art img{object-position:75% center;height:72%;top:36%}
  [data-chapter=theatre] #crack-art{background:#080d1c}
  [data-chapter=theatre] #crack-art:after{background:linear-gradient(#060c219c,transparent 20%,transparent 31%,#080d1c85 49%,#080d1c 71%)}

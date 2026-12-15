@@ -1,19 +1,34 @@
-import {mountRooms} from './rooms.mjs?v=9';
-import {mountPastimes} from './pastimes.mjs?v=7';
-import {prepareTheatre,prepareGallery} from './theatre.mjs?v=8';
-import {weather} from './wind.mjs?v=8';
+import {startClock} from './season.mjs?v=1a19452892';
+import {mix} from './listen.mjs?v=6d28bf9ab1';
+import {setupPlaces} from './places.mjs?v=9b6d2d1ed7';
+import {setupGrove} from './grove.mjs?v=382e895f8c';
+import {mountRooms} from './rooms.mjs?v=bafd007b5f';
+import {mountPastimes} from './pastimes.mjs?v=081e98b7d3';
+import {prepareTheatre,prepareGallery,setupVignette} from './theatre.mjs?v=44bd8c1c94';
+import {weather} from './wind.mjs?v=624112cb7f';
 import {setupScreen,sail,cancelPassage,crossWater} from './entrance.mjs?v=7';
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const icon = id => '<svg aria-hidden="true" class="icon"><use href="#i-'+id+'"/></svg>';
 const stage = $('#universe'), body = document.body;
-const worlds = {entrance:'꿈이 시작되는 곳',gate:'햇살과 별 사이',frontia:'프론티아 · 햇살 서점',crack:'크랙 · 한밤의 서고'};
+const worlds = {entrance:'꿈이 시작되는 곳',gate:'햇살과 별 사이',frontia:'프론티아 · 강변의 책 축제',crack:'크랙 · 하늘바다',grove:'마음의 나무'};
 mountRooms(icon);
 const onPanel=mountPastimes(icon);
+const placesView=setupPlaces(icon);
+let visits;
+function prepareVisits(){
+  return visits??=import('./visits.mjs?v=34652ef0dc').then(m=>m.setupVisits($('#visits'))).catch(()=>()=>{});
+}
+if(document.readyState==='complete')prepareVisits();
+else window.addEventListener('load',prepareVisits,{once:true});
+const sound=mix($('#song'),icon);
+const grove=setupGrove(sound.chime);
+const vignette=setupVignette(sound.vignette);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const toggle = $('#animate');
 toggle.checked=!motion.matches;
-const enhanced = true;
+try{if(localStorage.getItem('yerun:scenery')==='off')toggle.checked=false}catch{}
+const enhanced = new URLSearchParams(location.search).get('motion')!=='original';
 const sky = weather($('#weather'),enhanced);
 if(enhanced){
   for(const type of ['pointerenter','focus'])$('#unlock').addEventListener(type,()=>sky.focus('gate'));
@@ -23,7 +38,7 @@ function effects(){
   body.classList.toggle('still', !toggle.checked);
   sky.setPlaying(toggle.checked);
 }
-toggle.onchange=effects;
+toggle.onchange=()=>{try{localStorage.setItem('yerun:scenery',toggle.checked?'on':'off')}catch{}effects()};
 motion.onchange=()=>{toggle.checked=!motion.matches;effects()};
 effects();
 
@@ -58,7 +73,7 @@ document.fonts.ready.then(fit);
 fit();
 let current='entrance',chapter='',rev=0;
 const books={books:'프론티아 · 작품 책장',seasons:'사랑의 반경',shore:'파도역의 여름',post:'눈꽃 우체국'};
-const halls={theatre:'이야기 극장',gallery:'인물 갤러리',guild:'길드 게시판'};
+const halls={theatre:'이야기 극장',gallery:'인물 갤러리'};
 function focusDoor(name=''){
   body.dataset.lit=name;sky.focus(name);
 }
@@ -67,32 +82,28 @@ for(const a of all('.door')){
   for(const event of ['pointerleave','blur']) a.addEventListener(event,()=>focusDoor());
 }
 function closeAll(){for(const d of all('dialog[open]')) d.close()}
-function openLinkedPanel(){
-  const panel=location.hash==='#albums'?'listening':location.hash==='#guestbook'?'letters':'';
-  if(!panel)return;
-  history.replaceState(null,'','#frontia');
-  $('#frontia [data-dialog="'+panel+'"]').click();
-}
 function appear(world,book=''){
+  const previous=current;
   current=world;
   chapter=body.dataset.chapter=book;
   for(const item of all('[data-book]'))item.hidden=item.dataset.book!==book;
   const back=$('.return'),night=world==='crack';
   const atBook=world==='frontia'&&book&&book!=='books';
   back.dataset.go=atBook?'books':book?world:'gate';
-  back.innerHTML=!book?icon('portal')+'두 세계의 문':night?icon('moon')+'한밤의 서고':atBook?icon('book')+'세계관 선택':icon('sun')+'햇살 서점';
+  back.innerHTML=!book?icon('portal')+'두 세계의 문':night?icon('moon')+'하늘바다':atBook?icon('book')+'세계관 선택':icon('sun')+'강변의 책 축제';
+  placesView.enter(world,book,previous,back);
   const places=$('#places');
   const inside=night||world==='frontia';
   places.hidden=!inside;
+  $('#feedback-link').hidden=!inside;
   places.open=false;
   $('#places summary span').textContent=(night?'크랙':'프론티아')+' 둘러보기';
   for(const el of all('#places [data-room]'))el.hidden=el.dataset.room!==world||el.dataset.go===book;
   for(const el of all('#directory .world-links button')){
     const target=el.dataset.go;
-    el.hidden=target==='gate'?world==='gate':world!=='gate'&&!(target===world&&book);
+    el.hidden=target==='gate'?world==='gate':world==='grove'?target!==back.dataset.go:world!=='gate'&&!(target===world&&book);
   }
   $('#directory .menu-brand').disabled=world==='entrance';
-  if(book==='books'){player.pause();update()}
   setMusic(world);
   closeAll();
   focusDoor();
@@ -105,38 +116,53 @@ function appear(world,book=''){
     $('#'+id).setAttribute('aria-hidden',String(!active));
     $('#'+id+'-art').classList.toggle('active',active);
   }
+  grove.enter(world==='grove');
   if(book==='theatre')prepareTheatre();
   if(book==='gallery')prepareGallery();
-  document.title=world==='entrance'?'여린엔터 | Yerun Ent.':(book?(books[book]||halls[book]):worlds[world])+' | 여린엔터';
+  document.title=world==='entrance'?'여린엔터 | Yeorin Ent.':(book?(books[book]||halls[book]):worlds[world])+' | 여린엔터';
   $('meta[name=theme-color]').content=world==='frontia'?'#f7eeee':'#101735';
   $('#'+world+(world==='frontia'||world==='crack'?' [data-book]:not([hidden])':'')+' h1').focus({preventScroll:true});
-  if(world==='frontia'&&!book)openLinkedPanel();
   if(location.hash==='#palace'&&world==='crack')$('header [data-dialog="listening"]').click();
   fit();
 }
 function warm(world,book=''){
   const image=world==='frontia'||world==='crack'?$('#'+world+'-art img[data-book="'+book+'"]'):$('#'+world+'-art img');
   if(!image.src){
-    const source=image.parentElement.querySelector('source[data-srcset]');
-    if(source)source.srcset=source.dataset.srcset;
+    for(const source of image.parentElement.querySelectorAll('source[data-srcset]'))source.srcset=source.dataset.srcset;
     image.src=image.dataset.src;
   }
   return image.decode().catch(()=>{});
 }
 async function change(first=false){
   const route=location.hash.slice(1);
-  const id=['albums','guestbook'].includes(route)?'frontia':route==='works'?'books':route;
+  const id=route==='guild'?'crack':route==='works'?'books':['albums','guestbook','novels'].includes(route)?'frontia':route;
+  if(id!==route)history.replaceState(null,'','#'+id);
+  const panel=route==='guestbook'?'letters':route==='albums'||route==='novels'?'sleeves':'';
+  function openLegacy(){
+    if(!panel)return;
+    document.querySelector('#places [data-room="frontia"][data-dialog="'+panel+'"]')?.click();
+  }
   const book=Object.hasOwn(books,id)||Object.hasOwn(halls,id)?id:'';
   const next=Object.hasOwn(books,id)?'frontia':(Object.hasOwn(halls,id)||id==='observatory'||id==='palace')?'crack':Object.hasOwn(worlds,id)?id:'entrance';
+  const arriveAtPage=()=>{appear(next,book);openLegacy()};
   const ticket=++rev;
   cancelPassage();
   if(!first && current===next && chapter===book){
-    if(current==='frontia'&&!chapter)openLinkedPanel();
+    openLegacy();
     if(id==='palace')$('header [data-dialog="listening"]').click();
     for(const el of [$('#flash'),$('#gate-art')])el.getAnimations().forEach(a=>a.cancel());
     return;
   }
   const entering=current==='gate'&&(next==='frontia'||next==='crack');
+  // Start the small silhouette alongside the panorama, before its decode completes.
+  if(next==='crack'&&!book&&!$('#shore-poster')){
+    const link=document.createElement('link');
+    link.id='shore-poster';
+    link.rel='preload';
+    link.as='image';
+    link.href=new URL('./companion/whale.webp?v=2',import.meta.url).href;
+    document.head.append(link);
+  }
   const wait=warm(next,book);
   const compact=matchMedia('(pointer:coarse), (max-width: 1024px), (max-height: 570px)').matches;
   const throughDoor=(current==='entrance'&&next==='gate')||(entering&&!book);
@@ -146,7 +172,7 @@ async function change(first=false){
     const ready=opening?Promise.all([wait,Promise.race([opening,new Promise(r=>setTimeout(r,450))])]):wait;
     await Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1200))]);
     if(ticket!==rev)return;
-    const arrive=()=>{if(ticket===rev)appear(next,book)};
+    const arrive=()=>{if(ticket===rev)arriveAtPage()};
     if(!toggle.checked||document.hidden)return arrive();
     return crossWater(stage,next,arrive,compact);
   }
@@ -156,7 +182,7 @@ async function change(first=false){
       if(ticket!==rev)return;
       for(const el of [$('#flash'),$('#gate-art')])el.getAnimations().forEach(a=>a.cancel());
     }
-    appear(next,book);
+    arriveAtPage();
     return;
   }
   if(current==='entrance'&&next==='gate'){
@@ -164,9 +190,9 @@ async function change(first=false){
     if(ticket!==rev)return;
     $('#flash').getAnimations().forEach(a=>a.cancel());
     if(!toggle.checked){
-      appear(next,book);return;
+      arriveAtPage();return;
     }
-    return sail(stage,()=>{if(ticket===rev)appear(next,book)});
+    return sail(stage,()=>{if(ticket===rev)arriveAtPage()});
   }
   const bright=next==='frontia';
   const color=next==='gate'?'#1b214a':bright?'#fff6e8':'#101329';
@@ -181,7 +207,7 @@ async function change(first=false){
   ],{duration:610,easing:'cubic-bezier(.62,.04,.9,.42)',fill:'forwards'}):null;
   await Promise.all([ghost.finished.catch(()=>{}),Promise.race([wait,new Promise(r=>setTimeout(r,1600))])]);
   if(ticket!==rev){zoom?.cancel();return}
-  appear(next,book);
+  arriveAtPage();
   zoom?.cancel();
   ghost.cancel();
   flash.animate([{opacity:1},{opacity:.94,offset:.13},{opacity:0}],{duration:entering?740:540,easing:'ease-out'});
@@ -212,7 +238,7 @@ function navigate(event){
   }
   closeAll();
   if(hash)location.hash=hash;
-  else location.assign(url);
+  else {if(url==='frontia/world/')visitProgramme();location.assign(url)}
 }
 for(const button of all('button[data-go],button[data-visit]')){
   button.addEventListener('click',navigate);
@@ -223,30 +249,34 @@ for(const el of all('[data-dialog]'))el.onclick=()=>{
   if(el.dataset.dialog==='tarot'&&current!=='crack')return;
   closeAll();
   const dest=$('#'+el.dataset.dialog);
-  if(dest.id==='directory')$('#places').open=el.closest('.extras')!==null;
+  if(dest.id==='directory'){
+    $('#places').open=el.closest('.extras')!==null;
+    prepareVisits().then(show=>show());
+  }
   if(dest.id==='listening') prepareAudio();
   onPanel(dest.id);
   dest.showModal();
+  grove.open(dest.id);
+  if(dest.id==='window-seat')vignette();
   dest.scrollTop=0;
 };
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||$('dialog[open]')||document.fullscreenElement)return;
+  if(e.key!=='Escape'||$('dialog[open]')||placesView.leave()||document.fullscreenElement)return;
   if(stage.dataset.passage)location.hash=stage.dataset.passage;
   else if(stage.classList.contains('crossing')||current==='gate')location.hash='entrance';
-  else if(chapter)location.hash=$('.return').dataset.go;
+  else if(chapter||current==='grove')location.hash=$('.return').dataset.go;
   else if(current!=='entrance')location.hash='gate';
 });
 const screenReady=setupScreen(icon);
-// Music is started only by the listener within a world.
+// Entering a scored world starts its music. Book changes preserve the player.
 const catalog={
   frontia:[
-    ['너와 나의 계절','사랑의 반경 주제곡','audio/the-seasons-of-you-and-me.mp3','frontia/albums/our-season.png',228],
     ['나는 잘 모르겠어','마음의 이야기','frontia/albums/i-dont-know.mp3','frontia/albums/stories-of-the-heart.webp',212],
     ['나의 아이야','마음의 이야기','frontia/albums/my-child.mp3','frontia/albums/stories-of-the-heart.webp',235]
   ],
   crack:[]
 };
-const player=$('#song'),seek=$('#seek'),volume=$('#volume');
+const player=$('#song'),seek=$('#seek');
 let active=0,tracks=[],audioWorld=null,generation=0;
 const time=n=>Math.floor(n/60)+':'+(Math.floor(n)%60).toString().padStart(2,'0');
 function fill(el){el.style.setProperty('--fill',Number(el.value)*100/Number(el.max)+'%')}
@@ -254,9 +284,10 @@ function position(){
   if(!tracks.length)return;
   const length=Number.isFinite(player.duration)?player.duration:tracks[active][4];
   seek.max=length;
-  seek.value=player.currentTime;
+  if(player.readyState>0)cueTime=player.currentTime;
+  seek.value=player.currentTime||cueTime;
   fill(seek);
-  $('#elapsed').textContent=time(player.currentTime);
+  $('#elapsed').textContent=time(+seek.value);
   $('#length').textContent=time(Math.round(length));
   seek.setAttribute('aria-valuetext',time(player.currentTime)+' / '+time(length));
 }
@@ -264,17 +295,14 @@ function update(){
   const playing=tracks.length>0&&!player.paused&&!player.ended;
   body.classList.toggle('playing',playing);
   $('.trackname').textContent=tracks[active]?.[0]||'';
-  $('.mini').hidden=!playing;
+  $('#forest-control').hidden=current!=='grove'||!tracks.length;
+  $('#forest-control span').textContent=$('.trackname').textContent;
+  $('.mini').hidden=!playing||isBlurb();
   all('.toggle').forEach(el=>{
     el.innerHTML=icon(playing?'pause':'play');
     el.setAttribute('aria-label',playing?'일시정지':'재생');
   });
-  const shortcut=$('.daycopy .song');
-  if(audioWorld==='frontia'){
-    const on=active===0&&playing;
-    shortcut.innerHTML=icon(on?'pause':'play')+tracks[0][0];
-    shortcut.setAttribute('aria-label',tracks[0][0]+(on?' 일시정지':' 재생'));
-  }
+  if(playing)$('#resume').hidden=true;
   all('.track').forEach((el,n)=>el.setAttribute('aria-current',String(n===active)));
 }
 function prepareAudio(){
@@ -282,6 +310,7 @@ function prepareAudio(){
 }
 function pick(n){
   if(!tracks.length)return;
+  cueTime=0;
   active=(n+tracks.length)%tracks.length;
   const [title,album,src,photo]=tracks[active];
   $('#now').textContent=title;
@@ -290,7 +319,7 @@ function pick(n){
   if(player.hasAttribute('src')&&player.getAttribute('src')!==src)player.src=src;
   position();update();
 }
-async function play(){
+async function play(resuming=false){
   if(!tracks.length)return;
   const mine=generation;
   $('#error').textContent='';
@@ -298,34 +327,75 @@ async function play(){
   try{await player.play()}
   catch(e){
     if(e.name==='AbortError'||generation!==mine)return;
+    if(resuming){
+      $('#resume').textContent=player.currentTime>0?'이어서 듣기':'음악 재생';
+      $('#resume').hidden=false;return;
+    }
     $('#error').textContent='재생하지 못했어요. 곡을 다시 선택해 주세요.';
     if(!$('#listening').open){closeAll();$('#listening').showModal()}
   }
 }
 function choose(n){if(n!==active){pick(n);play()}else if(player.paused)play();else player.pause()}
+const shelfKey='yerun:disc-on-shelf:2';
+const shelf=new Map();
+let cueTime=0;
+function remember(){
+  if(!tracks.length)return;
+  shelf.set(audioWorld,{track:active,at:player.currentTime||cueTime,playing:!player.paused&&!player.ended,when:Date.now()});
+}
+function visitProgramme(){
+  remember();
+  const before=shelf.get('frontia');
+  if(!before)return;
+  try{sessionStorage.setItem(shelfKey,JSON.stringify({...before,when:Date.now()}))}catch{}
+}
+function fromProgramme(){
+  try{
+    const v=JSON.parse(sessionStorage.getItem(shelfKey));sessionStorage.removeItem(shelfKey);
+    if(!v||Date.now()-v.when>21600000||!['#books','#frontia','#seasons'].includes(location.hash))return;
+    const path=new URL(document.referrer||location.href);
+    if(path.origin!==location.origin||!path.pathname.includes('/frontia/world/'))return;
+    if(Number.isFinite(v.at)&&v.at>=0&&Number.isInteger(v.track)&&catalog.frontia[v.track])shelf.set('frontia',v);
+  }catch{}
+}
+function isBlurb(){return current==='frontia'&&chapter!==''&&chapter!=='books'}
 function setMusic(world){
-  const next=catalog[world]?world:'foyer';
-  if(next===audioWorld)return;
+  const next=['frontia','crack','grove'].includes(world)?world:'foyer';
+  sound.change(next==='foyer'?'':next); // Sounds follow the scenery independently of the record.
+  const link=$('header [data-dialog="listening"]');
+  link.hidden=next==='foyer'||isBlurb();
+  const name=next==='grove'?'소리 설정':'음악실';
+  link.title=name;link.setAttribute('aria-label',name);link.lastChild.textContent=name;
+  if(next==='grove'){
+    $('#listening-title').textContent='숲의 소리';
+    $('#song-level').hidden=!tracks.length;
+    update();return;
+  }
+  if(tracks.length)$('#listening-title').textContent=next==='frontia'?'프론티아 음악실':'크랙 음악실';
+  // Opening a book is only a change of scene. Keep the same playing element.
+  if(next===audioWorld){update();return}
+  remember();
   generation++;
   player.pause();
   if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
   audioWorld=next;
-  active=0;
+  active=0;cueTime=0;
   tracks=catalog[next]||[];
   const foyer=next==='foyer';
   $('.studio').hidden=!tracks.length;
+  $('.playlist').hidden=!tracks.length;
+  $('#song-level').hidden=!tracks.length;
   $('#night-score').hidden=next!=='crack'||!!tracks.length;
-  for(const el of all('header [data-dialog="listening"]'))el.hidden=foyer;
+  $('#resume').hidden=true;
   for(const el of all('.skip,#prev'))el.hidden=tracks.length<2;
   $('#error').textContent='';
   $('#track-list').replaceChildren();
   if(!tracks.length){
     if(!foyer)$('#listening-title').textContent='크랙 음악실';
-    update();
-    return;
+    update();return;
   }
   const day=world==='frontia';
-  $('#listening-title').textContent=day?'프론티아 음악 앨범':'크랙 음악실';
+  $('#listening-title').textContent=day?'프론티아 음악실':'크랙 음악실';
   $('#genre').innerHTML=day?icon('sun')+'프론티아 <small>가요</small>':icon('moon')+'크랙 <small>애니메이션 음악</small>';
   tracks.forEach(([title,album,src,photo,seconds],n)=>{
     const row=document.createElement('button');
@@ -334,24 +404,31 @@ function setMusic(world){
     row.onclick=()=>choose(n);
     $('#track-list').append(row);
   });
-  pick(0);
+  const held=shelf.get(next);
+  pick(held?.track||0);
+  if(held){
+    cueTime=Math.min(held.at,tracks[active][4]);
+    if(cueTime>0){prepareAudio();player.currentTime=cueTime;position()}
+  }
+  // A paused record stays paused, including returns through the gate.
+  if(held ? held.playing : !chapter)play(true);
 }
-for(const el of all('.song'))el.onclick=()=>choose(0);
+$('#resume').onclick=()=>play();
 for(const el of all('.toggle'))el.onclick=()=>choose(active);
 for(const el of all('.skip'))el.onclick=()=>{pick(active+1);play()};
 $('#prev').onclick=()=>{pick(active-1);play()};
 seek.oninput=()=>{player.currentTime=Number(seek.value);position()};
-volume.oninput=()=>{player.muted=false;player.volume=Number(volume.value);fill(volume)};
-$('#mute').onclick=()=>{if(!player.volume){player.volume=.55;player.muted=false}else player.muted=!player.muted};
-player.onvolumechange=()=>{
-  const mute=player.muted||!player.volume;
-  $('#mute').setAttribute('aria-label',mute?'음소거 해제':'음소거');
-  $('#mute').innerHTML=icon(mute?'mute':'vol');
-  volume.value=mute?0:player.volume;fill(volume);
-};
 for(const evt of ['timeupdate','loadedmetadata','durationchange'])player.addEventListener(evt,position);
 for(const evt of ['play','pause','playing','error','ended'])player.addEventListener(evt,update);
 player.onended=()=>{if(active+1<tracks.length){pick(active+1);play()}};
-player.volume=Number(volume.value);fill(volume);
-addEventListener('pagehide',()=>player.pause());
+let restoreSong=false;
+addEventListener('pagehide',()=>{restoreSong=!player.paused;player.pause()});
+addEventListener('pageshow',e=>{
+  if(e.persisted&&tracks.length){
+    try{sessionStorage.removeItem(shelfKey)}catch{}
+    if(restoreSong)play(true);
+  }
+});
+startClock(sound.season);
+fromProgramme();
 change(true);

@@ -1,4 +1,4 @@
-import {works,characters,crackWorkUrl} from '../crack/works.mjs?v=8';
+import {works,characters,crackWorkUrl} from '../crack/works.mjs?v=d88fc5b43b';
 const qs=s=>document.querySelector(s), list=qs('.playbills');
 const cards=[];
 let index=0, press, cancelTap=false, link='';
@@ -71,7 +71,7 @@ export function prepareTheatre(){
   stage.addEventListener('click',e=>{
     if(cancelTap&&e.detail){e.stopPropagation();cancelTap=false}
   },true);
-  show(0);
+  show(Math.max(0,works.findIndex(work=>work.scene==='stage-tram')));
 }
 
 export function prepareGallery(){
@@ -81,6 +81,7 @@ export function prepareGallery(){
     const item=characters[n], url=crackWorkUrl(item.url);
     qs('#portrait-name').textContent=item.name;
     qs('#portrait-state').textContent=item.state;
+    qs('#tea-study').hidden=item.vignette!=='tea';
     qs('#enlarge-name').textContent=item.name+' · '+item.caption;
     for(const img of [qs('#portrait-image'),qs('#enlarged-portrait'),qs('#crack-art img[data-book="gallery"]')])img.src=item.image;
     qs('#portrait-image').alt=qs('#enlarged-portrait').alt=item.alt;
@@ -96,4 +97,40 @@ export function prepareGallery(){
   });
   rail.hidden=characters.length<2;
   select(0);
+}
+
+export function setupVignette(sound){
+  const scene=qs('#window-seat'),caption=scene.querySelector('p'),part=scene.querySelector('output');
+  const [prev,next]=scene.querySelectorAll('nav button');
+  const solo=scene.querySelector('.solo'),pair=scene.querySelector('.pair');
+  const lines=[
+    '눈 오는 날이면 차를 두 잔 우렸다.\n흰 잔은 내 몫.\n파란 잔은 늘 창가에서 식었다.',
+    '오늘은 딱 한 잔만 우렸다.\n창문에 서린 김을 닦는데,\n톡, 톡.',
+    '“기다렸어?”\n“아니.”\n대답보다 먼저 파란 잔을 꺼내 버렸다.'
+  ];
+  let index=0;
+  function frame(i,forward=false){
+    if(i<0||i>=lines.length)return;
+    index=i;
+    scene.classList.toggle('alone',i===1);
+    solo.setAttribute('aria-hidden',String(i!==1));pair.setAttribute('aria-hidden',String(i===1));
+    caption.textContent=lines[i];part.textContent=(i+1)+' / '+lines.length;
+    prev.disabled=i===0;next.setAttribute('aria-label',i+1<lines.length?'다음 장면':'처음부터 다시 보기');
+    next.textContent=i+1<lines.length?'다음':'다시';
+    if(!document.body.classList.contains('still')&&scene.open)caption.animate([{opacity:.2},{opacity:1}],{duration:420});
+    if(forward&&i!==0)sound(i);
+  }
+  next.onclick=()=>frame((index+1)%lines.length,true);
+  prev.onclick=()=>frame(index-1);
+  scene.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();frame(index+(event.key==='ArrowLeft'?-1:1),event.key==='ArrowRight');
+    }
+  });
+  return ()=>{
+    if(!pair.src){
+      pair.src='threshold/scenes/tea-pair.webp';solo.src='threshold/scenes/teacup.webp';
+    }
+    frame(0);
+  };
 }

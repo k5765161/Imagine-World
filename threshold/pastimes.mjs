@@ -1,4 +1,5 @@
-import {setupOracle} from './oracle.mjs?v=6';
+import {setupOracle} from './oracle.mjs?v=baf4dab1bc';
+import {setupGuestbook} from './postbox.mjs?v=2ec674001f';
 
 export function mountPastimes(icon){
   const panel=(id,title,body)=>{
@@ -25,9 +26,9 @@ export function mountPastimes(icon){
       </div>
     </div>`);
   const print=setupAtelier(atelier);
-  panel('letters','서점 방명록','<small>FRONTIA</small><h2></h2><p>공개 방명록은 준비 중이에요.</p>');
+  const notes=setupGuestbook(panel,icon);
   const tarot=setupOracle(panel,icon);
-  return id=>{if(id==='atelier')print();if(id==='tarot')tarot()};
+  return id=>{if(id==='atelier')print();if(id==='letters')notes();if(id==='tarot')tarot()};
 }
 
 function setupAtelier(root){
@@ -88,7 +89,7 @@ function setupAtelier(root){
       lines.forEach((line,i)=>ctx.fillText(line.trim(),300,953+55*(i-(lines.length-1)/2),490));
       ctx.fillStyle=gold;ctx.fillRect(263,1071,74,2);
       ctx.fillStyle=ink;ctx.font='24px Gowun,serif';ctx.fillText(name,300,1114);
-      ctx.font='italic 26px Georgia,serif';ctx.fillText('Yerun Ent.   ·   Frontia',300,1158);
+      ctx.font='italic 26px Georgia,serif';ctx.fillText('Yeorin Ent.   ·   Frontia',300,1158);
       canvas.setAttribute('aria-label',name+' 책갈피 · '+text);
       print.disabled=false;
     }catch{if(id===ticket){paintings.delete(url);status.textContent='풍경을 불러오지 못했어요. 다시 골라 주세요.'}}

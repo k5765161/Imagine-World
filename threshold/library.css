@@ -192,6 +192,17 @@
 [data-world=frontia] #listening input[type=range]::-moz-range-track{background:#bd8f5d}
 [data-world=frontia] .mini{background:#fff8eaeb;color:#183146;border-color:#ae865a55}
 [data-world=frontia] .mini button{color:inherit}
+/* Keep the playing controls on the free edge below the books. */
+body[data-world=frontia][data-chapter=books] .mini{
+  bottom:var(--bottom);right:max(var(--pad),env(safe-area-inset-right));
+  max-width:calc(100% - var(--pad) - max(var(--pad),env(safe-area-inset-right)) - 8.5rem);
+}
+[data-chapter=books] .mini .trackname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+[data-chapter=books] .mini :is(.toggle,.skip){flex:none}
+@media(orientation:landscape) and (max-height:600px){
+  body[data-world=frontia][data-chapter=books] .mini{bottom:max(1%,env(safe-area-inset-bottom))}
+  [data-chapter=books] .mini button{min-height:clamp(30px,calc(20dvh - env(safe-area-inset-bottom) - 5px),44px)}
+}
 @media(orientation:landscape) and (max-height:520px){
  .excerpt{width:min(38rem,90vw);padding:1.15rem 1.7rem}
  .excerpt p{font-size:.95rem;line-height:1.6;margin-bottom:.48em}

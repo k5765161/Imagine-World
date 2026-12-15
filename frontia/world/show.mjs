@@ -100,7 +100,22 @@ function gallery(panel,noun,heading,items,grid){
 gallery($('#cast-view'),'인물','1기 시안  ·  ',groups.cast,$('.people'));
 gallery($('#viewer'),'사진','',groups.photos,$('.photos'));
 const audio=$('audio'),play=$('#play-song'),range=$('.controls input');
+const theme=$('#theme-toggle');
 audio.src=music.src;
+const level=$('#ost-volume'),songKey='yerun:radius-level:1';
+try{
+  const saved=JSON.parse(localStorage.getItem(songKey))??JSON.parse(localStorage.getItem('yerun:mix:1'))?.music;
+  if(Number.isFinite(saved))level.value=saved;
+}catch{}
+function applyVolume(){
+  audio.muted=+level.value===0;
+  try{audio.volume=+level.value}catch{}
+}
+applyVolume();
+level.oninput=()=>{
+  applyVolume();
+  try{localStorage.setItem(songKey,level.value)}catch{}
+};
 const minutes=value=>Math.floor(value/60)+':'+String(Math.floor(value%60)).padStart(2,'0');
 function update(){
   const ready=Number.isFinite(audio.duration)&&audio.duration>0;
@@ -108,7 +123,9 @@ function update(){
   if(ready){range.max=audio.duration;$('.length').textContent=minutes(Math.round(audio.duration))}
   range.value=audio.currentTime;range.setAttribute('aria-valuetext',minutes(audio.currentTime));
   $('.passed').textContent=minutes(audio.currentTime);
-  $('#play-song use').setAttribute('href',audio.paused?'#play':'#pause');
+  for(const b of [theme,play])b.querySelector('use').setAttribute('href',audio.paused?'#play':'#pause');
+  theme.title='주제곡 '+(audio.paused?'재생':'일시정지');
+  theme.setAttribute('aria-label',theme.title);
   play.setAttribute('aria-label',music.title+(audio.paused?' 재생':' 일시정지'));
   $('.sleeve').classList.toggle('playing',!audio.paused);
 }
@@ -123,5 +140,9 @@ play.onclick=async()=>{
   }
 };
 range.oninput=()=>{if(!range.disabled)audio.currentTime=Number(range.value)};
-addEventListener('pagehide',()=>audio.pause());
-jump();update();
+theme.onclick=()=>play.click();
+let resumeTheme=false;
+const startTheme=()=>audio.play().catch(update);
+addEventListener('pagehide',()=>{resumeTheme=!audio.paused;audio.pause()});
+addEventListener('pageshow',event=>{if(event.persisted&&resumeTheme)startTheme()});
+jump();update();startTheme();
